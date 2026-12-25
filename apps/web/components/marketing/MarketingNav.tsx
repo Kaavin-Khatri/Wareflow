@@ -53,7 +53,7 @@ export function MarketingNav() {
             href="#telemetry"
             className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-all"
           >
-            Live Metrics
+            Sample Figures
           </a>
           <Link
             href="/styleguide"
@@ -123,7 +123,7 @@ export function MarketingNav() {
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-hover)] transition-colors"
               >
                 <Activity className="w-4 h-4 text-cyan-400" />
-                <span>Live Metrics</span>
+                <span>Sample Figures</span>
               </a>
               <Link
                 href="/styleguide"
