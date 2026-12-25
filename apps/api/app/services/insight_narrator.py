@@ -31,7 +31,7 @@ class InsightNarratorService:
         reorder_service: ReorderSuggestionService,
         dead_stock_service: DeadStockService,
         groq_api_key: str = "",
-        groq_model: str = "llama-3.3-70b-versatile",
+        groq_model: str = "openai/gpt-oss-120b",
         cache_ttl_days: int = 7,
     ) -> None:
         self.so_repo = so_repo
@@ -217,7 +217,7 @@ class InsightNarratorService:
             ],
             "response_format": {"type": "json_object"},
             "temperature": 0.2,
-            "max_tokens": 300,
+            "max_tokens": 1500,  # leaves room for models that reason before they answer
         }
 
         req = urllib.request.Request(

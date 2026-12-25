@@ -38,7 +38,7 @@ class Settings(BaseSettings):
 
     # Groq (Step 0.3 / Step 14.3)
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     insight_cache_ttl_days: int = 7
     anomaly_stddev_multiplier: float = 3.0
 
