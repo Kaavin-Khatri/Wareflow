@@ -142,7 +142,11 @@ def test_notification_service_ocp_integration_with_sms_channel():
         body="Only 8 bottles left in warehouse.",
         channels=["sms"],
         recipient_phone="+919811223344",
-        metadata={"product_name": "Fortune Sunflower Oil 1L", "current_stock": "8", "uom": "bottles"},
+        metadata={
+            "product_name": "Fortune Sunflower Oil 1L",
+            "current_stock": "8",
+            "uom": "bottles",
+        },
     )
 
     assert results.get("sms") is True

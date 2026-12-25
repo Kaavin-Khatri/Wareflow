@@ -35,7 +35,11 @@ function friendlyAuthMessage(err: AuthError, fallback: string): string {
   if (code.includes("unauthorized-domain") || msg.includes("unauthorized-domain")) {
     return "This domain (localhost) is not in the list of authorized domains in Firebase Console > Authentication > Settings > Authorized domains.";
   }
-  if (code.includes("user-not-found") || code.includes("wrong-password") || code.includes("invalid-credential")) {
+  if (
+    code.includes("user-not-found") ||
+    code.includes("wrong-password") ||
+    code.includes("invalid-credential")
+  ) {
     return "Invalid email or password. Please verify your credentials or create a new account.";
   }
   if (code.includes("email-already-in-use")) {

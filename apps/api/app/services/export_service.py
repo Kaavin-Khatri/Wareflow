@@ -72,7 +72,11 @@ class ExportService:
 
     def _get_mock_invoice(self, invoice_id: str) -> Any | None:
         """Fallback mock invoice generator for demo and sample data."""
-        if invoice_id in {"inv-1", "inv-2", "inv-3"} or invoice_id.startswith("inv-") or "demo" in invoice_id.lower():
+        if (
+            invoice_id in {"inv-1", "inv-2", "inv-3"}
+            or invoice_id.startswith("inv-")
+            or "demo" in invoice_id.lower()
+        ):
             if invoice_id == "inv-1":
                 items = [
                     SimpleNamespace(
@@ -269,14 +273,27 @@ class ExportService:
 
     def _get_mock_sales_order(self, sales_order_id: str) -> Any | None:
         """Fallback mock sales order generator for demo and sample data."""
-        if sales_order_id in {"so-1", "so-2", "so-3", "so-101", "so-102", "so-103"} or sales_order_id.startswith("so-") or "demo" in sales_order_id.lower():
+        if (
+            sales_order_id in {"so-1", "so-2", "so-3", "so-101", "so-102", "so-103"}
+            or sales_order_id.startswith("so-")
+            or "demo" in sales_order_id.lower()
+        ):
             p1 = SimpleNamespace(sku="MLK-101", name="Organic Whole Cow Milk 1L", unit="L")
             p2 = SimpleNamespace(sku="RCE-202", name="Basmati Premium Rice 5kg", unit="BAG")
             uom1 = SimpleNamespace(abbreviation="L", symbol="L", name="Liter")
             uom2 = SimpleNamespace(abbreviation="BAG", symbol="BAG", name="Bag")
             items = [
-                SimpleNamespace(product=p1, qty=100.0, unit_price=60.0, tax_amount=1080.0, total=7080.0, uom=uom1),
-                SimpleNamespace(product=p2, qty=10.0, unit_price=500.0, tax_amount=900.0, total=5900.0, uom=uom2),
+                SimpleNamespace(
+                    product=p1,
+                    qty=100.0,
+                    unit_price=60.0,
+                    tax_amount=1080.0,
+                    total=7080.0,
+                    uom=uom1,
+                ),
+                SimpleNamespace(
+                    product=p2, qty=10.0, unit_price=500.0, tax_amount=900.0, total=5900.0, uom=uom2
+                ),
             ]
             return SimpleNamespace(
                 id=sales_order_id,
@@ -297,7 +314,11 @@ class ExportService:
 
     def _get_mock_purchase_order(self, purchase_order_id: str) -> Any | None:
         """Fallback mock purchase order generator for demo and sample data."""
-        if purchase_order_id in {"po-1", "po-2", "po-3", "po-101", "po-102", "po-103"} or purchase_order_id.startswith("po-") or "demo" in purchase_order_id.lower():
+        if (
+            purchase_order_id in {"po-1", "po-2", "po-3", "po-101", "po-102", "po-103"}
+            or purchase_order_id.startswith("po-")
+            or "demo" in purchase_order_id.lower()
+        ):
             p1 = SimpleNamespace(sku="BAS-1KG", name="Royal Basmati Rice 1kg", unit="BAG")
             uom1 = SimpleNamespace(abbreviation="BAG", symbol="BAG", name="Bag")
             items = [
@@ -322,13 +343,17 @@ class ExportService:
 
     def _get_business_profile(self) -> dict[str, str]:
         """Extract business identity and regulatory credentials."""
-        settings = self.business_settings_repo.get_settings() if self.business_settings_repo else None
+        settings = (
+            self.business_settings_repo.get_settings() if self.business_settings_repo else None
+        )
         if settings:
             return {
-                "name": getattr(settings, "business_name", None) or "WareFlow Wholesale Logistics Hub",
+                "name": getattr(settings, "business_name", None)
+                or "WareFlow Wholesale Logistics Hub",
                 "gstin": getattr(settings, "gstin", None) or "27AAAAA0000A1Z5",
                 "fssai": getattr(settings, "fssai_license_no", None) or "11521000000123",
-                "address": getattr(settings, "address", None) or "Building 4, Bhiwandi Logistics Park, Maharashtra 421302",
+                "address": getattr(settings, "address", None)
+                or "Building 4, Bhiwandi Logistics Park, Maharashtra 421302",
                 "phone": getattr(settings, "phone", None) or "+91 22 2789 0000",
                 "email": getattr(settings, "email", None) or "billing@wareflow.in",
             }
@@ -399,9 +424,7 @@ class ExportService:
 
         buyer = self._get_buyer_details(order)
         delivery = (
-            self.delivery_repo.get_by_sales_order_id(sales_order_id)
-            if self.delivery_repo
-            else None
+            self.delivery_repo.get_by_sales_order_id(sales_order_id) if self.delivery_repo else None
         )
 
         buffer = io.BytesIO()
@@ -477,25 +500,42 @@ class ExportService:
             colWidths=[300, 245],
         )
         header_table.setStyle(
-            TableStyle([
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ])
+            TableStyle(
+                [
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ]
+            )
         )
         elements.append(header_table)
-        elements.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceBefore=6, spaceAfter=8))
+        elements.append(
+            HRFlowable(
+                width="100%",
+                thickness=1,
+                color=colors.HexColor("#CBD5E1"),
+                spaceBefore=6,
+                spaceAfter=8,
+            )
+        )
 
         # Order & Dispatch Metadata
         vehicle_no = (
-            getattr(delivery, "vehicle_no", getattr(delivery, "vehicle_number", "Standard Wholesale Dispatch"))
+            getattr(
+                delivery,
+                "vehicle_no",
+                getattr(delivery, "vehicle_number", "Standard Wholesale Dispatch"),
+            )
             if delivery
             else "Standard Wholesale Dispatch"
         )
         meta_table = Table(
             [
                 [
-                    Paragraph(f"<b>Consignee:</b> {buyer['name']} ({buyer['type']})<br/><b>Destination:</b> {buyer['address']}", normal_text),
+                    Paragraph(
+                        f"<b>Consignee:</b> {buyer['name']} ({buyer['type']})<br/><b>Destination:</b> {buyer['address']}",
+                        normal_text,
+                    ),
                     Paragraph(
                         f"<b>Status:</b> {str(order.status).upper()}<br/>"
                         f"<b>Vehicle:</b> {vehicle_no}",
@@ -506,12 +546,14 @@ class ExportService:
             colWidths=[330, 215],
         )
         meta_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         elements.append(meta_table)
         elements.append(Spacer(1, 8))
@@ -533,7 +575,9 @@ class ExportService:
 
         for wh_name, wh_items in items_by_wh.items():
             if len(items_by_wh) > 1 or wh_name != "Primary Warehouse":
-                elements.append(Paragraph(f"<b>Warehouse Location / Zone: {wh_name}</b>", bold_text))
+                elements.append(
+                    Paragraph(f"<b>Warehouse Location / Zone: {wh_name}</b>", bold_text)
+                )
                 elements.append(Spacer(1, 4))
 
             table_data = [
@@ -554,26 +598,41 @@ class ExportService:
                 total_units += qty
                 uom = self._resolve_uom(item)
 
-                table_data.append([
-                    Paragraph(str(global_idx), ParagraphStyle("IdxP", parent=normal_text, alignment=TA_CENTER)),
-                    Paragraph(f"<b>{sku}</b>", normal_text),
-                    Paragraph(name, normal_text),
-                    Paragraph(f"<b>{qty:g}</b>", ParagraphStyle("QtyP", parent=bold_text, alignment=TA_CENTER)),
-                    Paragraph(uom, ParagraphStyle("UomP", parent=normal_text, alignment=TA_CENTER)),
-                    Paragraph("[ &nbsp; ]", ParagraphStyle("BoxP", parent=bold_text, alignment=TA_CENTER)),
-                ])
+                table_data.append(
+                    [
+                        Paragraph(
+                            str(global_idx),
+                            ParagraphStyle("IdxP", parent=normal_text, alignment=TA_CENTER),
+                        ),
+                        Paragraph(f"<b>{sku}</b>", normal_text),
+                        Paragraph(name, normal_text),
+                        Paragraph(
+                            f"<b>{qty:g}</b>",
+                            ParagraphStyle("QtyP", parent=bold_text, alignment=TA_CENTER),
+                        ),
+                        Paragraph(
+                            uom, ParagraphStyle("UomP", parent=normal_text, alignment=TA_CENTER)
+                        ),
+                        Paragraph(
+                            "[ &nbsp; ]",
+                            ParagraphStyle("BoxP", parent=bold_text, alignment=TA_CENTER),
+                        ),
+                    ]
+                )
                 global_idx += 1
 
             items_table = Table(table_data, colWidths=[25, 90, 240, 80, 60, 50])
             items_table.setStyle(
-                TableStyle([
-                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
-                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
-                    ("TOPPADDING", (0, 0), (-1, -1), 4),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                ])
+                TableStyle(
+                    [
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
+                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                        ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                        ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
+                        ("TOPPADDING", (0, 0), (-1, -1), 4),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                    ]
+                )
             )
             elements.append(items_table)
             elements.append(Spacer(1, 6))
@@ -584,18 +643,23 @@ class ExportService:
                 [
                     Paragraph("<b>TOTAL PICK UNITS</b>", bold_text),
                     Paragraph(f"<b>{len(getattr(order, 'items', []))} Line Items</b>", normal_text),
-                    Paragraph(f"<b>{total_units:g} Total Units</b>", ParagraphStyle("TotQ", parent=bold_text, alignment=TA_RIGHT)),
+                    Paragraph(
+                        f"<b>{total_units:g} Total Units</b>",
+                        ParagraphStyle("TotQ", parent=bold_text, alignment=TA_RIGHT),
+                    ),
                 ]
             ],
             colWidths=[150, 195, 200],
         )
         summary_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F1F5F9")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F1F5F9")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         elements.append(summary_table)
         elements.append(Spacer(1, 10))
@@ -604,19 +668,27 @@ class ExportService:
         sign_table = Table(
             [
                 [
-                    Paragraph("<b>PICKED BY:</b> ___________________________<br/>Date & Time: ________________________", normal_text),
-                    Paragraph("<b>CHECKED & PACKED BY:</b> ___________________________<br/>Date & Time: ________________________", normal_text),
+                    Paragraph(
+                        "<b>PICKED BY:</b> ___________________________<br/>Date & Time: ________________________",
+                        normal_text,
+                    ),
+                    Paragraph(
+                        "<b>CHECKED & PACKED BY:</b> ___________________________<br/>Date & Time: ________________________",
+                        normal_text,
+                    ),
                 ]
             ],
             colWidths=[270, 275],
         )
         sign_table.setStyle(
-            TableStyle([
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(KeepTogether(sign_table))
 
@@ -640,9 +712,7 @@ class ExportService:
 
         buyer = self._get_buyer_details(order)
         delivery = (
-            self.delivery_repo.get_by_sales_order_id(sales_order_id)
-            if self.delivery_repo
-            else None
+            self.delivery_repo.get_by_sales_order_id(sales_order_id) if self.delivery_repo else None
         )
 
         buffer = io.BytesIO()
@@ -724,7 +794,15 @@ class ExportService:
             colWidths=[310, 235],
         )
         elements.append(header_table)
-        elements.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceBefore=6, spaceAfter=8))
+        elements.append(
+            HRFlowable(
+                width="100%",
+                thickness=1,
+                color=colors.HexColor("#CBD5E1"),
+                spaceBefore=6,
+                spaceAfter=8,
+            )
+        )
 
         # Consignee & Shipping Destination
         vehicle_no = (
@@ -732,7 +810,9 @@ class ExportService:
             if delivery
             else "Warehouse Fleet"
         )
-        driver_name = getattr(delivery, "driver_name", "Standard Carrier") if delivery else "Standard Carrier"
+        driver_name = (
+            getattr(delivery, "driver_name", "Standard Carrier") if delivery else "Standard Carrier"
+        )
 
         meta_table = Table(
             [
@@ -756,12 +836,14 @@ class ExportService:
             colWidths=[310, 235],
         )
         meta_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(meta_table)
         elements.append(Spacer(1, 8))
@@ -786,35 +868,54 @@ class ExportService:
             total_units += qty
             uom = self._resolve_uom(item)
 
-            table_data.append([
-                Paragraph(str(idx), ParagraphStyle("IdxP", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"<b>{sku}</b>", normal_text),
-                Paragraph(name, normal_text),
-                Paragraph(f"<b>{qty:g}</b>", ParagraphStyle("QtyP", parent=bold_text, alignment=TA_CENTER)),
-                Paragraph(uom, ParagraphStyle("UomP", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph("[ &nbsp;✓&nbsp; ]", ParagraphStyle("VrfP", parent=bold_text, alignment=TA_CENTER)),
-            ])
+            table_data.append(
+                [
+                    Paragraph(
+                        str(idx), ParagraphStyle("IdxP", parent=normal_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(f"<b>{sku}</b>", normal_text),
+                    Paragraph(name, normal_text),
+                    Paragraph(
+                        f"<b>{qty:g}</b>",
+                        ParagraphStyle("QtyP", parent=bold_text, alignment=TA_CENTER),
+                    ),
+                    Paragraph(uom, ParagraphStyle("UomP", parent=normal_text, alignment=TA_CENTER)),
+                    Paragraph(
+                        "[ &nbsp;✓&nbsp; ]",
+                        ParagraphStyle("VrfP", parent=bold_text, alignment=TA_CENTER),
+                    ),
+                ]
+            )
 
-        table_data.append([
-            Paragraph("", normal_text),
-            Paragraph("<b>TOTAL ITEMS</b>", bold_text),
-            Paragraph(f"<b>{len(getattr(order, 'items', []))} Line Items</b>", normal_text),
-            Paragraph(f"<b>{total_units:g}</b>", ParagraphStyle("TotQty", parent=bold_text, alignment=TA_CENTER)),
-            Paragraph("Units", ParagraphStyle("TotUom", parent=normal_text, alignment=TA_CENTER)),
-            Paragraph("", normal_text),
-        ])
+        table_data.append(
+            [
+                Paragraph("", normal_text),
+                Paragraph("<b>TOTAL ITEMS</b>", bold_text),
+                Paragraph(f"<b>{len(getattr(order, 'items', []))} Line Items</b>", normal_text),
+                Paragraph(
+                    f"<b>{total_units:g}</b>",
+                    ParagraphStyle("TotQty", parent=bold_text, alignment=TA_CENTER),
+                ),
+                Paragraph(
+                    "Units", ParagraphStyle("TotUom", parent=normal_text, alignment=TA_CENTER)
+                ),
+                Paragraph("", normal_text),
+            ]
+        )
 
         items_table = Table(table_data, colWidths=[25, 90, 230, 75, 75, 50])
         items_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#4338CA")),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
-                ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F1F5F9")),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#4338CA")),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
+                    ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F1F5F9")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         elements.append(items_table)
         elements.append(Spacer(1, 10))
@@ -843,12 +944,14 @@ class ExportService:
             colWidths=[310, 235],
         )
         ack_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(KeepTogether(ack_table))
         elements.append(Spacer(1, 6))
@@ -856,7 +959,13 @@ class ExportService:
         elements.append(
             Paragraph(
                 "<i>Notice: This document is a physical Packing Slip & Delivery Manifest. Official GST Tax Invoice is issued separately.</i>",
-                ParagraphStyle("Disclaimer", parent=normal_text, fontSize=7, textColor=colors.HexColor("#64748B"), alignment=TA_CENTER),
+                ParagraphStyle(
+                    "Disclaimer",
+                    parent=normal_text,
+                    fontSize=7,
+                    textColor=colors.HexColor("#64748B"),
+                    alignment=TA_CENTER,
+                ),
             )
         )
 
@@ -971,7 +1080,15 @@ class ExportService:
             colWidths=[310, 235],
         )
         elements.append(header_table)
-        elements.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceBefore=6, spaceAfter=8))
+        elements.append(
+            HRFlowable(
+                width="100%",
+                thickness=1,
+                color=colors.HexColor("#CBD5E1"),
+                spaceBefore=6,
+                spaceAfter=8,
+            )
+        )
 
         # Vendor / Supplier Info Box
         supp_name = supplier.name if supplier else "Wholesale Supplier / Manufacturer"
@@ -1004,12 +1121,14 @@ class ExportService:
             colWidths=[310, 235],
         )
         vendor_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(vendor_table)
         elements.append(Spacer(1, 8))
@@ -1037,38 +1156,57 @@ class ExportService:
             total_amount += line_tot
             uom = self._resolve_uom(item)
 
-            table_data.append([
-                Paragraph(str(idx), ParagraphStyle("IdxPO", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"<b>{sku}</b>", normal_text),
-                Paragraph(name, normal_text),
-                Paragraph(f"{qty:g}", ParagraphStyle("QPO", parent=bold_text, alignment=TA_CENTER)),
-                Paragraph(uom, ParagraphStyle("UPO", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"₹{unit_cost:,.2f}", right_text),
-                Paragraph(f"<b>₹{line_tot:,.2f}</b>", ParagraphStyle("TotPO", parent=bold_text, alignment=TA_RIGHT)),
-            ])
+            table_data.append(
+                [
+                    Paragraph(
+                        str(idx), ParagraphStyle("IdxPO", parent=normal_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(f"<b>{sku}</b>", normal_text),
+                    Paragraph(name, normal_text),
+                    Paragraph(
+                        f"{qty:g}", ParagraphStyle("QPO", parent=bold_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(uom, ParagraphStyle("UPO", parent=normal_text, alignment=TA_CENTER)),
+                    Paragraph(f"₹{unit_cost:,.2f}", right_text),
+                    Paragraph(
+                        f"<b>₹{line_tot:,.2f}</b>",
+                        ParagraphStyle("TotPO", parent=bold_text, alignment=TA_RIGHT),
+                    ),
+                ]
+            )
 
         # Summary Row
-        table_data.append([
-            Paragraph("", normal_text),
-            Paragraph("<b>TOTAL</b>", bold_text),
-            Paragraph(f"<b>{len(getattr(po, 'items', []))} Line Items</b>", normal_text),
-            Paragraph("", normal_text),
-            Paragraph("", normal_text),
-            Paragraph("<b>Grand Total:</b>", ParagraphStyle("TotLbl", parent=bold_text, alignment=TA_RIGHT)),
-            Paragraph(f"<b>₹{total_amount:,.2f}</b>", ParagraphStyle("TotVal", parent=bold_text, alignment=TA_RIGHT)),
-        ])
+        table_data.append(
+            [
+                Paragraph("", normal_text),
+                Paragraph("<b>TOTAL</b>", bold_text),
+                Paragraph(f"<b>{len(getattr(po, 'items', []))} Line Items</b>", normal_text),
+                Paragraph("", normal_text),
+                Paragraph("", normal_text),
+                Paragraph(
+                    "<b>Grand Total:</b>",
+                    ParagraphStyle("TotLbl", parent=bold_text, alignment=TA_RIGHT),
+                ),
+                Paragraph(
+                    f"<b>₹{total_amount:,.2f}</b>",
+                    ParagraphStyle("TotVal", parent=bold_text, alignment=TA_RIGHT),
+                ),
+            ]
+        )
 
         items_table = Table(table_data, colWidths=[25, 85, 195, 65, 45, 65, 65])
         items_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1E3A8A")),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
-                ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F1F5F9")),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1E3A8A")),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
+                    ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F1F5F9")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         elements.append(items_table)
         elements.append(Spacer(1, 10))
@@ -1077,19 +1215,27 @@ class ExportService:
         sign_table = Table(
             [
                 [
-                    Paragraph("<b>PURCHASE ORDER TERMS:</b><br/>1. Goods must match FSSAI quality & batch standards.<br/>2. Dispatches must include delivery challan & original tax invoice.", subtitle_style),
-                    Paragraph("<b>AUTHORIZED SIGNATORY:</b><br/><br/>____________________________________<br/>For WareFlow Procurement Division", normal_text),
+                    Paragraph(
+                        "<b>PURCHASE ORDER TERMS:</b><br/>1. Goods must match FSSAI quality & batch standards.<br/>2. Dispatches must include delivery challan & original tax invoice.",
+                        subtitle_style,
+                    ),
+                    Paragraph(
+                        "<b>AUTHORIZED SIGNATORY:</b><br/><br/>____________________________________<br/>For WareFlow Procurement Division",
+                        normal_text,
+                    ),
                 ]
             ],
             colWidths=[310, 235],
         )
         sign_table.setStyle(
-            TableStyle([
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(KeepTogether(sign_table))
 
@@ -1201,7 +1347,15 @@ class ExportService:
             colWidths=[310, 235],
         )
         elements.append(header_table)
-        elements.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceBefore=6, spaceAfter=8))
+        elements.append(
+            HRFlowable(
+                width="100%",
+                thickness=1,
+                color=colors.HexColor("#CBD5E1"),
+                spaceBefore=6,
+                spaceAfter=8,
+            )
+        )
 
         # Buyer Details
         buyer_table = Table(
@@ -1227,12 +1381,14 @@ class ExportService:
             colWidths=[310, 235],
         )
         buyer_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(buyer_table)
         elements.append(Spacer(1, 8))
@@ -1264,40 +1420,56 @@ class ExportService:
             total_tax += tax_amt
             uom = self._resolve_uom(item)
 
-            table_data.append([
-                Paragraph(str(idx), ParagraphStyle("IdxSO", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"<b>{sku}</b>", normal_text),
-                Paragraph(name, normal_text),
-                Paragraph(f"{qty:g}", ParagraphStyle("QSO", parent=bold_text, alignment=TA_CENTER)),
-                Paragraph(uom, ParagraphStyle("USO", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"₹{price:,.2f}", right_text),
-                Paragraph(f"₹{tax_amt:,.2f}", right_text),
-                Paragraph(f"<b>₹{line_tot:,.2f}</b>", ParagraphStyle("TotSO", parent=bold_text, alignment=TA_RIGHT)),
-            ])
+            table_data.append(
+                [
+                    Paragraph(
+                        str(idx), ParagraphStyle("IdxSO", parent=normal_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(f"<b>{sku}</b>", normal_text),
+                    Paragraph(name, normal_text),
+                    Paragraph(
+                        f"{qty:g}", ParagraphStyle("QSO", parent=bold_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(uom, ParagraphStyle("USO", parent=normal_text, alignment=TA_CENTER)),
+                    Paragraph(f"₹{price:,.2f}", right_text),
+                    Paragraph(f"₹{tax_amt:,.2f}", right_text),
+                    Paragraph(
+                        f"<b>₹{line_tot:,.2f}</b>",
+                        ParagraphStyle("TotSO", parent=bold_text, alignment=TA_RIGHT),
+                    ),
+                ]
+            )
 
         grand_total = subtotal + total_tax
-        table_data.append([
-            Paragraph("", normal_text),
-            Paragraph("<b>TOTALS</b>", bold_text),
-            Paragraph(f"<b>{len(getattr(order, 'items', []))} Line Items</b>", normal_text),
-            Paragraph("", normal_text),
-            Paragraph("", normal_text),
-            Paragraph(f"₹{subtotal:,.2f}", right_text),
-            Paragraph(f"₹{total_tax:,.2f}", right_text),
-            Paragraph(f"<b>₹{grand_total:,.2f}</b>", ParagraphStyle("GVal", parent=bold_text, alignment=TA_RIGHT)),
-        ])
+        table_data.append(
+            [
+                Paragraph("", normal_text),
+                Paragraph("<b>TOTALS</b>", bold_text),
+                Paragraph(f"<b>{len(getattr(order, 'items', []))} Line Items</b>", normal_text),
+                Paragraph("", normal_text),
+                Paragraph("", normal_text),
+                Paragraph(f"₹{subtotal:,.2f}", right_text),
+                Paragraph(f"₹{total_tax:,.2f}", right_text),
+                Paragraph(
+                    f"<b>₹{grand_total:,.2f}</b>",
+                    ParagraphStyle("GVal", parent=bold_text, alignment=TA_RIGHT),
+                ),
+            ]
+        )
 
         items_table = Table(table_data, colWidths=[20, 80, 180, 50, 40, 55, 55, 65])
         items_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#065F46")),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
-                ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F1F5F9")),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#065F46")),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
+                    ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#F1F5F9")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         elements.append(items_table)
         elements.append(Spacer(1, 10))
@@ -1306,19 +1478,27 @@ class ExportService:
         sign_table = Table(
             [
                 [
-                    Paragraph("<b>TERMS & CONDITIONS:</b><br/>1. Subject to Mumbai Jurisdiction.<br/>2. Returns must be requested within 48h of delivery.", subtitle_style),
-                    Paragraph("<b>AUTHORIZED SIGNATURE:</b><br/><br/>____________________________________<br/>For WareFlow Commercial Operations", normal_text),
+                    Paragraph(
+                        "<b>TERMS & CONDITIONS:</b><br/>1. Subject to Mumbai Jurisdiction.<br/>2. Returns must be requested within 48h of delivery.",
+                        subtitle_style,
+                    ),
+                    Paragraph(
+                        "<b>AUTHORIZED SIGNATURE:</b><br/><br/>____________________________________<br/>For WareFlow Commercial Operations",
+                        normal_text,
+                    ),
                 ]
             ],
             colWidths=[310, 235],
         )
         sign_table.setStyle(
-            TableStyle([
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(KeepTogether(sign_table))
 
@@ -1344,14 +1524,18 @@ class ExportService:
             )
 
         order = getattr(invoice, "sales_order", None)
-        buyer = self._get_buyer_details(order) if order else {
-            "name": "Wholesale Retailer / Buyer",
-            "contact": "—",
-            "phone": "—",
-            "address": "Registered Retailer Location",
-            "gstin": "—",
-            "type": "Retailer",
-        }
+        buyer = (
+            self._get_buyer_details(order)
+            if order
+            else {
+                "name": "Wholesale Retailer / Buyer",
+                "contact": "—",
+                "phone": "—",
+                "address": "Registered Retailer Location",
+                "gstin": "—",
+                "type": "Retailer",
+            }
+        )
 
         buffer = io.BytesIO()
         doc = SimpleDocTemplate(
@@ -1444,7 +1628,15 @@ class ExportService:
             colWidths=[310, 235],
         )
         elements.append(header_table)
-        elements.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#CBD5E1"), spaceBefore=6, spaceAfter=8))
+        elements.append(
+            HRFlowable(
+                width="100%",
+                thickness=1,
+                color=colors.HexColor("#CBD5E1"),
+                spaceBefore=6,
+                spaceAfter=8,
+            )
+        )
 
         # E-Invoice QR / IRN Details if present
         if getattr(invoice, "e_invoice_irn", None):
@@ -1462,12 +1654,14 @@ class ExportService:
                 colWidths=[545],
             )
             e_inv_block.setStyle(
-                TableStyle([
-                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#EFF6FF")),
-                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#3B82F6")),
-                    ("TOPPADDING", (0, 0), (-1, -1), 4),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-                ])
+                TableStyle(
+                    [
+                        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#EFF6FF")),
+                        ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#3B82F6")),
+                        ("TOPPADDING", (0, 0), (-1, -1), 4),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                    ]
+                )
             )
             elements.append(e_inv_block)
             elements.append(Spacer(1, 6))
@@ -1496,12 +1690,14 @@ class ExportService:
             colWidths=[310, 235],
         )
         buyer_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(buyer_table)
         elements.append(Spacer(1, 8))
@@ -1533,27 +1729,43 @@ class ExportService:
             item_tot = float(getattr(item, "total", qty * price + item_tax))
             tax_rate = float(getattr(item, "tax_rate", 18.0) or 18.0)
 
-            table_data.append([
-                Paragraph(str(idx), ParagraphStyle("IdxInv", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"<b>{name}</b>", normal_text),
-                Paragraph(hsn, ParagraphStyle("HsnInv", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"{qty:g}", ParagraphStyle("QInv", parent=bold_text, alignment=TA_CENTER)),
-                Paragraph(f"₹{price:,.2f}", right_text),
-                Paragraph(f"₹{(qty * price):,.2f}", right_text),
-                Paragraph(f"{tax_rate:g}%", ParagraphStyle("TInv", parent=normal_text, alignment=TA_CENTER)),
-                Paragraph(f"<b>₹{item_tot:,.2f}</b>", ParagraphStyle("TotInv", parent=bold_text, alignment=TA_RIGHT)),
-            ])
+            table_data.append(
+                [
+                    Paragraph(
+                        str(idx), ParagraphStyle("IdxInv", parent=normal_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(f"<b>{name}</b>", normal_text),
+                    Paragraph(
+                        hsn, ParagraphStyle("HsnInv", parent=normal_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(
+                        f"{qty:g}", ParagraphStyle("QInv", parent=bold_text, alignment=TA_CENTER)
+                    ),
+                    Paragraph(f"₹{price:,.2f}", right_text),
+                    Paragraph(f"₹{(qty * price):,.2f}", right_text),
+                    Paragraph(
+                        f"{tax_rate:g}%",
+                        ParagraphStyle("TInv", parent=normal_text, alignment=TA_CENTER),
+                    ),
+                    Paragraph(
+                        f"<b>₹{item_tot:,.2f}</b>",
+                        ParagraphStyle("TotInv", parent=bold_text, alignment=TA_RIGHT),
+                    ),
+                ]
+            )
 
         items_table = Table(table_data, colWidths=[20, 180, 55, 45, 60, 65, 45, 75])
         items_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
-                ("TOPPADDING", (0, 0), (-1, -1), 4),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E2E8F0")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         elements.append(items_table)
         elements.append(Spacer(1, 8))
@@ -1565,7 +1777,10 @@ class ExportService:
         summary_table = Table(
             [
                 [
-                    Paragraph("<b>BANK DETAILS FOR REMITTANCE:</b><br/>Bank: HDFC Bank Ltd<br/>Account Name: WareFlow Wholesale Logistics<br/>Account No: 50200012345678<br/>IFSC: HDFC0001234<br/>UPI ID: wareflow@hdfcbank", subtitle_style),
+                    Paragraph(
+                        "<b>BANK DETAILS FOR REMITTANCE:</b><br/>Bank: HDFC Bank Ltd<br/>Account Name: WareFlow Wholesale Logistics<br/>Account No: 50200012345678<br/>IFSC: HDFC0001234<br/>UPI ID: wareflow@hdfcbank",
+                        subtitle_style,
+                    ),
                     Paragraph(
                         f"<b>Taxable Subtotal:</b> ₹{subtotal:,.2f}<br/>"
                         f"<b>CGST (9%):</b> ₹{cgst:,.2f}<br/>"
@@ -1579,12 +1794,14 @@ class ExportService:
             colWidths=[300, 245],
         )
         summary_table.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#CBD5E1")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(summary_table)
         elements.append(Spacer(1, 10))
@@ -1593,19 +1810,27 @@ class ExportService:
         sign_table = Table(
             [
                 [
-                    Paragraph("<b>DECLARATION:</b><br/>We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.", subtitle_style),
-                    Paragraph(f"<b>For {biz['name']}</b><br/><br/><br/>Authorized Signatory & Official Stamp", ParagraphStyle("SignRight", parent=normal_text, alignment=TA_RIGHT)),
+                    Paragraph(
+                        "<b>DECLARATION:</b><br/>We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.",
+                        subtitle_style,
+                    ),
+                    Paragraph(
+                        f"<b>For {biz['name']}</b><br/><br/><br/>Authorized Signatory & Official Stamp",
+                        ParagraphStyle("SignRight", parent=normal_text, alignment=TA_RIGHT),
+                    ),
                 ]
             ],
             colWidths=[310, 235],
         )
         sign_table.setStyle(
-            TableStyle([
-                ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FFFFFF")),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-            ])
+            TableStyle(
+                [
+                    ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#94A3B8")),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FFFFFF")),
+                    ("TOPPADDING", (0, 0), (-1, -1), 6),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ]
+            )
         )
         elements.append(KeepTogether(sign_table))
 
@@ -1682,19 +1907,21 @@ class ExportService:
             else:
                 status_str = "Healthy"
 
-            ws.append([
-                sku,
-                name,
-                category,
-                uom,
-                on_hand,
-                cost_price,
-                wholesale_price,
-                cost_val,
-                ws_val,
-                reorder_point,
-                status_str,
-            ])
+            ws.append(
+                [
+                    sku,
+                    name,
+                    category,
+                    uom,
+                    on_hand,
+                    cost_price,
+                    wholesale_price,
+                    cost_val,
+                    ws_val,
+                    reorder_point,
+                    status_str,
+                ]
+            )
 
             for col_num in range(1, len(headers) + 1):
                 c = ws.cell(row=row_idx, column=col_num)
@@ -1708,19 +1935,21 @@ class ExportService:
 
         # Summary Total Row
         if row_idx > 2:
-            ws.append([
-                "TOTAL",
-                f"{len(products)} Products",
-                "",
-                "",
-                f"=SUM(E2:E{row_idx-1})",
-                "",
-                "",
-                f"=SUM(H2:H{row_idx-1})",
-                f"=SUM(I2:I{row_idx-1})",
-                "",
-                "",
-            ])
+            ws.append(
+                [
+                    "TOTAL",
+                    f"{len(products)} Products",
+                    "",
+                    "",
+                    f"=SUM(E2:E{row_idx - 1})",
+                    "",
+                    "",
+                    f"=SUM(H2:H{row_idx - 1})",
+                    f"=SUM(I2:I{row_idx - 1})",
+                    "",
+                    "",
+                ]
+            )
             for col_num in range(1, len(headers) + 1):
                 c = ws.cell(row=row_idx, column=col_num)
                 c.font = bold_font
@@ -1788,7 +2017,11 @@ class ExportService:
         for m in movements:
             m_id = str(getattr(m, "id", ""))
             created_at = getattr(m, "created_at", datetime.now(UTC))
-            dt_str = created_at.strftime("%Y-%m-%d %H:%M") if hasattr(created_at, "strftime") else str(created_at)[:16]
+            dt_str = (
+                created_at.strftime("%Y-%m-%d %H:%M")
+                if hasattr(created_at, "strftime")
+                else str(created_at)[:16]
+            )
             m_type = str(getattr(m, "type", getattr(m, "movement_type", "MOVEMENT"))).upper()
             sku = getattr(getattr(m, "product", None), "sku", "—")
             p_name = getattr(getattr(m, "product", None), "name", "Product")
@@ -1796,16 +2029,18 @@ class ExportService:
             ref_type = str(getattr(m, "reference_type", "—") or "—")
             ref_id = str(getattr(m, "reference_id", "—") or "—")
 
-            ws.append([
-                m_id,
-                dt_str,
-                m_type,
-                sku,
-                p_name,
-                qty,
-                ref_type,
-                ref_id,
-            ])
+            ws.append(
+                [
+                    m_id,
+                    dt_str,
+                    m_type,
+                    sku,
+                    p_name,
+                    qty,
+                    ref_type,
+                    ref_id,
+                ]
+            )
 
             for col_num in range(1, len(headers) + 1):
                 c = ws.cell(row=row_idx, column=col_num)
@@ -1882,22 +2117,24 @@ class ExportService:
         row_idx = 2
 
         for r in retailers:
-            ws.append([
-                r.retailer_id,
-                r.retailer_name,
-                r.contact_person or "",
-                r.phone or "",
-                r.credit_limit,
-                r.current,
-                r.bucket_1_30,
-                r.bucket_31_60,
-                r.bucket_61_90,
-                r.bucket_90_plus,
-                r.total_overdue,
-                r.total_outstanding,
-                r.oldest_invoice_date or "N/A",
-                r.invoice_count,
-            ])
+            ws.append(
+                [
+                    r.retailer_id,
+                    r.retailer_name,
+                    r.contact_person or "",
+                    r.phone or "",
+                    r.credit_limit,
+                    r.current,
+                    r.bucket_1_30,
+                    r.bucket_31_60,
+                    r.bucket_61_90,
+                    r.bucket_90_plus,
+                    r.total_overdue,
+                    r.total_outstanding,
+                    r.oldest_invoice_date or "N/A",
+                    r.invoice_count,
+                ]
+            )
 
             for col_num in range(1, len(headers) + 1):
                 c = ws.cell(row=row_idx, column=col_num)
@@ -1911,22 +2148,24 @@ class ExportService:
 
         # Summary Total Row
         if row_idx > 2:
-            ws.append([
-                "PORTFOLIO TOTAL",
-                f"{len(retailers)} Retailers",
-                "",
-                "",
-                f"=SUM(E2:E{row_idx-1})",
-                f"=SUM(F2:F{row_idx-1})",
-                f"=SUM(G2:G{row_idx-1})",
-                f"=SUM(H2:H{row_idx-1})",
-                f"=SUM(I2:I{row_idx-1})",
-                f"=SUM(J2:J{row_idx-1})",
-                f"=SUM(K2:K{row_idx-1})",
-                f"=SUM(L2:L{row_idx-1})",
-                "",
-                f"=SUM(N2:N{row_idx-1})",
-            ])
+            ws.append(
+                [
+                    "PORTFOLIO TOTAL",
+                    f"{len(retailers)} Retailers",
+                    "",
+                    "",
+                    f"=SUM(E2:E{row_idx - 1})",
+                    f"=SUM(F2:F{row_idx - 1})",
+                    f"=SUM(G2:G{row_idx - 1})",
+                    f"=SUM(H2:H{row_idx - 1})",
+                    f"=SUM(I2:I{row_idx - 1})",
+                    f"=SUM(J2:J{row_idx - 1})",
+                    f"=SUM(K2:K{row_idx - 1})",
+                    f"=SUM(L2:L{row_idx - 1})",
+                    "",
+                    f"=SUM(N2:N{row_idx - 1})",
+                ]
+            )
             for col_num in range(1, len(headers) + 1):
                 c = ws.cell(row=row_idx, column=col_num)
                 c.font = bold_font

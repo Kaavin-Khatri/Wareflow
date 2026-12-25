@@ -20,7 +20,9 @@ router = APIRouter(prefix="/deliveries", tags=["Deliveries & Logistics"])
     summary="List delivery dispatches",
 )
 def list_deliveries(
-    status_filter: str | None = Query(None, alias="status", description="Filter by delivery status"),
+    status_filter: str | None = Query(
+        None, alias="status", description="Filter by delivery status"
+    ),
     driver_name: str | None = Query(None, description="Filter by assigned driver name"),
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),

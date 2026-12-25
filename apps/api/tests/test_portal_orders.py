@@ -107,10 +107,12 @@ def _setup_portal_order_env():
         products=[product_tea, product_biscuit],
     )
     retailer_repo = InMemoryRetailerRepository([retailer_a, retailer_b])
-    retailer_user_repo = InMemoryRetailerUserRepository([
-        RetailerUser(id="user-alpha-uid", retailer_id="ret-alpha-1", email="alpha@mart.com"),
-        RetailerUser(id="user-beta-uid", retailer_id="ret-beta-2", email="beta@foods.com"),
-    ])
+    retailer_user_repo = InMemoryRetailerUserRepository(
+        [
+            RetailerUser(id="user-alpha-uid", retailer_id="ret-alpha-1", email="alpha@mart.com"),
+            RetailerUser(id="user-beta-uid", retailer_id="ret-beta-2", email="beta@foods.com"),
+        ]
+    )
     profile_repo = InMemoryProfileRepository([])
     sales_order_repo = InMemorySalesOrderRepository([])
     invoice_repo = InMemoryInvoiceRepository()
@@ -180,11 +182,7 @@ def test_retailer_places_order_auto_confirmed_when_stock_and_credit_sufficient()
     )
     client = _create_test_app(env, retailer_user)
 
-    payload = {
-        "items": [
-            {"product_id": "prod-tea-1", "qty": 10.0}
-        ]
-    }
+    payload = {"items": [{"product_id": "prod-tea-1", "qty": 10.0}]}
     response = client.post("/portal/orders", json=payload)
     assert response.status_code == status.HTTP_201_CREATED
     data = response.json()
@@ -219,11 +217,7 @@ def test_retailer_places_order_exceeding_credit_stays_in_draft_and_notifies_staf
     # Increase stock so stock isn't the blocker (credit limit is 50,000; order is 60,000)
     env["stock_repo"].batches["batch-tea-101"]["quantity"] = 500.0
 
-    payload = {
-        "items": [
-            {"product_id": "prod-tea-1", "qty": 300.0}
-        ]
-    }
+    payload = {"items": [{"product_id": "prod-tea-1", "qty": 300.0}]}
     response = client.post("/portal/orders", json=payload)
     assert response.status_code == status.HTTP_201_CREATED
     data = response.json()
@@ -255,11 +249,7 @@ def test_retailer_places_order_with_insufficient_stock_stays_in_draft_and_notifi
     )
     client = _create_test_app(env, retailer_user)
 
-    payload = {
-        "items": [
-            {"product_id": "prod-biscuit-1", "qty": 20.0}
-        ]
-    }
+    payload = {"items": [{"product_id": "prod-biscuit-1", "qty": 20.0}]}
     response = client.post("/portal/orders", json=payload)
     assert response.status_code == status.HTTP_201_CREATED
     data = response.json()

@@ -45,17 +45,29 @@ def test_data():
     now = datetime.now(UTC)
 
     # 1. Products
-    p1 = Product(id="prod-1", name="Basmati Rice 5kg", sku="RICE-5KG", cost_price=200.0, reorder_point=20)
-    p2 = Product(id="prod-2", name="Refined Oil 1L", sku="OIL-1L", cost_price=100.0, reorder_point=15)
-    p3 = Product(id="prod-3", name="Stagnant Spice Pack", sku="SPICE-100G", cost_price=50.0, reorder_point=5)
+    p1 = Product(
+        id="prod-1", name="Basmati Rice 5kg", sku="RICE-5KG", cost_price=200.0, reorder_point=20
+    )
+    p2 = Product(
+        id="prod-2", name="Refined Oil 1L", sku="OIL-1L", cost_price=100.0, reorder_point=15
+    )
+    p3 = Product(
+        id="prod-3", name="Stagnant Spice Pack", sku="SPICE-100G", cost_price=50.0, reorder_point=5
+    )
 
     prod_repo = InMemoryProductRepository([p1, p2, p3])
 
     # 2. Stock on hand
     wh = Warehouse(id="wh-1", name="Central Hub", is_active=True)
-    batch1 = StockBatch(id="b-1", product_id="prod-1", warehouse_id="wh-1", batch_no="B01", quantity=50.0)
-    batch2 = StockBatch(id="b-2", product_id="prod-2", warehouse_id="wh-1", batch_no="B02", quantity=10.0)
-    batch3 = StockBatch(id="b-3", product_id="prod-3", warehouse_id="wh-1", batch_no="B03", quantity=100.0)
+    batch1 = StockBatch(
+        id="b-1", product_id="prod-1", warehouse_id="wh-1", batch_no="B01", quantity=50.0
+    )
+    batch2 = StockBatch(
+        id="b-2", product_id="prod-2", warehouse_id="wh-1", batch_no="B02", quantity=10.0
+    )
+    batch3 = StockBatch(
+        id="b-3", product_id="prod-3", warehouse_id="wh-1", batch_no="B03", quantity=100.0
+    )
 
     stock_repo = InMemoryStockRepository(
         warehouses=[wh],
@@ -68,7 +80,7 @@ def test_data():
         "prod-1",
         "wh-1",
         "b-1",
-        -2.0, # 2 * 200 = ₹400 loss
+        -2.0,  # 2 * 200 = ₹400 loss
         "Damaged package",
         created_by="usr-owner-1",
     )
@@ -85,7 +97,9 @@ def test_data():
         total_amount=3000.0,
         order_date=now - timedelta(days=2),
         items=[
-            SalesOrderItem(id="item-1", so_id="so-curr-1", product_id="prod-1", qty=10.0, unit_price=300.0), # Rev = 3000, Cost = 2000, Margin = 1000
+            SalesOrderItem(
+                id="item-1", so_id="so-curr-1", product_id="prod-1", qty=10.0, unit_price=300.0
+            ),  # Rev = 3000, Cost = 2000, Margin = 1000
         ],
     )
     # Prior period (8 to 14 days ago)
@@ -97,7 +111,9 @@ def test_data():
         total_amount=2000.0,
         order_date=now - timedelta(days=10),
         items=[
-            SalesOrderItem(id="item-2", so_id="so-prior-1", product_id="prod-1", qty=8.0, unit_price=250.0), # Rev = 2000, Cost = 1600
+            SalesOrderItem(
+                id="item-2", so_id="so-prior-1", product_id="prod-1", qty=8.0, unit_price=250.0
+            ),  # Rev = 2000, Cost = 1600
         ],
     )
 
@@ -196,7 +212,7 @@ def test_comparison_service_pure_math():
     assert res_shrinkage.delta_value == -50.0
     assert res_shrinkage.delta_pct == -50.0
     assert res_shrinkage.trend == "down"
-    assert res_shrinkage.is_positive is True # favorable because higher_is_better=False
+    assert res_shrinkage.is_positive is True  # favorable because higher_is_better=False
 
     # 4. Zero prior edge cases
     res_zero_prior = ComparisonService.compute_metric_delta(
@@ -237,7 +253,7 @@ def test_comparison_service_period_integration(test_data):
     rev_metric = res.metrics["revenue"]
     assert rev_metric.current_value == 3000.0
     assert rev_metric.prior_value == 2000.0
-    assert rev_metric.delta_pct == 50.0 # +50% growth
+    assert rev_metric.delta_pct == 50.0  # +50% growth
     assert rev_metric.trend == "up"
 
     # Shrinkage in current period is ₹400
@@ -266,9 +282,9 @@ def test_scheduled_report_data_and_pdf(test_data):
     data = report_svc.compile_weekly_report_data(as_of=test_data["now"])
     assert data.revenue_inr == 3000.0
     assert data.revenue_delta_pct == 50.0
-    assert data.low_stock_count == 1 # Refined Oil is on-hand 10 <= 15
+    assert data.low_stock_count == 1  # Refined Oil is on-hand 10 <= 15
     assert data.overdue_invoices_count == 1
-    assert data.overdue_amount_inr == 1500.0 # 2000 - 500
+    assert data.overdue_amount_inr == 1500.0  # 2000 - 500
     assert data.shrinkage_inr == 400.0
     assert len(data.top_fast_movers) > 0
     assert data.top_fast_movers[0]["name"] == "Basmati Rice 5kg"
@@ -305,7 +321,9 @@ def test_send_now_dispatch_and_matching_content(test_data):
     assert "₹1,500" in send_res.summary_text
 
     # Verify notification created in repository
-    notifs, total, unread = test_data["notif_service"].list_user_notifications(user_id="usr-owner-1")
+    notifs, total, unread = test_data["notif_service"].list_user_notifications(
+        user_id="usr-owner-1"
+    )
     assert total == 1
     assert notifs[0].type == "weekly_report"
     assert "Weekly Business Summary" in notifs[0].title

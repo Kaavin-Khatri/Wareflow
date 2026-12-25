@@ -246,4 +246,3 @@ def list_my_inquiries(
 ) -> list[ProductInquiryResponse]:
     """Retrieve product inquiries strictly scoped to the authenticated retailer."""
     return inquiry_service.list_retailer_inquiries(current_user=current_user)
-

@@ -371,7 +371,9 @@ describe("Step 17.2 & 17.3: Retail Lead Discovery Map UI & Contact/Convert", () 
     });
 
     it("renders 2FA challenge banner when 403 2FA is required and auto-reloads on wareflow:2fa-verified", async () => {
-      const error2FA = new Error("Two-factor authentication required for sensitive operations.") as any;
+      const error2FA = new Error(
+        "Two-factor authentication required for sensitive operations.",
+      ) as any;
       error2FA.status = 403;
 
       vi.mocked(apiClient.get).mockRejectedValueOnce(error2FA).mockResolvedValueOnce({

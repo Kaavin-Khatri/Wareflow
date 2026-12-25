@@ -41,7 +41,6 @@ class RetailerService:
         self._pricing = pricing_engine or PricingEngineService()
         self._user_repo = retailer_user_repo
 
-
     def get_retailer(self, retailer_id: str) -> Retailer:
         """Fetch retailer with 404 validation."""
         retailer = self._repo.get_by_id(retailer_id)
@@ -340,4 +339,3 @@ class RetailerService:
                 logger.warning("Firebase Admin create_user for retailer failed: %s", exc)
 
         return uid, sign_in_link
-

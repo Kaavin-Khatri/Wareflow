@@ -34,7 +34,9 @@ class EmailChannel(BaseNotificationChannel):
         """Send email alert via Resend API or simulate in development/test."""
         recipient = payload.recipient_email
         if not recipient:
-            logger.info("Skipping email dispatch: No recipient email provided for user %s", payload.user_id)
+            logger.info(
+                "Skipping email dispatch: No recipient email provided for user %s", payload.user_id
+            )
             return True
 
         subject = f"[WareFlow] {payload.title}"
@@ -56,12 +58,14 @@ class EmailChannel(BaseNotificationChannel):
                 import resend
 
                 resend.api_key = self.api_key
-                resend.Emails.send({
-                    "from": self.from_email,
-                    "to": [recipient],
-                    "subject": subject,
-                    "html": html_content,
-                })
+                resend.Emails.send(
+                    {
+                        "from": self.from_email,
+                        "to": [recipient],
+                        "subject": subject,
+                        "html": html_content,
+                    }
+                )
                 logger.info("Dispatched Resend email to %s: %s", recipient, payload.title)
                 return True
             except Exception as exc:

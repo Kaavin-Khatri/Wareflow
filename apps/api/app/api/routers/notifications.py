@@ -61,9 +61,7 @@ def update_entity_notification_preferences(
     service: NotificationPreferenceService = Depends(get_notification_preference_service),
 ) -> NotificationPreferenceResponse:
     """Update notification channel preferences for a specific entity (e.g. retailer)."""
-    return service.update_preferences(
-        entity_type=entity_type, entity_id=entity_id, payload=payload
-    )
+    return service.update_preferences(entity_type=entity_type, entity_id=entity_id, payload=payload)
 
 
 @router.get("", response_model=NotificationListResponse)

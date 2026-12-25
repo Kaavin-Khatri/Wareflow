@@ -65,7 +65,9 @@ def test_low_stock_rule_triggers_with_suggested_reorder_qty():
     rule = LowStockRule()
     from app.services.alert_rules.base import AlertEvaluationContext
 
-    ctx = AlertEvaluationContext(product_repo=product_repo, stock_repo=stock_repo, invoice_repo=None)
+    ctx = AlertEvaluationContext(
+        product_repo=product_repo, stock_repo=stock_repo, invoice_repo=None
+    )
     results = rule.evaluate(ctx)
 
     assert len(results) == 1
@@ -98,7 +100,9 @@ def test_critical_stock_rule_stockout_and_low_threshold():
     rule = CriticalStockRule()
     from app.services.alert_rules.base import AlertEvaluationContext
 
-    ctx = AlertEvaluationContext(product_repo=product_repo, stock_repo=stock_repo, invoice_repo=None)
+    ctx = AlertEvaluationContext(
+        product_repo=product_repo, stock_repo=stock_repo, invoice_repo=None
+    )
     results = rule.evaluate(ctx)
 
     assert len(results) == 1
@@ -111,7 +115,12 @@ def test_critical_stock_rule_stockout_and_low_threshold():
 def test_expiring_batch_rule_triggers_within_30_day_window():
     """ExpiringBatchRule identifies batches expiring in <= 30 days with remaining inventory."""
     product_repo = InMemoryProductRepository()
-    prod_data = {"id": "prod-milk-1", "name": "Organic Milk Powder 1kg", "sku": "MILK-1K", "is_active": True}
+    prod_data = {
+        "id": "prod-milk-1",
+        "name": "Organic Milk Powder 1kg",
+        "sku": "MILK-1K",
+        "is_active": True,
+    }
     product_repo.create_product(prod_data)
 
     wh = Warehouse(id="wh-1", name="Vashi Cold Storage", is_active=True)
@@ -129,7 +138,9 @@ def test_expiring_batch_rule_triggers_within_30_day_window():
     rule = ExpiringBatchRule(threshold_days=30)
     from app.services.alert_rules.base import AlertEvaluationContext
 
-    ctx = AlertEvaluationContext(product_repo=product_repo, stock_repo=stock_repo, invoice_repo=None)
+    ctx = AlertEvaluationContext(
+        product_repo=product_repo, stock_repo=stock_repo, invoice_repo=None
+    )
     results = rule.evaluate(ctx)
 
     assert len(results) == 1
@@ -251,7 +262,9 @@ def test_24_hour_deduplication_guard_prevents_alert_spam():
     assert len(notif_repo._notifications) == 1
 
 
-def test_sales_order_confirmation_inline_triggers_low_stock_alert_instantly(mock_staff_user: CurrentUser):
+def test_sales_order_confirmation_inline_triggers_low_stock_alert_instantly(
+    mock_staff_user: CurrentUser,
+):
     """Dropping a product below its reorder_point via a sale triggers an alert immediately within seconds."""
     alert_log_repo = InMemoryAlertLogRepository()
     notif_repo = InMemoryNotificationRepository()
@@ -382,4 +395,3 @@ def test_alert_scheduler_trigger_now():
 
     scheduler.shutdown()
     assert scheduler.is_running is False
-

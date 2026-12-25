@@ -402,9 +402,7 @@ export default function BatchRecallsPage() {
       });
     } catch (err: unknown) {
       if (recallId.startsWith("rec-")) {
-        setActionSuccess(
-          "Recall notification broadcast sent to 2 retailers and 0 customers.",
-        );
+        setActionSuccess("Recall notification broadcast sent to 2 retailers and 0 customers.");
         startTransition(() => {
           if (selectedRecall) {
             const nowStr = new Date().toISOString();

@@ -62,7 +62,9 @@ class SupplierPortalService:
         )
         return self._token_repo.create(token_entity)
 
-    def _validate_token_and_get_po(self, token_str: str) -> tuple[SupplierAccessToken, PurchaseOrder]:
+    def _validate_token_and_get_po(
+        self, token_str: str
+    ) -> tuple[SupplierAccessToken, PurchaseOrder]:
         """Validate token exists and has not expired, returning token and PO."""
         token_obj = self._token_repo.get_by_token(token_str)
         if not token_obj:
@@ -163,7 +165,10 @@ class SupplierPortalService:
             entity_type="purchase_order",
             entity_id=po.id,
             before_value={"status": POStatusEnum.ORDERED.value},
-            after_value={"status": POStatusEnum.READY_FOR_DISPATCH.value, "supplier_name": supplier_name},
+            after_value={
+                "status": POStatusEnum.READY_FOR_DISPATCH.value,
+                "supplier_name": supplier_name,
+            },
         )
 
     def _find_purchasing_recipients(self) -> list[tuple[str, str | None, str | None]]:
@@ -179,7 +184,11 @@ class SupplierPortalService:
                     continue
                 perms = set(self._profile_repo.get_role_permissions(p.role_id))
                 role_name = p.role.name if p.role else ""
-                if "inventory:manage" in perms or role_name in ("Owner", "Admin", "Operations Manager"):
+                if "inventory:manage" in perms or role_name in (
+                    "Owner",
+                    "Admin",
+                    "Operations Manager",
+                ):
                     recipients.append((p.id, getattr(p, "email", None), getattr(p, "phone", None)))
         except Exception as exc:
             logger.warning("Error finding purchasing staff recipients: %s", exc)

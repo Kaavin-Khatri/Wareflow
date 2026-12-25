@@ -81,9 +81,7 @@ class ScheduledReportService:
                 return str(settings.business_name)
         return "WareFlow Wholesale Logistics"
 
-    def compile_weekly_report_data(
-        self, as_of: datetime | None = None
-    ) -> WeeklyReportData:
+    def compile_weekly_report_data(self, as_of: datetime | None = None) -> WeeklyReportData:
         """Aggregate all metrics for a 7-day period and compile the executive summary."""
         now = as_of or datetime.now(UTC)
         start_7d = now - timedelta(days=7)
@@ -115,11 +113,13 @@ class ScheduledReportService:
             p_id = p.id if hasattr(p, "id") else p["id"]
             p_name = p.name if hasattr(p, "name") else p.get("name", "Product")
             p_sku = getattr(p, "sku", "") if hasattr(p, "sku") else p.get("sku", "")
-            cost = float(getattr(p, "cost_price", 0.0) if hasattr(p, "cost_price") else p.get("cost_price", 0.0) or 0.0)
+            cost = float(
+                getattr(p, "cost_price", 0.0)
+                if hasattr(p, "cost_price")
+                else p.get("cost_price", 0.0) or 0.0
+            )
             min_stock = float(
-                getattr(p, "reorder_point", None)
-                or getattr(p, "min_stock_level", None)
-                or 10.0
+                getattr(p, "reorder_point", None) or getattr(p, "min_stock_level", None) or 10.0
                 if hasattr(p, "reorder_point") or hasattr(p, "min_stock_level")
                 else (p.get("reorder_point") or p.get("min_stock_level") or 10.0)
             )
@@ -136,7 +136,11 @@ class ScheduledReportService:
 
         for row in overview_data:
             prod = row.get("product")
-            p_id = prod.id if hasattr(prod, "id") else (prod.get("id") if isinstance(prod, dict) else row.get("product_id"))
+            p_id = (
+                prod.id
+                if hasattr(prod, "id")
+                else (prod.get("id") if isinstance(prod, dict) else row.get("product_id"))
+            )
             on_hand = float(row.get("total_on_hand", 0.0))
             product_on_hand_map[p_id] = on_hand
             min_stk = product_min_stock_map.get(p_id, 10.0)
@@ -187,7 +191,9 @@ class ScheduledReportService:
                         if hasattr(it, "qty") or hasattr(it, "quantity")
                         else (it.get("qty") or it.get("quantity") or 0.0)
                     )
-                    price = float(it.unit_price if hasattr(it, "unit_price") else it.get("unit_price", 0.0))
+                    price = float(
+                        it.unit_price if hasattr(it, "unit_price") else it.get("unit_price", 0.0)
+                    )
                     rev = qty * price
 
                     prod_7d_rev[p_id] = prod_7d_rev.get(p_id, 0.0) + rev
@@ -270,9 +276,7 @@ class ScheduledReportService:
                     else inv.get("total_amount", 0.0) or 0.0
                 )
                 payments = getattr(inv, "payments", []) or []
-                paid = sum(
-                    float(getattr(p, "amount", 0.0) or 0.0) for p in payments
-                )
+                paid = sum(float(getattr(p, "amount", 0.0) or 0.0) for p in payments)
                 overdue_amount_inr += max(0.0, total - paid)
 
         # 6. Highlights & Narrative
@@ -412,9 +416,16 @@ class ScheduledReportService:
 
         # --- 1. Header Banner ---
         story.append(Paragraph(f"<b>{biz_name.upper()}</b>", title_style))
-        story.append(Paragraph(f"Weekly Executive Business Summary — Period: {data.period_label} | Report ID: {data.report_id}", subtitle_style))
+        story.append(
+            Paragraph(
+                f"Weekly Executive Business Summary — Period: {data.period_label} | Report ID: {data.report_id}",
+                subtitle_style,
+            )
+        )
         story.append(Spacer(1, 8))
-        story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#4f46e5"), spaceAfter=10))
+        story.append(
+            HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#4f46e5"), spaceAfter=10)
+        )
 
         # --- 2. Executive KPI Scorecard Grid ---
         story.append(Paragraph("1. Executive Scorecard (7-Day Performance)", section_heading))
@@ -422,10 +433,16 @@ class ScheduledReportService:
             [
                 Paragraph("<b>Weekly Gross Revenue</b>", bold_cell),
                 Paragraph(f"₹{data.revenue_inr:,.0f}", bold_cell),
-                Paragraph(f"{'▲ +' if data.revenue_delta_pct >= 0 else '▼ '}{data.revenue_delta_pct:.1f}% vs prior wk", body_style),
+                Paragraph(
+                    f"{'▲ +' if data.revenue_delta_pct >= 0 else '▼ '}{data.revenue_delta_pct:.1f}% vs prior wk",
+                    body_style,
+                ),
                 Paragraph("<b>Gross Profit Margin</b>", bold_cell),
                 Paragraph(f"{data.gross_margin_pct:.1f}%", bold_cell),
-                Paragraph(f"{'▲ +' if data.gross_margin_delta_pct >= 0 else '▼ '}{data.gross_margin_delta_pct:.1f}% vs prior wk", body_style),
+                Paragraph(
+                    f"{'▲ +' if data.gross_margin_delta_pct >= 0 else '▼ '}{data.gross_margin_delta_pct:.1f}% vs prior wk",
+                    body_style,
+                ),
             ],
             [
                 Paragraph("<b>Total Stock Asset Value</b>", bold_cell),
@@ -446,12 +463,14 @@ class ScheduledReportService:
         ]
         t_kpis = Table(kpi_table_data, colWidths=[110, 75, 80, 110, 65, 80])
         t_kpis.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
-                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
-                ("PADDING", (0, 0), (-1, -1), 4),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
+                    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
+                    ("PADDING", (0, 0), (-1, -1), 4),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ]
+            )
         )
         story.append(t_kpis)
         story.append(Spacer(1, 10))
@@ -482,12 +501,14 @@ class ScheduledReportService:
 
         t_movers = Table(movers_rows, colWidths=[120, 65, 75, 120, 60, 80])
         t_movers.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e0e7ff")),
-                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
-                ("PADDING", (0, 0), (-1, -1), 3.5),
-                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e0e7ff")),
+                    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
+                    ("PADDING", (0, 0), (-1, -1), 3.5),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ]
+            )
         )
         story.append(t_movers)
         story.append(Spacer(1, 10))
@@ -496,21 +517,31 @@ class ScheduledReportService:
         story.append(Paragraph("3. Operational Highlights & Actionable Insights", section_heading))
         highlight_rows = []
         for h in data.highlights:
-            highlight_rows.append([
-                Paragraph(f"• <b>{h.title}</b>", bold_cell),
-                Paragraph(h.description, body_style),
-                Paragraph(h.metric_value or "", bold_cell),
-            ])
+            highlight_rows.append(
+                [
+                    Paragraph(f"• <b>{h.title}</b>", bold_cell),
+                    Paragraph(h.description, body_style),
+                    Paragraph(h.metric_value or "", bold_cell),
+                ]
+            )
         if not highlight_rows:
-            highlight_rows.append([Paragraph("No critical alerts logged this period.", body_style), Paragraph("", body_style), Paragraph("", body_style)])
+            highlight_rows.append(
+                [
+                    Paragraph("No critical alerts logged this period.", body_style),
+                    Paragraph("", body_style),
+                    Paragraph("", body_style),
+                ]
+            )
 
         t_hl = Table(highlight_rows, colWidths=[130, 310, 80])
         t_hl.setStyle(
-            TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f1f5f9")),
-                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
-                ("PADDING", (0, 0), (-1, -1), 4),
-            ])
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f1f5f9")),
+                    ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
+                    ("PADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
         )
         story.append(t_hl)
         story.append(Spacer(1, 10))
@@ -519,8 +550,15 @@ class ScheduledReportService:
         story.append(Paragraph("4. Executive Briefing", section_heading))
         story.append(Paragraph(data.narrative_summary, body_style))
         story.append(Spacer(1, 12))
-        story.append(HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#94a3b8"), spaceAfter=6))
-        story.append(Paragraph("Generated automatically by WareFlow Intelligence. For real-time drills, log in to your dashboard at wareflow.com.", subtitle_style))
+        story.append(
+            HRFlowable(width="100%", thickness=0.5, color=colors.HexColor("#94a3b8"), spaceAfter=6)
+        )
+        story.append(
+            Paragraph(
+                "Generated automatically by WareFlow Intelligence. For real-time drills, log in to your dashboard at wareflow.com.",
+                subtitle_style,
+            )
+        )
 
         doc.build(story)
         return buffer.getvalue()

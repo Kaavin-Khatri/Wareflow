@@ -94,7 +94,9 @@ def create_app() -> FastAPI:
     # Cross-Origin Resource Sharing (CORS)
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.allowed_origins if isinstance(settings.allowed_origins, list) else [settings.allowed_origins],
+        allow_origins=settings.allowed_origins
+        if isinstance(settings.allowed_origins, list)
+        else [settings.allowed_origins],
         allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:\d+)?$",
         allow_credentials=True,
         allow_methods=["*"],

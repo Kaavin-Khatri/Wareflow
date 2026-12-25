@@ -74,4 +74,3 @@ class SmartAlertItemResponse(BaseModel):
     target_roles: list[str] = Field(default_factory=list)
 
     model_config = ConfigDict(from_attributes=True)
-

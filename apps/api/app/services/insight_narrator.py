@@ -31,7 +31,7 @@ class InsightNarratorService:
         reorder_service: ReorderSuggestionService,
         dead_stock_service: DeadStockService,
         groq_api_key: str = "",
-        groq_model: str = "llama-3.3-70b-versatile",
+        groq_model: str = "openai/gpt-oss-120b",
         cache_ttl_days: int = 7,
     ) -> None:
         self.so_repo = so_repo
@@ -217,7 +217,7 @@ class InsightNarratorService:
             ],
             "response_format": {"type": "json_object"},
             "temperature": 0.2,
-            "max_tokens": 300,
+            "max_tokens": 1500,  # leaves room for models that reason before they answer
         }
 
         req = urllib.request.Request(
@@ -246,7 +246,9 @@ class InsightNarratorService:
         if metrics.weekly_revenue > 0:
             headline = f"Weekly Pulse: ₹{metrics.weekly_revenue:,.0f} Revenue Across {metrics.weekly_orders_count} Orders"
         elif metrics.reorder_needed_count > 0:
-            headline = f"Restock Alert: {metrics.reorder_needed_count} Products Require Replenishment"
+            headline = (
+                f"Restock Alert: {metrics.reorder_needed_count} Products Require Replenishment"
+            )
         else:
             headline = "Weekly Pulse: Stable Inventory & Operations"
 
@@ -266,9 +268,13 @@ class InsightNarratorService:
         # Sentence 2: Inventory risk & action
         alerts: list[str] = []
         if metrics.reorder_needed_count > 0:
-            alerts.append(f"{metrics.reorder_needed_count} items are currently at or below reorder threshold")
+            alerts.append(
+                f"{metrics.reorder_needed_count} items are currently at or below reorder threshold"
+            )
         if metrics.dead_stock_count > 0:
-            alerts.append(f"₹{metrics.dead_stock_capital:,.2f} in dormant capital is tied up across {metrics.dead_stock_count} stagnant products")
+            alerts.append(
+                f"₹{metrics.dead_stock_capital:,.2f} in dormant capital is tied up across {metrics.dead_stock_count} stagnant products"
+            )
 
         if alerts:
             s2 = " Action is advised as " + " and ".join(alerts) + "."

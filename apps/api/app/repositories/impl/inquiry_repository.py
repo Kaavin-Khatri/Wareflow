@@ -49,9 +49,8 @@ class InquiryRepository(InquiryRepositoryInterface):
         limit: int = 50,
     ) -> list[ProductInquiry]:
         """List inquiries for staff with optional status/product filters."""
-        query = (
-            self._session.query(ProductInquiry)
-            .options(joinedload(ProductInquiry.product), joinedload(ProductInquiry.retailer))
+        query = self._session.query(ProductInquiry).options(
+            joinedload(ProductInquiry.product), joinedload(ProductInquiry.retailer)
         )
         if status:
             query = query.filter(ProductInquiry.status == status)

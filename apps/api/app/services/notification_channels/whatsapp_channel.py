@@ -55,7 +55,10 @@ class WhatsAppChannel(BaseNotificationChannel):
         )
 
         if not phone:
-            logger.info("Skipping WhatsApp dispatch: No recipient phone number provided for user %s", payload.user_id)
+            logger.info(
+                "Skipping WhatsApp dispatch: No recipient phone number provided for user %s",
+                payload.user_id,
+            )
             return True
 
         if not self.client.is_configured:
@@ -97,24 +100,53 @@ class WhatsAppChannel(BaseNotificationChannel):
         meta = payload.metadata or {}
 
         # 1. Back in stock / Restock / Low stock alerts
-        if any(keyword in notif_type for keyword in ("stock", "restock", "inventory", "product", "batch")):
+        if any(
+            keyword in notif_type
+            for keyword in ("stock", "restock", "inventory", "product", "batch")
+        ):
             product_name = str(meta.get("product_name") or meta.get("name") or payload.title)
-            qty = str(meta.get("current_stock") or meta.get("quantity") or meta.get("suggested_reorder_qty") or "Available")
+            qty = str(
+                meta.get("current_stock")
+                or meta.get("quantity")
+                or meta.get("suggested_reorder_qty")
+                or "Available"
+            )
             uom = str(meta.get("uom") or meta.get("unit") or "units")
             link = str(meta.get("link") or "/portal/catalog")
             return self.STOCK_AVAILABLE_TEMPLATE, [product_name, qty, uom, link]
 
         # 2. Order Ready / Goods Ready / Dispatch / Delivery updates
-        if any(keyword in notif_type for keyword in ("order", "goods", "ready", "dispatch", "delivery", "shipping", "rma")):
-            order_number = str(meta.get("order_number") or meta.get("so_number") or meta.get("invoice_number") or meta.get("po_number") or payload.title)
-            recipient_name = str(meta.get("retailer_name") or meta.get("customer_name") or meta.get("recipient_name") or "Valued Customer")
-            summary = str(meta.get("summary") or meta.get("status") or meta.get("item_count") or (payload.body[:50] if payload.body else "Ready"))
+        if any(
+            keyword in notif_type
+            for keyword in ("order", "goods", "ready", "dispatch", "delivery", "shipping", "rma")
+        ):
+            order_number = str(
+                meta.get("order_number")
+                or meta.get("so_number")
+                or meta.get("invoice_number")
+                or meta.get("po_number")
+                or payload.title
+            )
+            recipient_name = str(
+                meta.get("retailer_name")
+                or meta.get("customer_name")
+                or meta.get("recipient_name")
+                or "Valued Customer"
+            )
+            summary = str(
+                meta.get("summary")
+                or meta.get("status")
+                or meta.get("item_count")
+                or (payload.body[:50] if payload.body else "Ready")
+            )
             link = str(meta.get("link") or "/portal/orders")
             return self.GOODS_READY_TEMPLATE, [order_number, recipient_name, summary, link]
 
         # Default fallback: use stock/update template with title, body snippet, date, link
         title = payload.title or "WareFlow Alert"
         body_snippet = payload.body[:40] if payload.body else "Notification"
-        date_str = str(payload.created_at.date() if hasattr(payload.created_at, "date") else "today")
+        date_str = str(
+            payload.created_at.date() if hasattr(payload.created_at, "date") else "today"
+        )
         link = str(meta.get("link") or "/portal")
         return self.STOCK_AVAILABLE_TEMPLATE, [title, body_snippet, date_str, link]

@@ -330,11 +330,17 @@ export function Topbar({ onMenuClick, onToggleSidebar, isSidebarCollapsed }: Top
             <button
               type="button"
               onClick={onToggleSidebar}
-              aria-label={isSidebarCollapsed ? "Expand Sidebar (Ctrl+B)" : "Collapse Sidebar (Ctrl+B)"}
+              aria-label={
+                isSidebarCollapsed ? "Expand Sidebar (Ctrl+B)" : "Collapse Sidebar (Ctrl+B)"
+              }
               title={isSidebarCollapsed ? "Expand Sidebar (Ctrl+B)" : "Collapse Sidebar (Ctrl+B)"}
               className="hidden lg:flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--surface-hover)] hover:bg-[var(--surface)] border border-[var(--glass-border)] text-[var(--text-muted)] hover:text-[var(--text)] transition-all cursor-pointer shadow-sm hover:scale-105"
             >
-              {isSidebarCollapsed ? <PanelLeftOpen className="w-4 h-4 text-[var(--accent)]" /> : <PanelLeftClose className="w-4 h-4" />}
+              {isSidebarCollapsed ? (
+                <PanelLeftOpen className="w-4 h-4 text-[var(--accent)]" />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" />
+              )}
             </button>
           )}
 
@@ -357,7 +363,9 @@ export function Topbar({ onMenuClick, onToggleSidebar, isSidebarCollapsed }: Top
           >
             <div className="flex items-center gap-2 truncate">
               <Search className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
-              <span className="hidden sm:inline truncate">Search across ERP (SKU, orders, invoices)...</span>
+              <span className="hidden sm:inline truncate">
+                Search across ERP (SKU, orders, invoices)...
+              </span>
               <span className="sm:hidden truncate">Search ERP...</span>
             </div>
             <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--glass-bg)] text-[10px] font-mono font-semibold text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:border-[var(--accent-border)] shrink-0">

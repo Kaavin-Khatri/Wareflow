@@ -175,9 +175,7 @@ def test_supplier_portal_expired_token_handling(supplier_fixture, po_fixture):
     assert "410" in str(exc_info.value) or "expired" in str(exc_info.value).lower()
 
 
-def test_supplier_portal_mark_ready_for_dispatch_flow(
-    supplier_fixture, po_fixture, staff_fixture
-):
+def test_supplier_portal_mark_ready_for_dispatch_flow(supplier_fixture, po_fixture, staff_fixture):
     token_repo = InMemorySupplierAccessTokenRepository()
     po_repo = InMemoryPurchaseOrderRepository(pos=[po_fixture])
 
@@ -228,9 +226,7 @@ def test_supplier_portal_mark_ready_for_dispatch_flow(
     assert po_fixture.po_number in wa_channel.sent[0].metadata["po_number"]
 
 
-def test_po_service_auto_generates_token_on_ordered(
-    supplier_fixture, product_fixture
-):
+def test_po_service_auto_generates_token_on_ordered(supplier_fixture, product_fixture):
     draft_po = PurchaseOrder(
         id="po-draft-01",
         po_number="PO-202608-0001",

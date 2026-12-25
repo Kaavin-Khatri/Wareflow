@@ -4,8 +4,14 @@ import React from "react";
 import { useTheme } from "./ThemeProvider";
 
 export default function GradientBackdrop() {
-  const { currentBackdrop, resolvedTheme, wallpaper, wallpaperOpacity, currentWallpaper, isLowPower } =
-    useTheme();
+  const {
+    currentBackdrop,
+    resolvedTheme,
+    wallpaper,
+    wallpaperOpacity,
+    currentWallpaper,
+    isLowPower,
+  } = useTheme();
 
   const orbs = resolvedTheme === "dark" ? currentBackdrop.darkOrbs : currentBackdrop.lightOrbs;
   const hasWallpaper = wallpaper !== "none" && !!currentWallpaper.imageSrc;
@@ -31,7 +37,8 @@ export default function GradientBackdrop() {
             style={{
               backgroundImage: `url(${currentWallpaper.imageSrc})`,
               opacity: (wallpaperOpacity || 35) / 100,
-              filter: resolvedTheme === "dark" ? "brightness(0.85) contrast(1.05)" : "brightness(0.95)",
+              filter:
+                resolvedTheme === "dark" ? "brightness(0.85) contrast(1.05)" : "brightness(0.95)",
             }}
           />
           {/* Tint Overlay to maintain WCAG text legibility & smooth liquid glass specular contrast */}

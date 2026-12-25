@@ -246,4 +246,3 @@ class InMemoryLeadRepository(LeadRepositoryInterface):
         lead.contacted = True
         lead.is_new = False
         return lead
-

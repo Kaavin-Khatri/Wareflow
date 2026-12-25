@@ -45,7 +45,11 @@ class DeadStockService:
             active_products = [
                 p
                 for p in products
-                if (p.get("is_active", True) if isinstance(p, dict) else getattr(p, "is_active", True))
+                if (
+                    p.get("is_active", True)
+                    if isinstance(p, dict)
+                    else getattr(p, "is_active", True)
+                )
             ]
 
         dead_items: list[DeadStockItem] = []
@@ -53,7 +57,9 @@ class DeadStockService:
 
         for prod in active_products:
             p_id = prod.get("id") if isinstance(prod, dict) else getattr(prod, "id", None)
-            p_name = prod.get("name") if isinstance(prod, dict) else getattr(prod, "name", "Product")
+            p_name = (
+                prod.get("name") if isinstance(prod, dict) else getattr(prod, "name", "Product")
+            )
             sku = prod.get("sku") if isinstance(prod, dict) else getattr(prod, "sku", "SKU")
             prod_cat_id = (
                 prod.get("category_id")

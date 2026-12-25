@@ -141,18 +141,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const backdropStyle = useSyncExternalStore(
     subscribe,
     getStoredBackdrop,
-    () => "midnight" as BackdropStyleId
+    () => "midnight" as BackdropStyleId,
   );
   const wallpaper = useSyncExternalStore(
     subscribe,
     getStoredWallpaper,
-    () => "none" as WallpaperId
+    () => "none" as WallpaperId,
   );
-  const wallpaperOpacity = useSyncExternalStore(
-    subscribe,
-    getStoredWallpaperOpacity,
-    () => 35
-  );
+  const wallpaperOpacity = useSyncExternalStore(subscribe, getStoredWallpaperOpacity, () => 35);
   const systemDark = useSyncExternalStore(subscribe, getSystemPrefersDark, () => true);
   const isLowPower = useSyncExternalStore(subscribe, getStoredLowPower, () => false);
 

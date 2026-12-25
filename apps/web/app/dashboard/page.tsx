@@ -205,7 +205,9 @@ export default function DashboardPage() {
   const [loadingDashboard, setLoadingDashboard] = useState(true);
   const [insight, setInsight] = useState<WeeklyInsight | null>(null);
   const [loadingInsight, setLoadingInsight] = useState(false);
-  const [dashboardTab, setDashboardTab] = useState<"pulse" | "velocity" | "stock" | "orders">("pulse");
+  const [dashboardTab, setDashboardTab] = useState<"pulse" | "velocity" | "stock" | "orders">(
+    "pulse",
+  );
   const [sideTab, setSideTab] = useState<"stock" | "receivables">("stock");
   const [isBriefingExpanded, setIsBriefingExpanded] = useState(true);
 
@@ -708,7 +710,9 @@ export default function DashboardPage() {
             )}
 
             {/* 4. Top Velocity Movers & Dead Stock Risk Grid */}
-            {(dashboardTab === "pulse" || dashboardTab === "velocity" || dashboardTab === "stock") && (
+            {(dashboardTab === "pulse" ||
+              dashboardTab === "velocity" ||
+              dashboardTab === "stock") && (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Top 5 Fastest-Moving Products */}
                 <GlassCard className="p-6 sm:p-7 space-y-4">
@@ -732,7 +736,10 @@ export default function DashboardPage() {
                           className="p-3.5 rounded-2xl bg-[var(--surface-hover)] border border-[var(--glass-border)] flex items-center justify-between gap-3 text-xs"
                         >
                           <div className="min-w-0">
-                            <div className="font-semibold text-white truncate" title={p.product_name}>
+                            <div
+                              className="font-semibold text-white truncate"
+                              title={p.product_name}
+                            >
                               {p.product_name}
                             </div>
                             <div className="text-[10px] text-[var(--text-muted)] font-mono mt-0.5">
@@ -779,7 +786,10 @@ export default function DashboardPage() {
                           className="p-3.5 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-center justify-between gap-3 text-xs"
                         >
                           <div className="min-w-0">
-                            <div className="font-semibold text-white truncate" title={p.product_name}>
+                            <div
+                              className="font-semibold text-white truncate"
+                              title={p.product_name}
+                            >
                               {p.product_name}
                             </div>
                             <div className="text-[10px] text-amber-300/80 font-mono mt-0.5">

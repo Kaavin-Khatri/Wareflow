@@ -93,14 +93,17 @@ def create_product(
 async def import_products_csv(
     request: Request,
     file: UploadFile = File(...),
-    dry_run: bool = Query(True, description="When True, validates and previews without committing to DB"),
+    dry_run: bool = Query(
+        True, description="When True, validates and previews without committing to DB"
+    ),
     current_user: CurrentUser = Depends(require_permission("inventory:manage")),
     import_service: ProductImportService = Depends(get_product_import_service),
 ) -> ProductImportResponse:
     """Upload CSV to preview or commit bulk catalog products with safe upsert-by-SKU."""
     if not file.filename or not (
         file.filename.lower().endswith(".csv")
-        or file.content_type in ("text/csv", "application/vnd.ms-excel", "text/plain", "application/octet-stream")
+        or file.content_type
+        in ("text/csv", "application/vnd.ms-excel", "text/plain", "application/octet-stream")
     ):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -156,7 +159,9 @@ def download_import_template_csv(
     return Response(
         content=template_str.encode("utf-8"),
         media_type="text/csv",
-        headers={"Content-Disposition": 'attachment; filename="wareflow_product_import_template.csv"'},
+        headers={
+            "Content-Disposition": 'attachment; filename="wareflow_product_import_template.csv"'
+        },
     )
 
 
@@ -395,7 +400,8 @@ def get_product_demand_forecast(
     id: str,
     horizon_days: int = Query(30, ge=1, le=365, description="Prediction horizon in days"),
     strategy: str | None = Query(
-        None, description="Forecasting strategy override ('moving_average', 'exponential_smoothing')"
+        None,
+        description="Forecasting strategy override ('moving_average', 'exponential_smoothing')",
     ),
     force_refresh: bool = Query(False, description="Bypass 24h cache and recompute immediately"),
     current_user: CurrentUser = Depends(get_current_user),
@@ -408,4 +414,3 @@ def get_product_demand_forecast(
         strategy_name=strategy,
         force_refresh=force_refresh,
     )
-

@@ -173,7 +173,9 @@ def get_current_user(
         if not is_2fa_enabled:
             two_fa_verified = True
         else:
-            header_val = request.headers.get("X-2FA-Verified") or request.headers.get("x-2fa-verified")
+            header_val = request.headers.get("X-2FA-Verified") or request.headers.get(
+                "x-2fa-verified"
+            )
             cookie_val = request.cookies.get("wareflow_2fa_verified")
             claims_val = claims.get("2fa_verified") or claims.get("is_2fa_verified")
             if (

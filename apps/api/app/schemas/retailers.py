@@ -58,7 +58,9 @@ class RetailerCreditLimitUpdateRequest(BaseModel):
 class RetailerInviteRequest(BaseModel):
     """Schema for inviting a retailer to the self-service portal."""
 
-    email: str | None = Field(None, description="Override email to send invite to (defaults to retailer's email)")
+    email: str | None = Field(
+        None, description="Override email to send invite to (defaults to retailer's email)"
+    )
     contact_person: str | None = Field(None, max_length=100)
     phone: str | None = Field(None, max_length=50)
 
@@ -97,4 +99,3 @@ class RetailerResponse(BaseModel):
         return max(0.0, float(self.credit_limit) - float(self.credit_balance))
 
     model_config = ConfigDict(from_attributes=True)
-

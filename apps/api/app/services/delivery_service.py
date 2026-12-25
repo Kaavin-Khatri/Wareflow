@@ -97,7 +97,9 @@ class DeliveryService:
                 detail=f"Delivery '{delivery_id}' not found.",
             )
 
-        if payload.status == DeliveryStatusEnum.FAILED and not (payload.notes and payload.notes.strip()):
+        if payload.status == DeliveryStatusEnum.FAILED and not (
+            payload.notes and payload.notes.strip()
+        ):
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail="A failed delivery requires a notes field explaining the failure reason.",
@@ -130,9 +132,8 @@ class DeliveryService:
             if order:
                 order.status = SOStatusEnum.DELIVERED
                 self.sales_order_repo.update(order)
-        elif payload.status == DeliveryStatusEnum.FAILED:
-            if self.notification_service and order:
-                self._dispatch_failure_notification(order, delivery)
+        elif payload.status == DeliveryStatusEnum.FAILED and self.notification_service and order:
+            self._dispatch_failure_notification(order, delivery)
 
     def _dispatch_failure_notification(self, order: SalesOrder, delivery: Delivery) -> None:
         buyer_name = self._resolve_buyer_name(order)
@@ -170,7 +171,9 @@ class DeliveryService:
         skip: int = 0,
     ) -> list[DeliveryResponse]:
         """List deliveries with optional status and driver filtering."""
-        deliveries = self.delivery_repo.list_all(status=status, driver_name=driver_name, limit=limit, skip=skip)
+        deliveries = self.delivery_repo.list_all(
+            status=status, driver_name=driver_name, limit=limit, skip=skip
+        )
         return [self._to_response(d) for d in deliveries]
 
     def _to_response(self, delivery: Delivery, order: SalesOrder | None = None) -> DeliveryResponse:

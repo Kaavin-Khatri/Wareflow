@@ -97,9 +97,7 @@ class ComparisonService:
             formatted_curr = (
                 f"{current_val:,.1f}" if current_val % 1 != 0 else f"{int(current_val):,}"
             )
-            formatted_pr = (
-                f"{prior_val:,.1f}" if prior_val % 1 != 0 else f"{int(prior_val):,}"
-            )
+            formatted_pr = f"{prior_val:,.1f}" if prior_val % 1 != 0 else f"{int(prior_val):,}"
 
         return ComparisonMetricResult(
             metric_key=metric_key,
@@ -162,7 +160,11 @@ class ComparisonService:
         eligible_orders = [
             o
             for o in all_orders
-            if (o.status.value.upper() if hasattr(o.status, "value") else str(getattr(o, "status", "")).upper())
+            if (
+                o.status.value.upper()
+                if hasattr(o.status, "value")
+                else str(getattr(o, "status", "")).upper()
+            )
             not in ("DRAFT", "CANCELLED", "VOID")
         ]
 
@@ -227,7 +229,11 @@ class ComparisonService:
         for row in overview_data:
             prod = row.get("product")
             if prod:
-                p_id = prod.id if hasattr(prod, "id") else (prod.get("id") if isinstance(prod, dict) else str(prod))
+                p_id = (
+                    prod.id
+                    if hasattr(prod, "id")
+                    else (prod.get("id") if isinstance(prod, dict) else str(prod))
+                )
             else:
                 p_id = row.get("product_id")
             cost = product_cost_map.get(p_id, 0.0)
@@ -242,8 +248,7 @@ class ComparisonService:
             loss_val = 0.0
             for m in movements:
                 raw_type = (
-                    getattr(m, "type", None)
-                    or getattr(m, "movement_type", None)
+                    getattr(m, "type", None) or getattr(m, "movement_type", None)
                     if hasattr(m, "type") or hasattr(m, "movement_type")
                     else (m.get("type") if isinstance(m, dict) else m.get("movement_type"))
                 )
@@ -288,41 +293,84 @@ class ComparisonService:
 
         # 6. Turnover Rate
         curr_avg_on_hand = total_curr_stock_units + (curr_sales["units_sold"] / 2.0)
-        curr_turnover = round(curr_sales["units_sold"] / curr_avg_on_hand, 2) if curr_avg_on_hand > 0 else 0.0
+        curr_turnover = (
+            round(curr_sales["units_sold"] / curr_avg_on_hand, 2) if curr_avg_on_hand > 0 else 0.0
+        )
 
         prior_avg_on_hand = total_curr_stock_units + (prior_sales["units_sold"] / 2.0)
-        prior_turnover = round(prior_sales["units_sold"] / prior_avg_on_hand, 2) if prior_avg_on_hand > 0 else 0.0
+        prior_turnover = (
+            round(prior_sales["units_sold"] / prior_avg_on_hand, 2)
+            if prior_avg_on_hand > 0
+            else 0.0
+        )
 
         # Build period scorecard
         period_label = f"vs prior {window_days}d"
         metrics: dict[str, ComparisonMetricResult] = {
             "revenue": self.compute_metric_delta(
-                "revenue", "Gross Revenue", curr_sales["revenue"], prior_sales["revenue"], yoy_sales["revenue"],
-                higher_is_better=True, period_label=period_label, is_currency=True
+                "revenue",
+                "Gross Revenue",
+                curr_sales["revenue"],
+                prior_sales["revenue"],
+                yoy_sales["revenue"],
+                higher_is_better=True,
+                period_label=period_label,
+                is_currency=True,
             ),
             "gross_margin": self.compute_metric_delta(
-                "gross_margin", "Gross Profit", curr_sales["margin_inr"], prior_sales["margin_inr"], yoy_sales["margin_inr"],
-                higher_is_better=True, period_label=period_label, is_currency=True
+                "gross_margin",
+                "Gross Profit",
+                curr_sales["margin_inr"],
+                prior_sales["margin_inr"],
+                yoy_sales["margin_inr"],
+                higher_is_better=True,
+                period_label=period_label,
+                is_currency=True,
             ),
             "gross_margin_pct": self.compute_metric_delta(
-                "gross_margin_pct", "Gross Margin %", curr_sales["margin_pct"], prior_sales["margin_pct"], yoy_sales["margin_pct"],
-                higher_is_better=True, period_label=period_label, is_pct=True
+                "gross_margin_pct",
+                "Gross Margin %",
+                curr_sales["margin_pct"],
+                prior_sales["margin_pct"],
+                yoy_sales["margin_pct"],
+                higher_is_better=True,
+                period_label=period_label,
+                is_pct=True,
             ),
             "units_sold": self.compute_metric_delta(
-                "units_sold", "Units Sold", curr_sales["units_sold"], prior_sales["units_sold"], yoy_sales["units_sold"],
-                higher_is_better=True, period_label=period_label
+                "units_sold",
+                "Units Sold",
+                curr_sales["units_sold"],
+                prior_sales["units_sold"],
+                yoy_sales["units_sold"],
+                higher_is_better=True,
+                period_label=period_label,
             ),
             "turnover_ratio": self.compute_metric_delta(
-                "turnover_ratio", "Inventory Turnover", curr_turnover, prior_turnover,
-                higher_is_better=True, period_label=period_label
+                "turnover_ratio",
+                "Inventory Turnover",
+                curr_turnover,
+                prior_turnover,
+                higher_is_better=True,
+                period_label=period_label,
             ),
             "stock_valuation": self.compute_metric_delta(
-                "stock_valuation", "Stock Valuation", total_curr_stock_val, total_curr_stock_val,
-                higher_is_better=True, period_label=period_label, is_currency=True
+                "stock_valuation",
+                "Stock Valuation",
+                total_curr_stock_val,
+                total_curr_stock_val,
+                higher_is_better=True,
+                period_label=period_label,
+                is_currency=True,
             ),
             "shrinkage_value": self.compute_metric_delta(
-                "shrinkage_value", "Shrinkage & Damage", curr_shrinkage, prior_shrinkage,
-                higher_is_better=False, period_label=period_label, is_currency=True
+                "shrinkage_value",
+                "Shrinkage & Damage",
+                curr_shrinkage,
+                prior_shrinkage,
+                higher_is_better=False,
+                period_label=period_label,
+                is_currency=True,
             ),
         }
 

@@ -129,7 +129,9 @@ def assign_order_delivery(
     delivery_service: DeliveryService = Depends(get_delivery_service),
 ) -> DeliveryResponse:
     """Assign a driver and vehicle to a packed sales order, advancing order status to shipped."""
-    return delivery_service.assign_delivery(sales_order_id=id, payload=payload, current_user=current_user)
+    return delivery_service.assign_delivery(
+        sales_order_id=id, payload=payload, current_user=current_user
+    )
 
 
 @router.get(
@@ -208,5 +210,3 @@ def download_sales_order_pdf(
         media_type="application/pdf",
         headers={"Content-Disposition": f'inline; filename="SO_{id}.pdf"'},
     )
-
-

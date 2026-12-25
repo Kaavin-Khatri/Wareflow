@@ -59,16 +59,18 @@ class InAppChannel(BaseNotificationChannel):
                 .collection("items")
                 .document(payload.id)
             )
-            doc_ref.set({
-                "id": payload.id,
-                "user_id": payload.user_id,
-                "type": payload.type,
-                "title": payload.title,
-                "body": payload.body,
-                "is_read": False,
-                "metadata": payload.metadata,
-                "created_at": payload.created_at.isoformat(),
-            })
+            doc_ref.set(
+                {
+                    "id": payload.id,
+                    "user_id": payload.user_id,
+                    "type": payload.type,
+                    "title": payload.title,
+                    "body": payload.body,
+                    "is_read": False,
+                    "metadata": payload.metadata,
+                    "created_at": payload.created_at.isoformat(),
+                }
+            )
             logger.debug("Pushed realtime notification to Firestore: doc=%s", payload.id)
         except Exception as exc:
             logger.warning("Failed to write notification to Firestore realtime mirror: %s", exc)

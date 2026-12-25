@@ -266,9 +266,12 @@ export function LeadDiscoveryView() {
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-[var(--text)]">Two-Factor Authentication Required</h4>
+              <h4 className="text-sm font-bold text-[var(--text)]">
+                Two-Factor Authentication Required
+              </h4>
               <p className="text-xs text-[var(--text-muted)]">
-                Administrative access to retail lead intelligence requires two-factor TOTP verification.
+                Administrative access to retail lead intelligence requires two-factor TOTP
+                verification.
               </p>
             </div>
           </div>

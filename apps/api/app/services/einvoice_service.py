@@ -8,6 +8,8 @@ Complies with statutory Indian GST e-invoicing specifications:
 - Pluggable GSP/Sandbox provider for cost-free testing and threshold-based deferral.
 """
 
+from __future__ import annotations
+
 import hashlib
 import json
 import math
@@ -190,7 +192,7 @@ class EinvoiceService:
         self,
         invoice_id: str,
         force_sandbox: bool = False,
-        current_user: "CurrentUser | None" = None,
+        current_user: CurrentUser | None = None,
     ) -> EInvoiceGenerateResponse:
         """
         Generate or fetch an official 64-hex IRN, Acknowledgment No, and signed QR Code.
@@ -262,7 +264,7 @@ class EinvoiceService:
         self,
         invoice_id: str,
         payload: EWayBillGenerateRequest,
-        current_user: "CurrentUser | None" = None,
+        current_user: CurrentUser | None = None,
     ) -> EWayBillResponse:
         """
         Generate statutory 12-digit E-Way Bill Number for goods transit.

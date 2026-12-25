@@ -83,7 +83,10 @@ export default function LandingPage() {
             <HeroScene />
           </div>
 
-          {/* Live Telemetry Strip */}
+          {/* Sample figures: illustrative, not live data */}
+          <p className="text-sm text-[var(--text-muted)]">
+            Sample figures, to show what the dashboard tracks
+          </p>
           <div
             id="telemetry"
             className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl pt-4"
@@ -115,13 +118,11 @@ export default function LandingPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-[var(--surface-elevated)]/40 border border-[var(--glass-border)] backdrop-blur-xl text-left shadow-lg hover:border-[var(--accent-border)] transition-all">
-              <div className="text-xs text-[var(--text-muted)] font-medium">API Uptime</div>
+              <div className="text-xs text-[var(--text-muted)] font-medium">Automated Tests</div>
               <div className="text-xl sm:text-2xl font-black text-[var(--text)] font-mono mt-1">
-                99.98%
+                600
               </div>
-              <div className="text-[11px] text-emerald-400 font-mono mt-1">
-                Supabase + FastAPI
-              </div>
+              <div className="text-[11px] text-emerald-400 font-mono mt-1">339 API, 261 web</div>
             </div>
           </div>
         </section>
@@ -185,7 +186,9 @@ export default function LandingPage() {
               <div className="w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shadow-sm">
                 <Layers className="w-5 h-5" />
               </div>
-              <GlassCardTitle className="text-lg font-bold">Append-Only Stock Ledger</GlassCardTitle>
+              <GlassCardTitle className="text-lg font-bold">
+                Append-Only Stock Ledger
+              </GlassCardTitle>
               <GlassCardDescription className="text-xs leading-relaxed text-[var(--text-muted)]">
                 Stock levels are never mutated in-place. Every inbound GRN, dispatch, return, and
                 adjustment is stored as an immutable signed movement event.

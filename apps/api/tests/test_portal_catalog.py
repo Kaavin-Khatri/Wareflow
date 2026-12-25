@@ -60,13 +60,23 @@ def _setup_portal_catalog_env():
     retailer_repo = InMemoryRetailerRepository(initial_data=[ret_standard, ret_silver, ret_gold])
 
     # 2. Retailer Users
-    user_std = RetailerUser(id="uid_ret_std", retailer_id="ret-standard-1", email="standard@store.com", is_active=True)
-    user_sil = RetailerUser(id="uid_ret_sil", retailer_id="ret-silver-1", email="silver@hyper.com", is_active=True)
-    user_gld = RetailerUser(id="uid_ret_gld", retailer_id="ret-gold-1", email="gold@enterprise.com", is_active=True)
-    retailer_user_repo = InMemoryRetailerUserRepository(initial_users=[user_std, user_sil, user_gld])
+    user_std = RetailerUser(
+        id="uid_ret_std", retailer_id="ret-standard-1", email="standard@store.com", is_active=True
+    )
+    user_sil = RetailerUser(
+        id="uid_ret_sil", retailer_id="ret-silver-1", email="silver@hyper.com", is_active=True
+    )
+    user_gld = RetailerUser(
+        id="uid_ret_gld", retailer_id="ret-gold-1", email="gold@enterprise.com", is_active=True
+    )
+    retailer_user_repo = InMemoryRetailerUserRepository(
+        initial_users=[user_std, user_sil, user_gld]
+    )
 
     # 3. Staff Profile
-    staff_profile = Profile(id="uid_staff_admin", email="admin@wareflow.com", is_active=True, role_id="role-admin")
+    staff_profile = Profile(
+        id="uid_staff_admin", email="admin@wareflow.com", is_active=True, role_id="role-admin"
+    )
     profile_repo = InMemoryProfileRepository(initial_profiles=[staff_profile])
 
     # 4. Categories & Products
@@ -129,8 +139,20 @@ def _setup_portal_catalog_env():
 
     # 5. Stock Batches
     warehouse = Warehouse(id="wh-main", name="Central Warehouse", location="Mumbai", is_active=True)
-    batch_rice = StockBatch(id="b-rice-1", product_id="prod-rice-1", warehouse_id="wh-main", batch_no="B-R1", quantity=100.0)
-    batch_tea = StockBatch(id="b-tea-1", product_id="prod-tea-1", warehouse_id="wh-main", batch_no="B-T1", quantity=15.0)
+    batch_rice = StockBatch(
+        id="b-rice-1",
+        product_id="prod-rice-1",
+        warehouse_id="wh-main",
+        batch_no="B-R1",
+        quantity=100.0,
+    )
+    batch_tea = StockBatch(
+        id="b-tea-1",
+        product_id="prod-tea-1",
+        warehouse_id="wh-main",
+        batch_no="B-T1",
+        quantity=15.0,
+    )
     # sugar has 0 stock batches
 
     stock_repo = InMemoryStockRepository(
@@ -165,9 +187,30 @@ def test_retailers_on_different_tiers_see_different_prices():
     env = _setup_portal_catalog_env()
     service: PortalAuthService = env["service"]
 
-    user_std = CurrentUser(id="uid_ret_std", email="standard@store.com", role="Retailer", permissions=set(), account_type="retailer", retailer_id="ret-standard-1")
-    user_sil = CurrentUser(id="uid_ret_sil", email="silver@hyper.com", role="Retailer", permissions=set(), account_type="retailer", retailer_id="ret-silver-1")
-    user_gld = CurrentUser(id="uid_ret_gld", email="gold@enterprise.com", role="Retailer", permissions=set(), account_type="retailer", retailer_id="ret-gold-1")
+    user_std = CurrentUser(
+        id="uid_ret_std",
+        email="standard@store.com",
+        role="Retailer",
+        permissions=set(),
+        account_type="retailer",
+        retailer_id="ret-standard-1",
+    )
+    user_sil = CurrentUser(
+        id="uid_ret_sil",
+        email="silver@hyper.com",
+        role="Retailer",
+        permissions=set(),
+        account_type="retailer",
+        retailer_id="ret-silver-1",
+    )
+    user_gld = CurrentUser(
+        id="uid_ret_gld",
+        email="gold@enterprise.com",
+        role="Retailer",
+        permissions=set(),
+        account_type="retailer",
+        retailer_id="ret-gold-1",
+    )
 
     catalog_std = service.get_retailer_catalog(user_std)
     catalog_sil = service.get_retailer_catalog(user_sil)
@@ -204,12 +247,19 @@ def test_stock_availability_bands_and_privacy_guarantee():
     """QA 2: Stock status displays privacy-preserving Available / Low / Out with zero exact quantity leak."""
     env = _setup_portal_catalog_env()
     service: PortalAuthService = env["service"]
-    user_std = CurrentUser(id="uid_ret_std", email="standard@store.com", role="Retailer", permissions=set(), account_type="retailer", retailer_id="ret-standard-1")
+    user_std = CurrentUser(
+        id="uid_ret_std",
+        email="standard@store.com",
+        role="Retailer",
+        permissions=set(),
+        account_type="retailer",
+        retailer_id="ret-standard-1",
+    )
 
     catalog = service.get_retailer_catalog(user_std)
 
     rice = next(p for p in catalog if p.sku == "RIC-BAS-001")  # on_hand = 100 > reorder_point 20
-    tea = next(p for p in catalog if p.sku == "TEA-ASS-001")    # on_hand = 15 <= reorder_point 30
+    tea = next(p for p in catalog if p.sku == "TEA-ASS-001")  # on_hand = 15 <= reorder_point 30
     sugar = next(p for p in catalog if p.sku == "SUG-REF-001")  # on_hand = 0
 
     assert rice.availability == "Available"
@@ -228,7 +278,14 @@ def test_catalog_search_and_category_filtering():
     """QA 3: Search and category filters narrow catalog results correctly."""
     env = _setup_portal_catalog_env()
     service: PortalAuthService = env["service"]
-    user_std = CurrentUser(id="uid_ret_std", email="standard@store.com", role="Retailer", permissions=set(), account_type="retailer", retailer_id="ret-standard-1")
+    user_std = CurrentUser(
+        id="uid_ret_std",
+        email="standard@store.com",
+        role="Retailer",
+        permissions=set(),
+        account_type="retailer",
+        retailer_id="ret-standard-1",
+    )
 
     # 1. Search by name "Basmati"
     results_search = service.get_retailer_catalog(user_std, search="Basmati")

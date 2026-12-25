@@ -31,9 +31,7 @@ class WarehouseAnalyticsService:
         self.stock_repo = stock_repo
         self.product_repo = product_repo
 
-    def get_warehouse_breakdown(
-        self, as_of: datetime | None = None
-    ) -> WarehouseBreakdownResponse:
+    def get_warehouse_breakdown(self, as_of: datetime | None = None) -> WarehouseBreakdownResponse:
         """Calculate inventory holding values and 30-day throughput per warehouse facility."""
         now = as_of or datetime.now(UTC)
         cutoff_30d = now - timedelta(days=30)
@@ -43,7 +41,11 @@ class WarehouseAnalyticsService:
         product_cost_map = {}
         for p in products:
             p_id = p.id if hasattr(p, "id") else p["id"]
-            cost = float(getattr(p, "cost_price", 0.0) if hasattr(p, "cost_price") else p.get("cost_price", 0.0) or 0.0)
+            cost = float(
+                getattr(p, "cost_price", 0.0)
+                if hasattr(p, "cost_price")
+                else p.get("cost_price", 0.0) or 0.0
+            )
             product_cost_map[p_id] = cost
 
         # Fetch all stock movements for the 30-day window
@@ -70,7 +72,11 @@ class WarehouseAnalyticsService:
         for row in overview_data:
             prod = row.get("product")
             if prod:
-                p_id = prod.id if hasattr(prod, "id") else (prod.get("id") if isinstance(prod, dict) else str(prod))
+                p_id = (
+                    prod.id
+                    if hasattr(prod, "id")
+                    else (prod.get("id") if isinstance(prod, dict) else str(prod))
+                )
             else:
                 p_id = row.get("product_id")
 
@@ -97,9 +103,19 @@ class WarehouseAnalyticsService:
 
             wh_metrics[w_id]["movements_30d"] += 1
 
-            if m_type in (StockMovementTypeEnum.IN.value, "in", StockMovementTypeEnum.RETURN_IN.value, "return_in"):
+            if m_type in (
+                StockMovementTypeEnum.IN.value,
+                "in",
+                StockMovementTypeEnum.RETURN_IN.value,
+                "return_in",
+            ):
                 wh_metrics[w_id]["inbound_30d"] += abs(qty)
-            elif m_type in (StockMovementTypeEnum.OUT.value, "out", StockMovementTypeEnum.RETURN_OUT.value, "return_out"):
+            elif m_type in (
+                StockMovementTypeEnum.OUT.value,
+                "out",
+                StockMovementTypeEnum.RETURN_OUT.value,
+                "return_out",
+            ):
                 wh_metrics[w_id]["outbound_30d"] += abs(qty)
             elif m_type == StockMovementTypeEnum.TRANSFER.value or m_type == "transfer":
                 if qty > 0:

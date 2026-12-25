@@ -687,11 +687,7 @@ export default function RetailerLedgerPage() {
               <label className="block text-xs font-medium text-[var(--text)] mb-1.5">
                 Payment Date
               </label>
-              <GlassDatePicker
-                value={payDate}
-                onChange={setPayDate}
-                size="sm"
-              />
+              <GlassDatePicker value={payDate} onChange={setPayDate} size="sm" />
             </div>
 
             <div>

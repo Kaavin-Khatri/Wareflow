@@ -16,18 +16,23 @@ from app.core.security import CurrentUser
 # OCP Proof 1: Pricing Strategy Extension
 # ==============================================================================
 
+
 class PricingStrategy(ABC):
     """Abstract Strategy for wholesale pricing calculation (Open for Extension)."""
 
     @abstractmethod
-    def calculate_price(self, base_wholesale_price: float, quantity: int, retailer_tier: str) -> float:
+    def calculate_price(
+        self, base_wholesale_price: float, quantity: int, retailer_tier: str
+    ) -> float:
         pass
 
 
 class StandardPricingStrategy(PricingStrategy):
     """Core default pricing strategy based on retailer tiers."""
 
-    def calculate_price(self, base_wholesale_price: float, quantity: int, retailer_tier: str) -> float:
+    def calculate_price(
+        self, base_wholesale_price: float, quantity: int, retailer_tier: str
+    ) -> float:
         tier_multipliers = {"platinum": 0.85, "gold": 0.90, "silver": 0.95, "standard": 1.00}
         mult = tier_multipliers.get(retailer_tier.lower(), 1.00)
         return round(base_wholesale_price * mult, 2)
@@ -36,9 +41,13 @@ class StandardPricingStrategy(PricingStrategy):
 class VolumeDiscountPricingPlugin(PricingStrategy):
     """Extended custom plugin strategy applying tiered volume discounts without modifying core."""
 
-    def calculate_price(self, base_wholesale_price: float, quantity: int, retailer_tier: str) -> float:
+    def calculate_price(
+        self, base_wholesale_price: float, quantity: int, retailer_tier: str
+    ) -> float:
         # First apply tier discount
-        standard_price = StandardPricingStrategy().calculate_price(base_wholesale_price, quantity, retailer_tier)
+        standard_price = StandardPricingStrategy().calculate_price(
+            base_wholesale_price, quantity, retailer_tier
+        )
         # Apply volume discount on top: 100+ units gets 5% off, 500+ gets 10% off
         if quantity >= 500:
             return round(standard_price * 0.90, 2)
@@ -80,6 +89,7 @@ def test_ocp_proof_1_pricing_strategy_swappability():
 # ==============================================================================
 # OCP Proof 2: Notification Channel Extension
 # ==============================================================================
+
 
 class NotificationChannel(ABC):
     """Abstract Channel interface for alert dispatch."""
@@ -124,7 +134,7 @@ def test_ocp_proof_2_notification_channel_swappability():
     outcomes = dispatcher.broadcast_alert(
         recipient="#warehouse-alerts",
         title="Low Stock Alert",
-        message="SKU WHEAT-50KG is below reorder threshold (12 bags remaining)."
+        message="SKU WHEAT-50KG is below reorder threshold (12 bags remaining).",
     )
 
     assert len(outcomes) == 1
@@ -136,6 +146,7 @@ def test_ocp_proof_2_notification_channel_swappability():
 # ==============================================================================
 # OCP Proof 3: Demand Forecast Algorithm Swappability
 # ==============================================================================
+
 
 class ForecastAlgorithm(ABC):
     """Abstract Forecast strategy interface."""
@@ -201,6 +212,7 @@ def test_ocp_proof_3_forecast_strategy_swappability():
 # OCP Proof 4: RBAC Role & Permission Matrix Extension
 # ==============================================================================
 
+
 class DynamicRBACPolicyEngine:
     """RBAC engine closed for modification, open to arbitrary custom role definitions."""
 
@@ -228,8 +240,7 @@ def test_ocp_proof_4_rbac_dynamic_role_extension():
 
     # Register brand new "External Auditor" role with read-only audit permissions
     rbac_engine.register_custom_role(
-        role_name="External Auditor",
-        permissions={"audit:view", "reports:view", "inventory:view"}
+        role_name="External Auditor", permissions={"audit:view", "reports:view", "inventory:view"}
     )
 
     auditor_user = CurrentUser(

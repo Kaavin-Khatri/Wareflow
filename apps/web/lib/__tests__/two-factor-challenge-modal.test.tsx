@@ -35,7 +35,7 @@ describe("TwoFactorChallengeModal", () => {
     window.dispatchEvent(
       new CustomEvent("wareflow:2fa-required", {
         detail: { endpoint: "/categories" },
-      })
+      }),
     );
 
     expect(await screen.findByText("Two-Factor Verification Required")).toBeTruthy();

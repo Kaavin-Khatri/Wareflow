@@ -124,7 +124,11 @@ class SearchService:
             so_no_lower = (so.so_number or "").lower()
             party_name = ""
             if getattr(so, "retailer", None):
-                party_name = getattr(so.retailer, "name", None) or getattr(so.retailer, "store_name", "") or ""
+                party_name = (
+                    getattr(so.retailer, "name", None)
+                    or getattr(so.retailer, "store_name", "")
+                    or ""
+                )
             elif getattr(so, "customer", None) and getattr(so.customer, "name", None):
                 party_name = so.customer.name
             party_lower = party_name.lower()
@@ -208,7 +212,11 @@ class SearchService:
             elif getattr(inv, "sales_order", None):
                 so = inv.sales_order
                 if getattr(so, "retailer", None):
-                    buyer_name = getattr(so.retailer, "name", None) or getattr(so.retailer, "store_name", "") or ""
+                    buyer_name = (
+                        getattr(so.retailer, "name", None)
+                        or getattr(so.retailer, "store_name", "")
+                        or ""
+                    )
                 elif getattr(so, "customer", None):
                     buyer_name = getattr(so.customer, "name", "") or ""
             buyer_lower = buyer_name.lower()

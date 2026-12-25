@@ -234,7 +234,9 @@ def test_http_subscribe_unsubscribe_and_list_endpoints():
     sub_repo = InMemoryStockSubscriptionRepository()
     mock_service = StockSubscriptionService(
         subscription_repo=sub_repo,
-        product_repo=MockProductRepo([Product(id="test-prod-1", sku="SKU-1", name="Product 1", unit="kg", reorder_point=10)]),
+        product_repo=MockProductRepo(
+            [Product(id="test-prod-1", sku="SKU-1", name="Product 1", unit="kg", reorder_point=10)]
+        ),
         retailer_repo=MockRetailerRepo([Retailer(id="test-ret-1", name="Retailer 1")]),
     )
 
@@ -357,4 +359,3 @@ def test_stock_service_receive_stock_triggers_restock_alert_inline():
 
     # 4. Verify subscription was auto-deactivated
     assert len(sub_repo.list_active_for_product("prod-wheat-1")) == 0
-

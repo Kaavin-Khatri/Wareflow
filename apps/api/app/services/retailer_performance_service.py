@@ -119,9 +119,7 @@ class RetailerPerformanceService:
                 if days_since_last > threshold_days:
                     is_churn_risk = True
                     churn_risk_count += 1
-                    churn_reason = (
-                        f"No order in {days_since_last} days (exceeds 2x historical average of {avg_gap:.1f}d)"
-                    )
+                    churn_reason = f"No order in {days_since_last} days (exceeds 2x historical average of {avg_gap:.1f}d)"
             else:
                 # Registered retailer with 0 lifetime orders
                 ret_created = getattr(ret, "created_at", None) or now

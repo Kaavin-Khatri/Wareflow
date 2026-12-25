@@ -74,7 +74,9 @@ class OwnerDashboardService:
 
         for prod in active_products:
             p_id = str(prod.get("id") if isinstance(prod, dict) else getattr(prod, "id", ""))
-            p_name = str(prod.get("name") if isinstance(prod, dict) else getattr(prod, "name", "Product"))
+            p_name = str(
+                prod.get("name") if isinstance(prod, dict) else getattr(prod, "name", "Product")
+            )
             sku = str(prod.get("sku") if isinstance(prod, dict) else getattr(prod, "sku", "SKU"))
             reorder_point = float(
                 prod.get("reorder_point", 0)
@@ -151,11 +153,7 @@ class OwnerDashboardService:
         thirty_days_ago = now - timedelta(days=30)
 
         for so in sales_orders:
-            st = (
-                so.status.value.lower()
-                if hasattr(so.status, "value")
-                else str(so.status).lower()
-            )
+            st = so.status.value.lower() if hasattr(so.status, "value") else str(so.status).lower()
             # Count open sales orders
             if st in ("draft", "confirmed", "packed", "shipped"):
                 open_sos_count += 1
@@ -176,7 +174,8 @@ class OwnerDashboardService:
 
                     if (
                         isinstance(so_dt, datetime)
-                        and (so_dt if so_dt.tzinfo else so_dt.replace(tzinfo=UTC)) >= thirty_days_ago
+                        and (so_dt if so_dt.tzinfo else so_dt.replace(tzinfo=UTC))
+                        >= thirty_days_ago
                     ):
                         # Aggregate product sales volume
                         for item in getattr(so, "items", []):
@@ -198,9 +197,7 @@ class OwnerDashboardService:
         open_pos_count = 0
         for po in purchase_orders:
             po_status = (
-                po.status.value.lower()
-                if hasattr(po.status, "value")
-                else str(po.status).lower()
+                po.status.value.lower() if hasattr(po.status, "value") else str(po.status).lower()
             )
             if po_status in (
                 POStatusEnum.DRAFT.value.lower(),
@@ -237,7 +234,9 @@ class OwnerDashboardService:
             paid_amt = (
                 float(inv.paid_amount)
                 if hasattr(inv, "paid_amount") and inv.paid_amount is not None
-                else sum(float(getattr(p, "amount", 0.0) or 0.0) for p in getattr(inv, "payments", []))
+                else sum(
+                    float(getattr(p, "amount", 0.0) or 0.0) for p in getattr(inv, "payments", [])
+                )
             )
             balance = float(inv.total_amount or 0.0) - paid_amt
             if balance > 0.001 and inv_st not in ("paid", InvoiceStatusEnum.PAID.value.lower()):
@@ -247,7 +246,11 @@ class OwnerDashboardService:
                 due_raw = getattr(inv, "due_date", None)
                 if due_raw is None and hasattr(inv, "invoice_date") and inv.invoice_date:
                     # Default credit terms: 30 days from invoice_date
-                    inv_d = inv.invoice_date.date() if isinstance(inv.invoice_date, datetime) else inv.invoice_date
+                    inv_d = (
+                        inv.invoice_date.date()
+                        if isinstance(inv.invoice_date, datetime)
+                        else inv.invoice_date
+                    )
                     due_raw = inv_d + timedelta(days=30)
 
                 due_date_val: date | None = None
@@ -352,9 +355,7 @@ class OwnerDashboardService:
 
         # 10. Check Empty State
         is_empty_state = (
-            len(active_products) == 0
-            and len(sales_orders) == 0
-            and len(purchase_orders) == 0
+            len(active_products) == 0 and len(sales_orders) == 0 and len(purchase_orders) == 0
         )
 
         return OwnerDashboardResponse(
@@ -434,7 +435,9 @@ class OwnerDashboardService:
                     continue
 
                 if m_date_str in daily_buckets:
-                    raw_type = m.get("type") if m.get("type") is not None else m.get("movement_type", "")
+                    raw_type = (
+                        m.get("type") if m.get("type") is not None else m.get("movement_type", "")
+                    )
                     m_type = str(raw_type.value if hasattr(raw_type, "value") else raw_type).lower()
                     qty = abs(float(m.get("quantity", 0.0)))
                     if m_type in ("in", "return_in"):

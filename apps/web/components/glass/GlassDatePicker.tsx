@@ -2,7 +2,13 @@
 
 import React, { useState, useRef, useEffect, useId, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, RotateCcw, Check } from "lucide-react";
+import {
+  Calendar as CalendarIcon,
+  ChevronLeft,
+  ChevronRight,
+  RotateCcw,
+  Check,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SPRING_PRESETS } from "../motion/MotionProvider";
 
@@ -24,8 +30,18 @@ export interface GlassDatePickerProps {
 }
 
 const MONTH_NAMES = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const WEEK_DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
@@ -172,17 +188,11 @@ export function GlassDatePicker({
       className={cn(
         "relative inline-block w-full min-w-[140px] text-left select-none",
         isOpen ? "z-[60]" : "z-auto",
-        className
+        className,
       )}
     >
       {/* Hidden input for form and test compatibility */}
-      <input
-        type="hidden"
-        id={datePickerId}
-        name={name}
-        value={value}
-        required={required}
-      />
+      <input type="hidden" id={datePickerId} name={name} value={value} required={required} />
 
       {/* Glass Trigger Button */}
       <button
@@ -196,8 +206,9 @@ export function GlassDatePicker({
         className={cn(
           "w-full flex items-center justify-between gap-2 bg-[var(--surface)]/80 hover:bg-[var(--surface-hover)] border border-[var(--glass-border)] text-[var(--text)] transition-all duration-200 outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent-subtle)] focus-visible:shadow-[0_0_16px_-2px_var(--accent-glow)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           sizeClasses[size],
-          isOpen && "border-[var(--accent)] ring-2 ring-[var(--accent-subtle)] shadow-[0_0_16px_-2px_var(--accent-glow)]",
-          triggerClassName
+          isOpen &&
+            "border-[var(--accent)] ring-2 ring-[var(--accent-subtle)] shadow-[0_0_16px_-2px_var(--accent-glow)]",
+          triggerClassName,
         )}
       >
         <span className="flex items-center gap-2 truncate font-mono text-xs">
@@ -223,7 +234,7 @@ export function GlassDatePicker({
             aria-label="Date Picker Calendar"
             className={cn(
               "absolute left-0 z-[100] mt-1.5 w-72 rounded-2xl bg-[var(--surface-elevated)] backdrop-blur-2xl border border-[var(--glass-border)] shadow-2xl p-3 space-y-3 overflow-hidden",
-              menuClassName
+              menuClassName,
             )}
           >
             {/* Top Specular Sheen */}
@@ -261,7 +272,10 @@ export function GlassDatePicker({
             {/* Weekdays Header */}
             <div className="grid grid-cols-7 gap-1 text-center">
               {WEEK_DAYS.map((wd) => (
-                <div key={wd} className="text-[10px] font-bold text-[var(--text-subtle)] font-mono py-0.5">
+                <div
+                  key={wd}
+                  className="text-[10px] font-bold text-[var(--text-subtle)] font-mono py-0.5"
+                >
                   {wd}
                 </div>
               ))}
@@ -301,8 +315,11 @@ export function GlassDatePicker({
                       isSelected
                         ? "bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] text-white font-bold shadow-[0_0_12px_var(--accent-glow)] ring-1 ring-white/20"
                         : "text-[var(--text)] hover:bg-[var(--surface-hover)] hover:text-[var(--accent)] hover:border hover:border-[var(--accent-border)]",
-                      isToday && !isSelected && "border border-[var(--accent)] text-[var(--accent)] font-bold",
-                      disabledDay && "opacity-30 cursor-not-allowed pointer-events-none hover:bg-transparent"
+                      isToday &&
+                        !isSelected &&
+                        "border border-[var(--accent)] text-[var(--accent)] font-bold",
+                      disabledDay &&
+                        "opacity-30 cursor-not-allowed pointer-events-none hover:bg-transparent",
                     )}
                   >
                     {dayNum}

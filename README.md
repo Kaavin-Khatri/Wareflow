@@ -60,7 +60,7 @@ flowchart TD
 ### Why Layered SOLID Design?
 
 1. **S — Single Responsibility Principle (SRP)**: Routers handle HTTP status codes and serialization; Services manage business logic; Repositories handle database interactions.
-2. **O — Open/Closed Principle (OCP)**: Subsystems are extensible without editing core code. Verified by [`apps/api/tests/test_solid_ocp_proofs.py`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/apps/api/tests/test_solid_ocp_proofs.py):
+2. **O — Open/Closed Principle (OCP)**: Subsystems are extensible without editing core code. Verified by [`apps/api/tests/test_solid_ocp_proofs.py`](apps/api/tests/test_solid_ocp_proofs.py):
    - **Pricing Plugin**: Extend wholesale volume discounts without modifying base `Product` models.
    - **Notification Plugin**: Plug in Slack/Webhook dispatchers without modifying `AlertEngine`.
    - **Forecasting Plugin**: Swap Holt-Winters / Exponential Smoothing algorithms into `ForecastingService`.
@@ -156,31 +156,31 @@ uvicorn app.main:app --reload --port 8000
 ## 🧪 Testing & Quality Assurance
 
 ```bash
-# Run Full Backend Pytest Suite (337 Tests)
+# Run Full Backend Pytest Suite (339 tests)
 cd apps/api
 pytest --cov=app -v
 
-# Run Frontend Vitest Suite (233 Tests)
+# Run Frontend Vitest Suite (261 tests)
 pnpm test:web
 
 # Full Production Build Check
 pnpm build:web
 ```
 
-- **Backend Pytest Baseline**: 337 tests passing (100% green).
-- **Frontend Vitest Baseline**: 233 tests passing across 25 component/hook test suites.
+- **Backend Pytest Baseline**: 339 tests passing (100% green).
+- **Frontend Vitest Baseline**: 261 tests passing across 55 test files.
 - **Production Routes**: 55 Next.js App Router pages compiling cleanly.
 
 ---
 
 ## 📚 Documentation Directory
 
-- [`docs/ARCHITECTURE.md`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/docs/ARCHITECTURE.md) — Comprehensive SOLID layering spec & Mermaid architecture diagram.
-- [`docs/HANDOVER.md`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/docs/HANDOVER.md) — Plain-language operating manual for warehouse owners and staff.
-- [`docs/DISASTER_RECOVERY.md`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/docs/DISASTER_RECOVERY.md) — Automated database backup, 14-day retention & tested recovery runbook.
-- [`docs/SMOKE.md`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/docs/SMOKE.md) — 11-step human click-path smoke test protocol.
-- [`codebase_audit.md`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/codebase_audit.md) — Master living registry of endpoints, schemas, environment variables, and security controls.
-- [`memory.md`](file:///c:/Users/khatr/Documents/GitHub/Wareflow/memory.md) — Complete historical engineering ledger and decision log.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Comprehensive SOLID layering spec & Mermaid architecture diagram.
+- [`docs/HANDOVER.md`](docs/HANDOVER.md) — Plain-language operating manual for warehouse owners and staff.
+- [`docs/DISASTER_RECOVERY.md`](docs/DISASTER_RECOVERY.md) — Automated database backup, 14-day retention & tested recovery runbook.
+- [`docs/SMOKE.md`](docs/SMOKE.md) — 11-step human click-path smoke test protocol.
+- [`codebase_audit.md`](codebase_audit.md) — Master living registry of endpoints, schemas, environment variables, and security controls.
+- [`memory.md`](memory.md) — Complete historical engineering ledger and decision log.
 
 ---
 

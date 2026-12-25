@@ -20,7 +20,9 @@ class MockTransport(httpx.BaseTransport):
         self.json_response = json_response or {
             "messaging_product": "whatsapp",
             "contacts": [{"input": "919876543210", "wa_id": "919876543210"}],
-            "messages": [{"id": "wamid.HBgLMzkxOTg3NjU0MzIxMBUCMRIAFkExQzI4RDkxNEMzMzdCN0RGRTI4AA=="}],
+            "messages": [
+                {"id": "wamid.HBgLMzkxOTg3NjU0MzIxMBUCMRIAFkExQzI4RDkxNEMzMzdCN0RGRTI4AA=="}
+            ],
         }
         self.last_request: httpx.Request | None = None
         self.last_json: dict[str, Any] | None = None
@@ -28,6 +30,7 @@ class MockTransport(httpx.BaseTransport):
     def handle_request(self, request: httpx.Request) -> httpx.Response:
         self.last_request = request
         import json
+
         try:
             self.last_json = json.loads(request.content.decode("utf-8"))
         except Exception:
@@ -42,7 +45,9 @@ class MockTransport(httpx.BaseTransport):
 def test_whatsapp_phone_number_normalization():
     """Phone numbers are normalized to international standard without '+', spaces, or dashes."""
     assert WhatsAppClient.normalize_phone_number("+91 98765-43210") == "919876543210"
-    assert WhatsAppClient.normalize_phone_number("9876543210") == "919876543210"  # 10-digit India fallback
+    assert (
+        WhatsAppClient.normalize_phone_number("9876543210") == "919876543210"
+    )  # 10-digit India fallback
     assert WhatsAppClient.normalize_phone_number("+1 (555) 234-5678") == "15552345678"
     assert WhatsAppClient.normalize_phone_number("91-9876543210") == "919876543210"
 
@@ -84,7 +89,9 @@ def test_whatsapp_client_handles_meta_api_errors():
     """WhatsAppClient gracefully handles HTTP 400/401 errors from Meta Graph API."""
     mock_transport = MockTransport(
         status_code=400,
-        json_response={"error": {"message": "(#100) Invalid parameter", "type": "OAuthException", "code": 100}},
+        json_response={
+            "error": {"message": "(#100) Invalid parameter", "type": "OAuthException", "code": 100}
+        },
     )
     mock_http = httpx.Client(transport=mock_transport)
 
@@ -164,7 +171,12 @@ def test_whatsapp_channel_maps_goods_ready_template():
     assert req_json is not None
     assert req_json["template"]["name"] == "wareflow_goods_ready"
     params = [p["text"] for p in req_json["template"]["components"][0]["parameters"]]
-    assert params == ["SO-2026-0819", "Metro Cash & Carry", "15 packages / 450 kg", "/portal/orders/so-2026-0819"]
+    assert params == [
+        "SO-2026-0819",
+        "Metro Cash & Carry",
+        "15 packages / 450 kg",
+        "/portal/orders/so-2026-0819",
+    ]
 
 
 def test_whatsapp_channel_unconfigured_simulates_cleanly_without_raising():

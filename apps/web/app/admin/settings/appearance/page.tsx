@@ -234,7 +234,8 @@ export default function AppearanceSettingsPage() {
                 Atmospheric Background & Ambient Mood
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
-                Choose a smooth, cozy, or relaxing atmospheric lighting mood. Tuned for physical depth and anti-banding comfort.
+                Choose a smooth, cozy, or relaxing atmospheric lighting mood. Tuned for physical
+                depth and anti-banding comfort.
               </p>
             </div>
             <GlassBadge variant="accent" dot>
@@ -293,7 +294,8 @@ export default function AppearanceSettingsPage() {
                 <span>Cozy Environments & Nature Wallpapers</span>
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
-                Immerse your glass dashboard in cozy fireplaces, misty forests, rainy study lofts, or tranquil zen nature.
+                Immerse your glass dashboard in cozy fireplaces, misty forests, rainy study lofts,
+                or tranquil zen nature.
               </p>
             </div>
             <div className="flex items-center gap-3">

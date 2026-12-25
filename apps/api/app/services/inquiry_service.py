@@ -5,6 +5,8 @@ Manages the lifecycle of customer and retailer product inquiries and quote reque
 including submission from the retailer portal, staff responses, and notification triggers.
 """
 
+from __future__ import annotations
+
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
@@ -111,7 +113,11 @@ class InquiryService:
         inquiry.responded_at = datetime.now(UTC)
         updated = self._inquiry_repo.update(inquiry)
 
-        product_name = getattr(inquiry.product, "name", "Requested Item") if getattr(inquiry, "product", None) else "Requested Item"
+        product_name = (
+            getattr(inquiry.product, "name", "Requested Item")
+            if getattr(inquiry, "product", None)
+            else "Requested Item"
+        )
 
         # Dispatch notification to retailer via NotificationService
         if inquiry.retailer_id:
@@ -142,7 +148,11 @@ class InquiryService:
             p_name = "Unknown Product"
             p_sku = "N/A"
 
-        r_name = (getattr(retailer, "name", None) or getattr(retailer, "business_name", None)) if retailer else None
+        r_name = (
+            (getattr(retailer, "name", None) or getattr(retailer, "business_name", None))
+            if retailer
+            else None
+        )
 
         return ProductInquiryResponse(
             id=inquiry.id or "",
@@ -153,7 +163,9 @@ class InquiryService:
             retailer_name=r_name,
             customer_id=inquiry.customer_id,
             message=inquiry.message,
-            status=inquiry.status.value if hasattr(inquiry.status, "value") else str(inquiry.status),
+            status=inquiry.status.value
+            if hasattr(inquiry.status, "value")
+            else str(inquiry.status),
             response=inquiry.response,
             created_at=inquiry.created_at or datetime.now(UTC),
             responded_at=inquiry.responded_at,

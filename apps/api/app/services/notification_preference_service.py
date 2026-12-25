@@ -51,13 +51,23 @@ class NotificationPreferenceService:
                 id=str(uuid.uuid4()),
                 entity_type=entity_type,
                 entity_id=entity_id,
-                in_app_enabled=payload.in_app_enabled if payload.in_app_enabled is not None else True,
+                in_app_enabled=payload.in_app_enabled
+                if payload.in_app_enabled is not None
+                else True,
                 email_enabled=payload.email_enabled if payload.email_enabled is not None else True,
-                whatsapp_enabled=payload.whatsapp_enabled if payload.whatsapp_enabled is not None else True,
+                whatsapp_enabled=payload.whatsapp_enabled
+                if payload.whatsapp_enabled is not None
+                else True,
                 sms_enabled=payload.sms_enabled if payload.sms_enabled is not None else False,
-                critical_stock_sms=payload.critical_stock_sms if payload.critical_stock_sms is not None else False,
-                order_updates_sms=payload.order_updates_sms if payload.order_updates_sms is not None else False,
-                dispatch_ready_sms=payload.dispatch_ready_sms if payload.dispatch_ready_sms is not None else False,
+                critical_stock_sms=payload.critical_stock_sms
+                if payload.critical_stock_sms is not None
+                else False,
+                order_updates_sms=payload.order_updates_sms
+                if payload.order_updates_sms is not None
+                else False,
+                dispatch_ready_sms=payload.dispatch_ready_sms
+                if payload.dispatch_ready_sms is not None
+                else False,
             )
         else:
             self._apply_updates(existing, payload)

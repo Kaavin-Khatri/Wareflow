@@ -24,6 +24,7 @@ def client():
 
 def mock_role_user(user_id: str, email: str, role: str, permissions: list[str]):
     """Helper to mock CurrentUser with specific permissions."""
+
     def _override():
         return CurrentUser(
             id=user_id,
@@ -34,6 +35,7 @@ def mock_role_user(user_id: str, email: str, role: str, permissions: list[str]):
             is_active=True,
             is_2fa_verified=True,
         )
+
     return _override
 
 
@@ -57,7 +59,9 @@ class TestUnauthenticatedAccess:
 
     def test_record_payment_unauthenticated(self, client):
         app.dependency_overrides.clear()
-        res = client.post("/invoices/inv-123/payments", json={"amount": 1000.0, "payment_mode": "cash"})
+        res = client.post(
+            "/invoices/inv-123/payments", json={"amount": 1000.0, "payment_mode": "cash"}
+        )
         assert res.status_code == 401
 
     def test_invite_staff_unauthenticated(self, client):
@@ -72,7 +76,10 @@ class TestRBACPermissionGating:
     def test_warehouse_staff_cannot_create_invoice(self, client):
         # Warehouse staff has ['inventory:view', 'inventory:manage', 'orders:view'], NOT 'orders:manage'
         app.dependency_overrides[get_current_user] = mock_role_user(
-            "u-wh", "wh@wareflow.io", "Warehouse Staff", ["inventory:view", "inventory:manage", "orders:view"]
+            "u-wh",
+            "wh@wareflow.io",
+            "Warehouse Staff",
+            ["inventory:view", "inventory:manage", "orders:view"],
         )
         res = client.post("/sales-orders/so-001/invoice")
         assert res.status_code == 403
@@ -82,16 +89,22 @@ class TestRBACPermissionGating:
     def test_sales_staff_cannot_adjust_inventory(self, client):
         # Sales staff has ['inventory:view', 'orders:create', 'orders:view', 'invoices:view'], NOT 'inventory:manage'
         app.dependency_overrides[get_current_user] = mock_role_user(
-            "u-sales", "sales@wareflow.io", "Sales Staff", ["inventory:view", "orders:create", "orders:view", "invoices:view"]
+            "u-sales",
+            "sales@wareflow.io",
+            "Sales Staff",
+            ["inventory:view", "orders:create", "orders:view", "invoices:view"],
         )
-        res = client.post("/stock/adjustments", json={
-            "product_id": "p1",
-            "warehouse_id": "wh1",
-            "batch_id": "b1",
-            "delta": -5.0,
-            "reason": "damaged",
-            "notes": "Test"
-        })
+        res = client.post(
+            "/stock/adjustments",
+            json={
+                "product_id": "p1",
+                "warehouse_id": "wh1",
+                "batch_id": "b1",
+                "delta": -5.0,
+                "reason": "damaged",
+                "notes": "Test",
+            },
+        )
         assert res.status_code == 403
         assert "inventory:manage" in res.json().get("detail", "")
         app.dependency_overrides.clear()
@@ -99,9 +112,14 @@ class TestRBACPermissionGating:
     def test_accountant_cannot_invite_staff_or_change_roles(self, client):
         # Accountant has ['orders:view', 'invoices:create', 'invoices:view', 'payments:record', 'reports:view'], NOT 'staff:manage'
         app.dependency_overrides[get_current_user] = mock_role_user(
-            "u-acc", "acc@wareflow.io", "Accountant", ["orders:view", "invoices:create", "invoices:view", "payments:record", "reports:view"]
+            "u-acc",
+            "acc@wareflow.io",
+            "Accountant",
+            ["orders:view", "invoices:create", "invoices:view", "payments:record", "reports:view"],
         )
-        res = client.post("/staff/invite", json={"email": "newbie@wareflow.io", "role_id": "role-1"})
+        res = client.post(
+            "/staff/invite", json={"email": "newbie@wareflow.io", "role_id": "role-1"}
+        )
         assert res.status_code == 403
         assert "staff:manage" in res.json().get("detail", "")
         app.dependency_overrides.clear()
@@ -109,9 +127,14 @@ class TestRBACPermissionGating:
     def test_sales_staff_cannot_record_payments(self, client):
         # Sales staff without orders:manage cannot record payments against customer balances
         app.dependency_overrides[get_current_user] = mock_role_user(
-            "u-sales", "sales@wareflow.io", "Sales Staff", ["inventory:view", "orders:create", "orders:view"]
+            "u-sales",
+            "sales@wareflow.io",
+            "Sales Staff",
+            ["inventory:view", "orders:create", "orders:view"],
         )
-        res = client.post("/invoices/inv-001/payments", json={"amount": 5000.0, "payment_mode": "cash"})
+        res = client.post(
+            "/invoices/inv-001/payments", json={"amount": 5000.0, "payment_mode": "cash"}
+        )
         assert res.status_code == 403
         assert "orders:manage" in res.json().get("detail", "")
         app.dependency_overrides.clear()

@@ -180,16 +180,24 @@ class SupplierPerformanceService:
             )
 
         # Sort descending by total spend, secondary by on-time delivery
-        items.sort(key=lambda x: (-x.total_spend_inr, -x.on_time_delivery_pct, x.supplier_name.lower()))
+        items.sort(
+            key=lambda x: (-x.total_spend_inr, -x.on_time_delivery_pct, x.supplier_name.lower())
+        )
 
         avg_on_time = (
-            round(total_on_time_sum / active_supplier_count, 1) if active_supplier_count > 0 else 100.0
+            round(total_on_time_sum / active_supplier_count, 1)
+            if active_supplier_count > 0
+            else 100.0
         )
         avg_accuracy = (
-            round(total_accuracy_sum / active_supplier_count, 1) if active_supplier_count > 0 else 100.0
+            round(total_accuracy_sum / active_supplier_count, 1)
+            if active_supplier_count > 0
+            else 100.0
         )
         avg_return = (
-            round(total_return_rate_sum / active_supplier_count, 1) if active_supplier_count > 0 else 0.0
+            round(total_return_rate_sum / active_supplier_count, 1)
+            if active_supplier_count > 0
+            else 0.0
         )
 
         summary = SupplierPerformanceSummary(

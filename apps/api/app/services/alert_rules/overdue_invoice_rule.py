@@ -61,18 +61,16 @@ class OverdueInvoiceRule(BaseAlertRule):
             else:
                 return None
 
-        due_date = (
-            due_date_raw.date()
-            if isinstance(due_date_raw, datetime)
-            else due_date_raw
-        )
+        due_date = due_date_raw.date() if isinstance(due_date_raw, datetime) else due_date_raw
 
         if due_date >= today:
             return None
 
         days_overdue = (today - due_date).days
         invoice_id = str(_get_val(invoice, "id"))
-        invoice_no = _get_val(invoice, "invoice_no") or _get_val(invoice, "invoice_number", invoice_id)
+        invoice_no = _get_val(invoice, "invoice_no") or _get_val(
+            invoice, "invoice_number", invoice_id
+        )
 
         retailer_id = str(_get_val(invoice, "retailer_id") or "")
         retailer_name = "Retailer"
@@ -111,7 +109,9 @@ class OverdueInvoiceRule(BaseAlertRule):
                 "amount_due": amount_due,
                 "days_overdue": days_overdue,
                 "due_date": str(due_date),
-                "link": f"/admin/retailers/{retailer_id}/ledger" if retailer_id else "/admin/invoices",
+                "link": f"/admin/retailers/{retailer_id}/ledger"
+                if retailer_id
+                else "/admin/invoices",
             },
             target_permissions=["orders:view"],
             target_roles=["Admin", "Manager"],

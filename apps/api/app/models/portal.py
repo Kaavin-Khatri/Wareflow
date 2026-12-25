@@ -187,4 +187,3 @@ class RetailerPortalInvite(Base):
 
     # Relationships
     retailer: Mapped["app.models.retailer.Retailer"] = relationship("Retailer")  # noqa: F821
-

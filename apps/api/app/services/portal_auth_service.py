@@ -1,5 +1,7 @@
 """Retailer Portal authentication, self-service scoping, and tenant isolation service."""
 
+from __future__ import annotations
+
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 
@@ -151,9 +153,7 @@ class PortalAuthService:
         user = self._user_repo.get_user_by_id(current_user.id)
         return self._build_me_response(user, retailer, current_user)
 
-    def list_retailer_orders(
-        self, current_user: CurrentUser
-    ) -> list[PortalOrderListItemResponse]:
+    def list_retailer_orders(self, current_user: CurrentUser) -> list[PortalOrderListItemResponse]:
         """Fetch sales orders strictly scoped to caller's retailer_id."""
         if current_user.account_type != "retailer" or not current_user.retailer_id:
             raise HTTPException(
@@ -315,7 +315,9 @@ class PortalAuthService:
                 invoice_number=getattr(inv, "invoice_no", getattr(inv, "invoice_number", "INV")),
                 sales_order_id=inv.sales_order_id or "",
                 status=inv.status.value if hasattr(inv.status, "value") else str(inv.status),
-                issue_date=getattr(inv, "invoice_date", getattr(inv, "issue_date", getattr(inv, "created_at", now))),
+                issue_date=getattr(
+                    inv, "invoice_date", getattr(inv, "issue_date", getattr(inv, "created_at", now))
+                ),
                 due_date=getattr(inv, "due_date", now),
                 total_amount=float(inv.total_amount),
                 paid_amount=float(getattr(inv, "paid_amount", 0.0)),
@@ -359,7 +361,11 @@ class PortalAuthService:
         """Compute privacy-preserving availability band without revealing exact inventory counts."""
         if on_hand <= 0:
             return "Out"
-        reorder_pt = getattr(product, "reorder_point", 0) if hasattr(product, "reorder_point") else product.get("reorder_point", 0)
+        reorder_pt = (
+            getattr(product, "reorder_point", 0)
+            if hasattr(product, "reorder_point")
+            else product.get("reorder_point", 0)
+        )
         reorder_val = float(reorder_pt or 0)
         if reorder_val > 0 and on_hand <= reorder_val:
             return "Low"
@@ -371,26 +377,50 @@ class PortalAuthService:
         self, product: Any, pricing_tier: str, cat_map: dict[str, str]
     ) -> PortalCatalogProductResponse:
         """Format product model into tier-priced catalog response with privacy-safe stock band."""
-        base_price = float(getattr(product, "wholesale_price", 0.0) if hasattr(product, "wholesale_price") else product.get("wholesale_price", 0.0))
+        base_price = float(
+            getattr(product, "wholesale_price", 0.0)
+            if hasattr(product, "wholesale_price")
+            else product.get("wholesale_price", 0.0)
+        )
         calc = self._pricing_engine.calculate_line_price(pricing_tier, base_price, 1)
         pid = product.id if hasattr(product, "id") else product.get("id", "")
         on_hand = float(self._stock_repo.get_on_hand(pid)) if self._stock_repo else 100.0
         availability = self._calculate_product_availability(product, on_hand)
-        cat_id = getattr(product, "category_id", None) if hasattr(product, "category_id") else product.get("category_id")
+        cat_id = (
+            getattr(product, "category_id", None)
+            if hasattr(product, "category_id")
+            else product.get("category_id")
+        )
         cat_name = cat_map.get(cat_id or "") if cat_id else None
-        if not cat_name and getattr(product, "category", None) and hasattr(product.category, "name"):
+        if (
+            not cat_name
+            and getattr(product, "category", None)
+            and hasattr(product.category, "name")
+        ):
             cat_name = product.category.name
-        unit_name = getattr(product, "unit", "Piece") if hasattr(product, "unit") else product.get("unit", "Piece")
+        unit_name = (
+            getattr(product, "unit", "Piece")
+            if hasattr(product, "unit")
+            else product.get("unit", "Piece")
+        )
         if getattr(product, "base_uom", None) and hasattr(product.base_uom, "name"):
             unit_name = product.base_uom.name
 
         return PortalCatalogProductResponse(
             id=pid,
             sku=getattr(product, "sku", "") if hasattr(product, "sku") else product.get("sku", ""),
-            name=getattr(product, "name", "") if hasattr(product, "name") else product.get("name", ""),
-            description=getattr(product, "description", None) if hasattr(product, "description") else product.get("description"),
-            content_details=getattr(product, "content_details", None) if hasattr(product, "content_details") else product.get("content_details"),
-            image_url=getattr(product, "image_url", None) if hasattr(product, "image_url") else product.get("image_url"),
+            name=getattr(product, "name", "")
+            if hasattr(product, "name")
+            else product.get("name", ""),
+            description=getattr(product, "description", None)
+            if hasattr(product, "description")
+            else product.get("description"),
+            content_details=getattr(product, "content_details", None)
+            if hasattr(product, "content_details")
+            else product.get("content_details"),
+            image_url=getattr(product, "image_url", None)
+            if hasattr(product, "image_url")
+            else product.get("image_url"),
             category_id=cat_id,
             category_name=cat_name,
             unit=unit_name or "Piece",
@@ -399,7 +429,9 @@ class PortalAuthService:
             discount_percentage=calc.discount_percentage,
             pricing_tier=pricing_tier,
             availability=availability,
-            hsn_code=getattr(product, "hsn_code", None) if hasattr(product, "hsn_code") else product.get("hsn_code"),
+            hsn_code=getattr(product, "hsn_code", None)
+            if hasattr(product, "hsn_code")
+            else product.get("hsn_code"),
         )
 
     def get_retailer_catalog(
@@ -436,7 +468,11 @@ class PortalAuthService:
             is_active=True,
         )
 
-        categories = self._product_repo.list_categories() if hasattr(self._product_repo, "list_categories") else []
+        categories = (
+            self._product_repo.list_categories()
+            if hasattr(self._product_repo, "list_categories")
+            else []
+        )
         cat_map: dict[str, str] = {}
         for c in categories:
             cid = c.id if hasattr(c, "id") else c.get("id", "")

@@ -11,7 +11,9 @@ class DeliveryAssignRequest(BaseModel):
     """Schema for assigning driver and vehicle to a packed sales order."""
 
     driver_name: str = Field(..., min_length=1, max_length=100, description="Assigned driver name")
-    vehicle_no: str = Field(..., min_length=1, max_length=50, description="Vehicle registration number")
+    vehicle_no: str = Field(
+        ..., min_length=1, max_length=50, description="Vehicle registration number"
+    )
     notes: str | None = Field(None, max_length=500, description="Dispatch instructions or notes")
 
 

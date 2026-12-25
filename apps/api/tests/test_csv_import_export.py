@@ -193,15 +193,17 @@ class TestProductImportService:
         product_repo: InMemoryProductRepository,
     ) -> None:
         """Export generates CSV string containing existing catalog items."""
-        product_repo.create_product({
-            "sku": "SKU-EXPORT-1",
-            "name": "Exported Biscuit 100g",
-            "wholesale_price": 25.0,
-            "cost_price": 18.0,
-            "unit": "Packet",
-            "barcode": "2000000009999",
-            "is_active": True,
-        })
+        product_repo.create_product(
+            {
+                "sku": "SKU-EXPORT-1",
+                "name": "Exported Biscuit 100g",
+                "wholesale_price": 25.0,
+                "cost_price": 18.0,
+                "unit": "Packet",
+                "barcode": "2000000009999",
+                "is_active": True,
+            }
+        )
 
         csv_content = import_service.export_catalog_csv()
         assert "sku,name,category,wholesale_price" in csv_content
@@ -263,5 +265,7 @@ class TestProductImportExportEndpoints:
         res = client.get("/products/template.csv")
         assert res.status_code == status.HTTP_200_OK
         assert "text/csv" in res.headers["content-type"]
-        assert 'filename="wareflow_product_import_template.csv"' in res.headers["content-disposition"]
+        assert (
+            'filename="wareflow_product_import_template.csv"' in res.headers["content-disposition"]
+        )
         assert b"sku,name,wholesale_price" in res.content
