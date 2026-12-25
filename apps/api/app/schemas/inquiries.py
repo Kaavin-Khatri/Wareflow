@@ -9,13 +9,17 @@ class CreateInquiryRequest(BaseModel):
     """Payload for submitting a product inquiry from the retailer portal."""
 
     product_id: str = Field(..., description="Target product ID")
-    message: str = Field(..., min_length=1, max_length=2000, description="Inquiry question or quote request")
+    message: str = Field(
+        ..., min_length=1, max_length=2000, description="Inquiry question or quote request"
+    )
 
 
 class RespondInquiryRequest(BaseModel):
     """Payload for staff responding to an inquiry."""
 
-    response: str = Field(..., min_length=1, max_length=2000, description="Staff answer or response text")
+    response: str = Field(
+        ..., min_length=1, max_length=2000, description="Staff answer or response text"
+    )
 
 
 class ProductInquiryResponse(BaseModel):

@@ -82,8 +82,6 @@ class ScanNowResponse(BaseModel):
     message: str
 
 
-
-
 class MarkContactedRequest(BaseModel):
     """Request body for marking a lead as contacted."""
 
@@ -118,4 +116,3 @@ class ConvertLeadToRetailerResponse(BaseModel):
     lead: LeadResponse
     retailer: RetailerResponse
     message: str = "Lead successfully converted to wholesale retailer"
-

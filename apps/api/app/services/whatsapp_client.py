@@ -71,7 +71,9 @@ class WhatsAppClient:
         """
         normalized_phone = self.normalize_phone_number(to_phone)
         if not normalized_phone:
-            logger.warning("Cannot send WhatsApp template '%s': Empty recipient phone number.", template_name)
+            logger.warning(
+                "Cannot send WhatsApp template '%s': Empty recipient phone number.", template_name
+            )
             return {"error": "Invalid recipient phone number", "status_code": 400}
 
         if not self.is_configured:
@@ -159,7 +161,11 @@ class WhatsAppClient:
             return {"error": "Invalid recipient phone number", "status_code": 400}
 
         if not self.is_configured:
-            logger.info("WhatsApp client is not configured. Simulating text dispatch to %s: %s", normalized_phone, text)
+            logger.info(
+                "WhatsApp client is not configured. Simulating text dispatch to %s: %s",
+                normalized_phone,
+                text,
+            )
             return {
                 "status": "simulated",
                 "recipient": normalized_phone,

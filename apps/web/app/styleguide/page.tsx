@@ -370,10 +370,12 @@ export default function StyleguidePage() {
                     <div className="flex items-center justify-between">
                       <GlassBadge variant="accent">GlassCard Hoverable</GlassBadge>
                     </div>
-                    <GlassCardTitle className="text-xl font-bold">Linear-Grade Surface Card</GlassCardTitle>
+                    <GlassCardTitle className="text-xl font-bold">
+                      Linear-Grade Surface Card
+                    </GlassCardTitle>
                     <GlassCardDescription className="text-sm leading-relaxed text-[var(--text-muted)]">
-                      Specially calibrated specular top-border gradient simulating real physical glass
-                      thickness with responsive hover lift.
+                      Specially calibrated specular top-border gradient simulating real physical
+                      glass thickness with responsive hover lift.
                     </GlassCardDescription>
                   </div>
                   <div className="pt-4 border-t border-[var(--glass-border)] text-xs text-[var(--text-muted)] font-mono flex items-center justify-between">
@@ -387,9 +389,12 @@ export default function StyleguidePage() {
                     <div className="flex items-center justify-between">
                       <GlassBadge variant="neutral">GlassModal Trigger</GlassBadge>
                     </div>
-                    <GlassCardTitle className="text-xl font-bold">Elevated Modal Layer</GlassCardTitle>
+                    <GlassCardTitle className="text-xl font-bold">
+                      Elevated Modal Layer
+                    </GlassCardTitle>
                     <GlassCardDescription className="text-sm leading-relaxed text-[var(--text-muted)]">
-                      Full-screen backdrop blur and spring scale entrance with hardware-accelerated dismissal.
+                      Full-screen backdrop blur and spring scale entrance with hardware-accelerated
+                      dismissal.
                     </GlassCardDescription>
                   </div>
                   <div className="pt-4">

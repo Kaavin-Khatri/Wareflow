@@ -34,7 +34,13 @@ def mock_owner_user() -> CurrentUser:
         id="usr-owner-1",
         email="owner@wareflow.in",
         role="Owner",
-        permissions={"inventory:view", "inventory:manage", "inventory:create", "orders:create", "orders:view"},
+        permissions={
+            "inventory:view",
+            "inventory:manage",
+            "inventory:create",
+            "orders:create",
+            "orders:view",
+        },
         account_type="staff",
     )
 
@@ -121,7 +127,15 @@ def test_anomaly_detection_edge_cases():
             retailer_id="ret-single",
             status=SOStatusEnum.CONFIRMED,
             total_amount=500.0,
-            items=[SalesOrderItem(id="it-1", so_id="so-single-1", product_id="prod-item-x", qty=10.0, unit_price=50.0)],
+            items=[
+                SalesOrderItem(
+                    id="it-1",
+                    so_id="so-single-1",
+                    product_id="prod-item-x",
+                    qty=10.0,
+                    unit_price=50.0,
+                )
+            ],
         )
     )
     # Order of 15 is within 3x threshold

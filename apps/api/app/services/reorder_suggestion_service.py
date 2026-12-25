@@ -60,7 +60,11 @@ class ReorderSuggestionService:
             active_products = [
                 p
                 for p in products
-                if (p.get("is_active", True) if isinstance(p, dict) else getattr(p, "is_active", True))
+                if (
+                    p.get("is_active", True)
+                    if isinstance(p, dict)
+                    else getattr(p, "is_active", True)
+                )
             ]
 
         items: list[ReorderSuggestionItem] = []
@@ -93,11 +97,15 @@ class ReorderSuggestionService:
                     orders = self._po_repo.list()
                 for o in orders:
                     s_id = (
-                        o.get("supplier_id") if isinstance(o, dict) else getattr(o, "supplier_id", None)
+                        o.get("supplier_id")
+                        if isinstance(o, dict)
+                        else getattr(o, "supplier_id", None)
                     )
                     s_name = supplier_map.get(s_id, "Supplier") if s_id else "Supplier"
                     po_items = (
-                        o.get("items", []) if isinstance(o, dict) else (getattr(o, "items", []) or [])
+                        o.get("items", [])
+                        if isinstance(o, dict)
+                        else (getattr(o, "items", []) or [])
                     )
                     for item in po_items:
                         p_id = (
@@ -112,7 +120,9 @@ class ReorderSuggestionService:
 
         for prod in active_products:
             p_id = prod.get("id") if isinstance(prod, dict) else getattr(prod, "id", None)
-            p_name = prod.get("name") if isinstance(prod, dict) else getattr(prod, "name", "Product")
+            p_name = (
+                prod.get("name") if isinstance(prod, dict) else getattr(prod, "name", "Product")
+            )
             sku = prod.get("sku") if isinstance(prod, dict) else getattr(prod, "sku", "SKU")
             cat_name = (
                 prod.get("category_name")
@@ -175,7 +185,9 @@ class ReorderSuggestionService:
 
                 # 4. Days of stock remaining
                 days_remaining = (
-                    round(on_hand / daily_demand, 1) if daily_demand > 0 else (999.0 if on_hand > 0 else 0.0)
+                    round(on_hand / daily_demand, 1)
+                    if daily_demand > 0
+                    else (999.0 if on_hand > 0 else 0.0)
                 )
 
                 # 5. Resolve primary supplier

@@ -45,12 +45,16 @@ class NotificationPreference(Base):
     __tablename__ = "notification_preferences"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
-    entity_type: Mapped[str] = mapped_column(String(50), nullable=False, default="user", index=True)  # "user" | "retailer"
+    entity_type: Mapped[str] = mapped_column(
+        String(50), nullable=False, default="user", index=True
+    )  # "user" | "retailer"
     entity_id: Mapped[str] = mapped_column(String(100), nullable=False, unique=True, index=True)
     in_app_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     email_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     whatsapp_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    sms_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)  # SMS is strict opt-in
+    sms_enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False
+    )  # SMS is strict opt-in
     critical_stock_sms: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     order_updates_sms: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     dispatch_ready_sms: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
@@ -60,4 +64,3 @@ class NotificationPreference(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
     )
-

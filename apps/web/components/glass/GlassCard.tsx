@@ -10,7 +10,10 @@ export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
-  ({ className, hoverable = false, glow = false, overflowVisible = false, children, ...props }, ref) => {
+  (
+    { className, hoverable = false, glow = false, overflowVisible = false, children, ...props },
+    ref,
+  ) => {
     return (
       <div
         ref={ref}

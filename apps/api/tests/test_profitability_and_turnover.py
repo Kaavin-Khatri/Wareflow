@@ -93,8 +93,12 @@ def mock_catalog_and_orders():
     # Orders in period
     # Order 1 (Apex - Gold): 10 x P1 @ ₹480 (Cost: 10 x 400 = 4000, Rev: 4800, Margin: 800)
     #                         20 x P3 @ ₹140 (Cost: 20 x 120 = 2400, Rev: 2800, Margin: 400)
-    item1_1 = SalesOrderItem(id="item-1-1", product_id="prod-1", qty=10.0, unit_price=480.0, product=p1)
-    item1_2 = SalesOrderItem(id="item-1-2", product_id="prod-3", qty=20.0, unit_price=140.0, product=p3)
+    item1_1 = SalesOrderItem(
+        id="item-1-1", product_id="prod-1", qty=10.0, unit_price=480.0, product=p1
+    )
+    item1_2 = SalesOrderItem(
+        id="item-1-2", product_id="prod-3", qty=20.0, unit_price=140.0, product=p3
+    )
     so1 = SalesOrder(
         id="so-1",
         so_number="SO-2026-0001",
@@ -108,8 +112,12 @@ def mock_catalog_and_orders():
 
     # Order 2 (Bharat - Standard): 5 x P1 @ ₹500 (Cost: 5 x 400 = 2000, Rev: 2500, Margin: 500)
     #                              15 x P2 @ ₹380 (Cost: 15 x 300 = 4500, Rev: 5700, Margin: 1200)
-    item2_1 = SalesOrderItem(id="item-2-1", product_id="prod-1", qty=5.0, unit_price=500.0, product=p1)
-    item2_2 = SalesOrderItem(id="item-2-2", product_id="prod-2", qty=15.0, unit_price=380.0, product=p2)
+    item2_1 = SalesOrderItem(
+        id="item-2-1", product_id="prod-1", qty=5.0, unit_price=500.0, product=p1
+    )
+    item2_2 = SalesOrderItem(
+        id="item-2-2", product_id="prod-2", qty=15.0, unit_price=380.0, product=p2
+    )
     so2 = SalesOrder(
         id="so-2",
         so_number="SO-2026-0002",

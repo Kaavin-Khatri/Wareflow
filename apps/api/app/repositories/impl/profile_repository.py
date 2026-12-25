@@ -258,4 +258,3 @@ class InMemoryProfileRepository:
         p.theme_preference = theme_preference
         p.accent_color = accent_color
         return p
-

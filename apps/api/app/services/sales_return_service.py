@@ -1,5 +1,7 @@
 """Sales Return domain service orchestrating RMA In requests and condition-based restocking."""
 
+from __future__ import annotations
+
 import logging
 import uuid
 from datetime import UTC, datetime

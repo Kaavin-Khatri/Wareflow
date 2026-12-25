@@ -84,7 +84,12 @@ def create_mock_environment():
     }
 
 
-def add_stock_batch(stock_repo: InMemoryStockRepository, product_id: str, quantity: float, warehouse_id: str = "wh-1"):
+def add_stock_batch(
+    stock_repo: InMemoryStockRepository,
+    product_id: str,
+    quantity: float,
+    warehouse_id: str = "wh-1",
+):
     """Helper to add on-hand stock batch to InMemoryStockRepository."""
     bid = str(uuid.uuid4())
     stock_repo.batches[bid] = {

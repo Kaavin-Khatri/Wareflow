@@ -275,7 +275,9 @@ describe("PurchaseReturnsPage Frontend Component (Step 7.3)", () => {
   it("should display 2FA challenge banner when 2FA error occurs and auto-reload on 2FA verified event", async () => {
     vi.mocked(apiClient.get).mockImplementationOnce((path: string) => {
       if (path.startsWith("/purchase-returns")) {
-        return Promise.reject(new Error("Two-factor authentication required for sensitive operations."));
+        return Promise.reject(
+          new Error("Two-factor authentication required for sensitive operations."),
+        );
       }
       return Promise.resolve([]);
     });
@@ -305,4 +307,3 @@ describe("PurchaseReturnsPage Frontend Component (Step 7.3)", () => {
     });
   });
 });
-

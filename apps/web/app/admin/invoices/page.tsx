@@ -1380,12 +1380,7 @@ export default function InvoicesPage() {
                 <label className="block text-xs font-semibold text-[var(--text-muted)] mb-1">
                   Settlement Date *
                 </label>
-                <GlassDatePicker
-                  value={payDate}
-                  onChange={setPayDate}
-                  required
-                  size="sm"
-                />
+                <GlassDatePicker value={payDate} onChange={setPayDate} required size="sm" />
               </div>
             </div>
 

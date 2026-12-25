@@ -390,4 +390,3 @@ def test_stock_api_endpoints_lifecycle(stock_db, mock_user):
     assert batches_data[0]["batch_no"] == "ALM-2026-B1"
     assert batches_data[0]["quantity"] == 100.0
     assert batches_data[0]["product_id"] == prod.id
-

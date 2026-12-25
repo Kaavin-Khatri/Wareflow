@@ -229,11 +229,21 @@ def test_owner_dashboard_kpis_and_aggregations(mock_owner_env):
     # PO 1: ordered -> open
     # PO 2: received -> not open
     po_repo.create_purchase_order(
-        {"id": "po-1", "po_number": "PO-2026-01", "supplier_id": "supp-1", "status": POStatusEnum.ORDERED},
+        {
+            "id": "po-1",
+            "po_number": "PO-2026-01",
+            "supplier_id": "supp-1",
+            "status": POStatusEnum.ORDERED,
+        },
         [],
     )
     po_repo.create_purchase_order(
-        {"id": "po-2", "po_number": "PO-2026-02", "supplier_id": "supp-1", "status": POStatusEnum.RECEIVED},
+        {
+            "id": "po-2",
+            "po_number": "PO-2026-02",
+            "supplier_id": "supp-1",
+            "status": POStatusEnum.RECEIVED,
+        },
         [],
     )
 

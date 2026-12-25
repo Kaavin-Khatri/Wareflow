@@ -58,7 +58,9 @@ class ExpiringLicenseRule:
     def rule_name(self) -> str:
         return self.name
 
-    def evaluate(self, reference_date: date | None = None, *args: Any, **kwargs: Any) -> list[AlertItemResponse]:
+    def evaluate(
+        self, reference_date: date | None = None, *args: Any, **kwargs: Any
+    ) -> list[AlertItemResponse]:
         today = reference_date or date.today()
         alerts: list[AlertItemResponse] = []
 
@@ -313,7 +315,9 @@ class AlertEngineService:
                     results = rule.evaluate(reference_date=reference_date)
                     all_alerts.extend(results)
             except Exception as exc:
-                logger.error("Error evaluating alert rule %s: %s", getattr(rule, "rule_name", rule), exc)
+                logger.error(
+                    "Error evaluating alert rule %s: %s", getattr(rule, "rule_name", rule), exc
+                )
                 self._rollback_session()
 
         return all_alerts
@@ -323,7 +327,11 @@ class AlertEngineService:
         context = self._build_context()
         fired_alerts: list[AlertResult] = []
 
-        stock_rules = [r for r in self._rules if isinstance(r, (CriticalStockRule, LowStockRule, RestockAlertRule))]
+        stock_rules = [
+            r
+            for r in self._rules
+            if isinstance(r, (CriticalStockRule, LowStockRule, RestockAlertRule))
+        ]
         for rule in stock_rules:
             try:
                 candidates = rule.evaluate_entity(product_id, context)
@@ -331,7 +339,9 @@ class AlertEngineService:
                     if self._process_alert_result(res):
                         fired_alerts.append(res)
             except Exception as exc:
-                logger.error("Error evaluating inline stock rule for product %s: %s", product_id, exc)
+                logger.error(
+                    "Error evaluating inline stock rule for product %s: %s", product_id, exc
+                )
                 self._rollback_session()
 
         return fired_alerts
@@ -349,7 +359,9 @@ class AlertEngineService:
                     if self._process_alert_result(res):
                         fired_alerts.append(res)
             except Exception as exc:
-                logger.error("Error evaluating inline restock rule for product %s: %s", product_id, exc)
+                logger.error(
+                    "Error evaluating inline restock rule for product %s: %s", product_id, exc
+                )
 
         return fired_alerts
 
@@ -477,7 +489,9 @@ class AlertEngineService:
 
         active_alerts: list[AlertItemResponse] = []
         for r in self._rules:
-            if isinstance(r, ExpiringLicenseRule) or (hasattr(r, "evaluate") and not isinstance(r, BaseAlertRule)):
+            if isinstance(r, ExpiringLicenseRule) or (
+                hasattr(r, "evaluate") and not isinstance(r, BaseAlertRule)
+            ):
                 res = r.evaluate(reference_date=reference_date)
                 active_alerts.extend(res)
 

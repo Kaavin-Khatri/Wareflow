@@ -187,4 +187,3 @@ def list_retailer_subscriptions(
 ) -> list[StockSubscriptionResponse]:
     """Retrieve standing and fulfilled restock subscriptions for a wholesale retailer."""
     return service.list_subscriptions_for_retailer(retailer_id=retailer_id)
-

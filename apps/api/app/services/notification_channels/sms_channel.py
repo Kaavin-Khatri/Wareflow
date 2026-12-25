@@ -40,7 +40,9 @@ class SmsChannel(BaseNotificationChannel):
         """Deliver short-message SMS notification with 160-char discipline."""
         phone = self._resolve_recipient_phone(payload)
         if not phone:
-            logger.info("Skipping SMS dispatch: No recipient phone provided for user %s", payload.user_id)
+            logger.info(
+                "Skipping SMS dispatch: No recipient phone provided for user %s", payload.user_id
+            )
             return True
 
         message_body = self._format_concise_sms(payload)

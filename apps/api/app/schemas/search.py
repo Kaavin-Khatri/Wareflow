@@ -25,4 +25,6 @@ class SearchResponse(BaseModel):
 
     query: str = Field(..., description="Normalized query string")
     total: int = Field(..., description="Total matched items")
-    results: list[SearchResultItem] = Field(default_factory=list, description="Ranked search results")
+    results: list[SearchResultItem] = Field(
+        default_factory=list, description="Ranked search results"
+    )

@@ -304,7 +304,12 @@ export function Sidebar({
       )}
 
       {/* Navigation List */}
-      <div className={cn("flex-1 overflow-y-auto py-3 custom-scrollbar space-y-3", isMini ? "px-2 space-y-4" : "px-2.5")}>
+      <div
+        className={cn(
+          "flex-1 overflow-y-auto py-3 custom-scrollbar space-y-3",
+          isMini ? "px-2 space-y-4" : "px-2.5",
+        )}
+      >
         {loading ? (
           <div className="space-y-3 px-2">
             <div className="h-3 bg-[var(--surface-hover)] rounded animate-pulse w-20 mb-3" />
@@ -329,7 +334,10 @@ export function Sidebar({
 
             if (isMini) {
               return (
-                <div key={section.title} className="space-y-1 border-t border-[var(--glass-border)]/40 pt-2 first:border-0 first:pt-0">
+                <div
+                  key={section.title}
+                  className="space-y-1 border-t border-[var(--glass-border)]/40 pt-2 first:border-0 first:pt-0"
+                >
                   {section.items.map((item: NavItem) => {
                     const isActive =
                       pathname === item.href ||
@@ -460,7 +468,12 @@ export function Sidebar({
       {/* Footer Profile & Logout Bar */}
       <div className="p-3 border-t border-[var(--glass-border)] bg-[var(--surface-overlay)]">
         {profile ? (
-          <div className={cn("flex items-center justify-between gap-2 p-2 rounded-xl bg-[var(--glass-bg)] border border-[var(--glass-border)]", isMini && "justify-center p-1.5")}>
+          <div
+            className={cn(
+              "flex items-center justify-between gap-2 p-2 rounded-xl bg-[var(--glass-bg)] border border-[var(--glass-border)]",
+              isMini && "justify-center p-1.5",
+            )}
+          >
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--accent-hover)] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
                 {profile.display_name ? profile.display_name.charAt(0).toUpperCase() : "U"}

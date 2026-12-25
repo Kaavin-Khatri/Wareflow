@@ -117,7 +117,9 @@ class PortalCatalogProductResponse(BaseModel):
     effective_price: float = Field(..., description="Retailer-specific tier-discounted unit price")
     discount_percentage: float = 0.0
     pricing_tier: str = "standard"
-    availability: str = Field(..., description="Privacy-preserving stock status: Available, Low, or Out")
+    availability: str = Field(
+        ..., description="Privacy-preserving stock status: Available, Low, or Out"
+    )
     hsn_code: str | None = None
 
     model_config = ConfigDict(from_attributes=True)

@@ -215,9 +215,12 @@ export default function AdminAuditLogPage() {
                 </svg>
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-white">Two-Factor Authentication Required</h4>
+                <h4 className="text-sm font-semibold text-white">
+                  Two-Factor Authentication Required
+                </h4>
                 <p className="text-xs text-zinc-400 mt-0.5">
-                  Administrative audit logs contain sensitive organizational records. Please verify your 2FA code to view this data.
+                  Administrative audit logs contain sensitive organizational records. Please verify
+                  your 2FA code to view this data.
                 </p>
               </div>
             </div>
@@ -242,7 +245,12 @@ export default function AdminAuditLogPage() {
         {error && !error.toLowerCase().includes("two-factor") && (
           <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg
+                className="w-5 h-5 shrink-0"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"

@@ -68,9 +68,7 @@ export function DashboardTemplate({
 
       {/* 2. Dynamic View Controls Toolbar (Dedicated Row to prevent squashing) */}
       {filters && (
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          {filters}
-        </div>
+        <div className="flex items-center justify-between gap-4 flex-wrap">{filters}</div>
       )}
 
       {/* 2. Top KPI Metric Cards */}
@@ -129,12 +127,16 @@ export function DashboardTemplate({
       {/* 3. 12-Column Responsive Dashboard Body */}
       <div className="grid grid-cols-12 gap-6 lg:gap-8 items-start">
         {/* Main 8-Column Content */}
-        <div className={`${sideContent ? "col-span-12 lg:col-span-8" : "col-span-12"} space-y-6 lg:space-y-8`}>
+        <div
+          className={`${sideContent ? "col-span-12 lg:col-span-8" : "col-span-12"} space-y-6 lg:space-y-8`}
+        >
           {mainContent}
         </div>
 
         {/* 4-Column Side Content */}
-        {sideContent && <div className="col-span-12 lg:col-span-4 space-y-6 lg:space-y-8">{sideContent}</div>}
+        {sideContent && (
+          <div className="col-span-12 lg:col-span-4 space-y-6 lg:space-y-8">{sideContent}</div>
+        )}
       </div>
 
       {/* 4. Optional Full-Width Bottom Section */}

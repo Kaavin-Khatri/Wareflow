@@ -19,7 +19,9 @@ class ProductImportRow(BaseModel):
     barcode: str | None = Field(default=None, max_length=100, description="EAN/UPC barcode")
     reorder_point: int = Field(default=10, ge=0, description="Low stock threshold")
     reorder_qty: int = Field(default=50, ge=1, description="Default reorder batch quantity")
-    description: str | None = Field(default=None, max_length=1000, description="Product description")
+    description: str | None = Field(
+        default=None, max_length=1000, description="Product description"
+    )
 
 
 class ProductImportRowPreview(BaseModel):
@@ -37,7 +39,9 @@ class ProductImportRowPreview(BaseModel):
     unit: str | None = Field(default=None, description="Base UoM")
     hsn_code: str | None = Field(default=None, description="HSN code")
     barcode: str | None = Field(default=None, description="Barcode or auto-generated indication")
-    errors: list[str] = Field(default_factory=list, description="Validation failure reasons if rejected")
+    errors: list[str] = Field(
+        default_factory=list, description="Validation failure reasons if rejected"
+    )
 
 
 class ProductImportSummary(BaseModel):

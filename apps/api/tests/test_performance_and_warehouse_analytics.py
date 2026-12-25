@@ -36,14 +36,24 @@ class InMemoryPurchaseReturnRepository:
     def __init__(self, returns: list[PurchaseReturn] | None = None) -> None:
         self._returns: list[PurchaseReturn] = returns or []
 
-    def create(self, purchase_order_id: str, supplier_id: str, reason: str | None, items: list[dict]) -> PurchaseReturn:
+    def create(
+        self, purchase_order_id: str, supplier_id: str, reason: str | None, items: list[dict]
+    ) -> PurchaseReturn:
         ret = PurchaseReturn(
-            id=f"ret-{len(self._returns)+1}",
+            id=f"ret-{len(self._returns) + 1}",
             purchase_order_id=purchase_order_id,
             supplier_id=supplier_id,
             status=PurchaseReturnStatusEnum.REQUESTED,
             reason=reason,
-            items=[PurchaseReturnItem(id=f"ri-{i}", return_id=f"ret-{len(self._returns)+1}", product_id=it["product_id"], qty=it["qty"]) for i, it in enumerate(items)],
+            items=[
+                PurchaseReturnItem(
+                    id=f"ri-{i}",
+                    return_id=f"ret-{len(self._returns) + 1}",
+                    product_id=it["product_id"],
+                    qty=it["qty"],
+                )
+                for i, it in enumerate(items)
+            ],
         )
         self._returns.append(ret)
         return ret
@@ -51,7 +61,12 @@ class InMemoryPurchaseReturnRepository:
     def get_by_id(self, return_id: str) -> PurchaseReturn | None:
         return next((r for r in self._returns if r.id == return_id), None)
 
-    def list_all(self, supplier_id: str | None = None, status: PurchaseReturnStatusEnum | None = None, purchase_order_id: str | None = None) -> list[PurchaseReturn]:
+    def list_all(
+        self,
+        supplier_id: str | None = None,
+        status: PurchaseReturnStatusEnum | None = None,
+        purchase_order_id: str | None = None,
+    ) -> list[PurchaseReturn]:
         res = self._returns
         if supplier_id:
             res = [r for r in res if r.supplier_id == supplier_id]
@@ -61,7 +76,9 @@ class InMemoryPurchaseReturnRepository:
             res = [r for r in res if r.purchase_order_id == purchase_order_id]
         return res
 
-    def update_status(self, return_id: str, status: PurchaseReturnStatusEnum, credit_note_ref: str | None = None) -> PurchaseReturn | None:
+    def update_status(
+        self, return_id: str, status: PurchaseReturnStatusEnum, credit_note_ref: str | None = None
+    ) -> PurchaseReturn | None:
         ret = self.get_by_id(return_id)
         if ret:
             ret.status = status
@@ -88,7 +105,16 @@ def test_supplier_performance_hand_computed_check():
         created_at=datetime(2026, 8, 8, 10, 0, 0, tzinfo=UTC),
         expected_date=date(2026, 8, 10),
         total_amount=10000.0,
-        items=[PurchaseOrderItem(id="poi-1", po_id="po-1", product_id="p-1", qty_ordered=100.0, qty_received=100.0, unit_cost=100.0)],
+        items=[
+            PurchaseOrderItem(
+                id="poi-1",
+                po_id="po-1",
+                product_id="p-1",
+                qty_ordered=100.0,
+                qty_received=100.0,
+                unit_cost=100.0,
+            )
+        ],
     )
     po2 = PurchaseOrder(
         id="po-2",
@@ -99,7 +125,16 @@ def test_supplier_performance_hand_computed_check():
         created_at=datetime(2026, 8, 15, 14, 0, 0, tzinfo=UTC),
         expected_date=date(2026, 8, 15),
         total_amount=15000.0,
-        items=[PurchaseOrderItem(id="poi-2", po_id="po-2", product_id="p-1", qty_ordered=150.0, qty_received=150.0, unit_cost=100.0)],
+        items=[
+            PurchaseOrderItem(
+                id="poi-2",
+                po_id="po-2",
+                product_id="p-1",
+                qty_ordered=150.0,
+                qty_received=150.0,
+                unit_cost=100.0,
+            )
+        ],
     )
     po3 = PurchaseOrder(
         id="po-3",
@@ -110,7 +145,16 @@ def test_supplier_performance_hand_computed_check():
         created_at=datetime(2026, 8, 20, 11, 0, 0, tzinfo=UTC),
         expected_date=date(2026, 8, 18),
         total_amount=5000.0,
-        items=[PurchaseOrderItem(id="poi-3", po_id="po-3", product_id="p-1", qty_ordered=50.0, qty_received=45.0, unit_cost=100.0)],
+        items=[
+            PurchaseOrderItem(
+                id="poi-3",
+                po_id="po-3",
+                product_id="p-1",
+                qty_ordered=50.0,
+                qty_received=45.0,
+                unit_cost=100.0,
+            )
+        ],
     )
 
     po_repo = InMemoryPurchaseOrderRepository(pos=[po1, po2, po3])
@@ -144,14 +188,50 @@ def test_retailer_churn_risk_heuristic_flag():
     ret_repo = InMemoryRetailerRepository([ret1, ret2])
 
     # Retailer 1: Active, orders every 10 days, last order 5 days ago (Avg gap: 10d, Days since last: 5d <= 20d -> NO CHURN RISK)
-    so1_1 = SalesOrder(id="so-1", retailer_id="ret-active", order_date=datetime(2026, 8, 4, 10, 0, 0, tzinfo=UTC), total_amount=5000.0, status=SOStatusEnum.DELIVERED)
-    so1_2 = SalesOrder(id="so-2", retailer_id="ret-active", order_date=datetime(2026, 8, 14, 10, 0, 0, tzinfo=UTC), total_amount=6000.0, status=SOStatusEnum.DELIVERED)
-    so1_3 = SalesOrder(id="so-3", retailer_id="ret-active", order_date=datetime(2026, 8, 19, 10, 0, 0, tzinfo=UTC), total_amount=7000.0, status=SOStatusEnum.DELIVERED)
+    so1_1 = SalesOrder(
+        id="so-1",
+        retailer_id="ret-active",
+        order_date=datetime(2026, 8, 4, 10, 0, 0, tzinfo=UTC),
+        total_amount=5000.0,
+        status=SOStatusEnum.DELIVERED,
+    )
+    so1_2 = SalesOrder(
+        id="so-2",
+        retailer_id="ret-active",
+        order_date=datetime(2026, 8, 14, 10, 0, 0, tzinfo=UTC),
+        total_amount=6000.0,
+        status=SOStatusEnum.DELIVERED,
+    )
+    so1_3 = SalesOrder(
+        id="so-3",
+        retailer_id="ret-active",
+        order_date=datetime(2026, 8, 19, 10, 0, 0, tzinfo=UTC),
+        total_amount=7000.0,
+        status=SOStatusEnum.DELIVERED,
+    )
 
     # Retailer 2: Historically ordered every 7 days (June 1, June 8, June 15), but no order since June 15 (70 days ago) -> CHURN RISK
-    so2_1 = SalesOrder(id="so-4", retailer_id="ret-churn", order_date=datetime(2026, 6, 1, 10, 0, 0, tzinfo=UTC), total_amount=4000.0, status=SOStatusEnum.DELIVERED)
-    so2_2 = SalesOrder(id="so-5", retailer_id="ret-churn", order_date=datetime(2026, 6, 8, 10, 0, 0, tzinfo=UTC), total_amount=4000.0, status=SOStatusEnum.DELIVERED)
-    so2_3 = SalesOrder(id="so-6", retailer_id="ret-churn", order_date=datetime(2026, 6, 15, 10, 0, 0, tzinfo=UTC), total_amount=4000.0, status=SOStatusEnum.DELIVERED)
+    so2_1 = SalesOrder(
+        id="so-4",
+        retailer_id="ret-churn",
+        order_date=datetime(2026, 6, 1, 10, 0, 0, tzinfo=UTC),
+        total_amount=4000.0,
+        status=SOStatusEnum.DELIVERED,
+    )
+    so2_2 = SalesOrder(
+        id="so-5",
+        retailer_id="ret-churn",
+        order_date=datetime(2026, 6, 8, 10, 0, 0, tzinfo=UTC),
+        total_amount=4000.0,
+        status=SOStatusEnum.DELIVERED,
+    )
+    so2_3 = SalesOrder(
+        id="so-6",
+        retailer_id="ret-churn",
+        order_date=datetime(2026, 6, 15, 10, 0, 0, tzinfo=UTC),
+        total_amount=4000.0,
+        status=SOStatusEnum.DELIVERED,
+    )
 
     so_repo = InMemorySalesOrderRepository([so1_1, so1_2, so1_3, so2_1, so2_2, so2_3])
 
@@ -171,13 +251,21 @@ def test_shrinkage_manual_sum_calculation():
     """QA Item 3: Shrinkage total matches a manual sum of damage/loss adjustments for a test period."""
     now = datetime(2026, 8, 24, 12, 0, 0, tzinfo=UTC)
     p1 = Product(id="p-1", name="Rice 25kg", sku="RICE-25", cost_price=1000.0, base_uom_id="uom-kg")
-    p2 = Product(id="p-2", name="Mustard Oil 1L", sku="OIL-1L", cost_price=150.0, base_uom_id="uom-l")
+    p2 = Product(
+        id="p-2", name="Mustard Oil 1L", sku="OIL-1L", cost_price=150.0, base_uom_id="uom-l"
+    )
     prod_repo = InMemoryProductRepository([p1, p2])
 
     wh = Warehouse(id="wh-1", name="Central Facility", is_active=True)
-    batch1 = StockBatch(id="b-1", product_id="p-1", warehouse_id="wh-1", batch_no="B01", quantity=100.0)
-    batch2 = StockBatch(id="b-2", product_id="p-2", warehouse_id="wh-1", batch_no="B02", quantity=200.0)
-    stock_repo = InMemoryStockRepository(warehouses=[wh], products=[p1, p2], batches=[batch1, batch2])
+    batch1 = StockBatch(
+        id="b-1", product_id="p-1", warehouse_id="wh-1", batch_no="B01", quantity=100.0
+    )
+    batch2 = StockBatch(
+        id="b-2", product_id="p-2", warehouse_id="wh-1", batch_no="B02", quantity=200.0
+    )
+    stock_repo = InMemoryStockRepository(
+        warehouses=[wh], products=[p1, p2], batches=[batch1, batch2]
+    )
 
     # Record 3 damage/loss adjustments in past 30 days:
     # 1. Product 1: 5 units damaged (cost 1000) -> 5 * 1000 = 5000 INR
@@ -185,9 +273,15 @@ def test_shrinkage_manual_sum_calculation():
     # 3. Product 2: 10 units leakage (cost 150) -> 10 * 150 = 1500 INR
     # Total units lost = 5 + 2 + 10 = 17 units
     # Total loss value = 5000 + 2000 + 1500 = 8500 INR
-    stock_repo.record_stock_adjustment("p-1", "wh-1", "b-1", -5.0, "Damaged in transit", created_by="staff-1")
-    stock_repo.record_stock_adjustment("p-1", "wh-1", "b-1", -2.0, "Physical audit discrepancy", created_by="staff-1")
-    stock_repo.record_stock_adjustment("p-2", "wh-1", "b-2", -10.0, "Bottle leakage", created_by="staff-1")
+    stock_repo.record_stock_adjustment(
+        "p-1", "wh-1", "b-1", -5.0, "Damaged in transit", created_by="staff-1"
+    )
+    stock_repo.record_stock_adjustment(
+        "p-1", "wh-1", "b-1", -2.0, "Physical audit discrepancy", created_by="staff-1"
+    )
+    stock_repo.record_stock_adjustment(
+        "p-2", "wh-1", "b-2", -10.0, "Bottle leakage", created_by="staff-1"
+    )
 
     service = ShrinkageService(stock_repo, prod_repo)
     resp = service.get_shrinkage(group_by="product", period="30d", as_of=now)
@@ -215,8 +309,12 @@ def test_warehouse_breakdown_analytics():
     wh1 = Warehouse(id="wh-1", name="Central Hub", location="Mumbai", is_active=True)
     wh2 = Warehouse(id="wh-2", name="North Depot", location="Delhi", is_active=True)
 
-    b1 = StockBatch(id="b-1", product_id="p-1", warehouse_id="wh-1", batch_no="B01", quantity=50.0) # 50 * 1000 = 50,000 INR
-    b2 = StockBatch(id="b-2", product_id="p-2", warehouse_id="wh-2", batch_no="B02", quantity=20.0) # 20 * 1500 = 30,000 INR
+    b1 = StockBatch(
+        id="b-1", product_id="p-1", warehouse_id="wh-1", batch_no="B01", quantity=50.0
+    )  # 50 * 1000 = 50,000 INR
+    b2 = StockBatch(
+        id="b-2", product_id="p-2", warehouse_id="wh-2", batch_no="B02", quantity=20.0
+    )  # 20 * 1500 = 30,000 INR
 
     stock_repo = InMemoryStockRepository(warehouses=[wh1, wh2], products=[p1, p2], batches=[b1, b2])
 
@@ -241,7 +339,9 @@ def test_fastapi_endpoints_step_16_2():
         get_warehouse_analytics_service,
     )
 
-    admin_user = Profile(id="admin-user", email="owner@wareflow.local", role="owner", is_active=True)
+    admin_user = Profile(
+        id="admin-user", email="owner@wareflow.local", role="owner", is_active=True
+    )
     app.dependency_overrides[get_current_user] = lambda: admin_user
 
     p1 = Product(id="p-1", name="Rice 25kg", sku="RICE-25", cost_price=1000.0)
@@ -258,10 +358,18 @@ def test_fastapi_endpoints_step_16_2():
     retailer_repo = InMemoryRetailerRepository([ret1])
     so_repo = InMemorySalesOrderRepository([])
 
-    app.dependency_overrides[get_supplier_performance_service] = lambda: SupplierPerformanceService(sup_repo, po_repo, ret_repo)
-    app.dependency_overrides[get_retailer_performance_service] = lambda: RetailerPerformanceService(retailer_repo, so_repo)
-    app.dependency_overrides[get_warehouse_analytics_service] = lambda: WarehouseAnalyticsService(stock_repo, prod_repo)
-    app.dependency_overrides[get_shrinkage_service] = lambda: ShrinkageService(stock_repo, prod_repo)
+    app.dependency_overrides[get_supplier_performance_service] = lambda: SupplierPerformanceService(
+        sup_repo, po_repo, ret_repo
+    )
+    app.dependency_overrides[get_retailer_performance_service] = lambda: RetailerPerformanceService(
+        retailer_repo, so_repo
+    )
+    app.dependency_overrides[get_warehouse_analytics_service] = lambda: WarehouseAnalyticsService(
+        stock_repo, prod_repo
+    )
+    app.dependency_overrides[get_shrinkage_service] = lambda: ShrinkageService(
+        stock_repo, prod_repo
+    )
 
     client = TestClient(app)
 
@@ -294,4 +402,3 @@ def test_fastapi_endpoints_step_16_2():
     assert "items" in data_sh
 
     app.dependency_overrides.clear()
-

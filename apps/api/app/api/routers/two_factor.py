@@ -73,4 +73,3 @@ def regenerate_backup_codes(
 ) -> list[str]:
     """Regenerate a fresh set of 10 single-use recovery backup codes."""
     return two_factor_service.regenerate_backup_codes(profile_id=current_user.id, code=payload.code)
-

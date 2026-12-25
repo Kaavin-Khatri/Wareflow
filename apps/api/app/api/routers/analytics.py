@@ -179,9 +179,7 @@ def get_order_anomalies(
 @limiter.limit("5/minute")
 def get_weekly_insight(
     request: Request,
-    force_refresh: bool = Query(
-        False, description="Force recalculation bypassing 7-day cache"
-    ),
+    force_refresh: bool = Query(False, description="Force recalculation bypassing 7-day cache"),
     service: InsightNarratorService = Depends(get_insight_narrator_service),
     _user: CurrentUser = Depends(get_current_user),
 ) -> WeeklyInsightResponse:
@@ -211,7 +209,9 @@ def get_ar_aging_report(
     summary="Download Accounts-Receivable aging report Excel workbook",
 )
 def download_ar_aging_excel(
-    include_zero_balance: bool = Query(True, description="Include accounts with zero outstanding balance"),
+    include_zero_balance: bool = Query(
+        True, description="Include accounts with zero outstanding balance"
+    ),
     export_service: ExportService = Depends(get_export_service),
     _user: CurrentUser = Depends(require_permission("invoices:view")),
 ) -> Response:
@@ -394,6 +394,3 @@ def send_weekly_report_now(
     channels = payload.channels if payload and payload.channels else ["email", "whatsapp", "in_app"]
     recipients = payload.recipients if payload else None
     return service.send_weekly_report(channels=channels, recipients=recipients)
-
-
-

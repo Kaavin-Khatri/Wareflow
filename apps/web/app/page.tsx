@@ -119,9 +119,7 @@ export default function LandingPage() {
               <div className="text-xl sm:text-2xl font-black text-[var(--text)] font-mono mt-1">
                 99.98%
               </div>
-              <div className="text-[11px] text-emerald-400 font-mono mt-1">
-                Supabase + FastAPI
-              </div>
+              <div className="text-[11px] text-emerald-400 font-mono mt-1">Supabase + FastAPI</div>
             </div>
           </div>
         </section>
@@ -185,7 +183,9 @@ export default function LandingPage() {
               <div className="w-11 h-11 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shadow-sm">
                 <Layers className="w-5 h-5" />
               </div>
-              <GlassCardTitle className="text-lg font-bold">Append-Only Stock Ledger</GlassCardTitle>
+              <GlassCardTitle className="text-lg font-bold">
+                Append-Only Stock Ledger
+              </GlassCardTitle>
               <GlassCardDescription className="text-xs leading-relaxed text-[var(--text-muted)]">
                 Stock levels are never mutated in-place. Every inbound GRN, dispatch, return, and
                 adjustment is stored as an immutable signed movement event.

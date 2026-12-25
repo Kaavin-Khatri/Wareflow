@@ -187,7 +187,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
         window.dispatchEvent(
           new CustomEvent("wareflow:2fa-required", {
             detail: { endpoint, serverMessage },
-          })
+          }),
         );
       }
     }

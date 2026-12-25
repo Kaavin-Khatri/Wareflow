@@ -142,9 +142,7 @@ class InMemoryStockSubscriptionRepository(StockSubscriptionRepositoryInterface):
 
     def list_active_for_product(self, product_id: str) -> list[StockSubscription]:
         return [
-            s
-            for s in self._subscriptions.values()
-            if s.product_id == product_id and s.is_active
+            s for s in self._subscriptions.values() if s.product_id == product_id and s.is_active
         ]
 
     def list_for_product(self, product_id: str) -> list[StockSubscription]:
@@ -155,9 +153,7 @@ class InMemoryStockSubscriptionRepository(StockSubscriptionRepositoryInterface):
 
     def count_active_for_retailer(self, retailer_id: str) -> int:
         return sum(
-            1
-            for s in self._subscriptions.values()
-            if s.retailer_id == retailer_id and s.is_active
+            1 for s in self._subscriptions.values() if s.retailer_id == retailer_id and s.is_active
         )
 
     def count_active_by_retailers(self) -> dict[str, int]:
@@ -169,6 +165,7 @@ class InMemoryStockSubscriptionRepository(StockSubscriptionRepositoryInterface):
 
     def create(self, subscription: StockSubscription) -> StockSubscription:
         from datetime import UTC, datetime
+
         if not subscription.id:
             subscription.id = str(uuid.uuid4())
         if not getattr(subscription, "created_at", None):

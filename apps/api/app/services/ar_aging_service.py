@@ -93,7 +93,9 @@ class ARAgingService:
             paid_amt = (
                 float(inv.paid_amount)
                 if hasattr(inv, "paid_amount") and inv.paid_amount is not None
-                else sum(float(getattr(p, "amount", 0.0) or 0.0) for p in getattr(inv, "payments", []))
+                else sum(
+                    float(getattr(p, "amount", 0.0) or 0.0) for p in getattr(inv, "payments", [])
+                )
             )
             balance = float(inv.total_amount or 0.0) - paid_amt
 
@@ -116,7 +118,9 @@ class ARAgingService:
                     except Exception:
                         pass
                 if not ret_id and hasattr(self._invoice_repo, "_sales_orders"):
-                    in_mem_so = getattr(self._invoice_repo, "_sales_orders", {}).get(inv.sales_order_id)
+                    in_mem_so = getattr(self._invoice_repo, "_sales_orders", {}).get(
+                        inv.sales_order_id
+                    )
                     if in_mem_so and getattr(in_mem_so, "retailer_id", None):
                         ret_id = str(in_mem_so.retailer_id)
 
@@ -150,7 +154,11 @@ class ARAgingService:
             due_raw = getattr(inv, "due_date", None)
             if due_raw is None and hasattr(inv, "invoice_date") and inv.invoice_date:
                 # Default wholesale terms: 30 days from invoice issuance
-                inv_d = inv.invoice_date.date() if isinstance(inv.invoice_date, datetime) else inv.invoice_date
+                inv_d = (
+                    inv.invoice_date.date()
+                    if isinstance(inv.invoice_date, datetime)
+                    else inv.invoice_date
+                )
                 due_raw = inv_d + timedelta(days=30)
 
             due_date_val: date | None = None

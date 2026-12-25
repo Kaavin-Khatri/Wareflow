@@ -111,4 +111,3 @@ describe("Cozy Environment and Nature Wallpaper System", () => {
     expect(WALLPAPER_PRESETS.none.name).toBe("None (Ambient Atmosphere Only)");
   });
 });
-

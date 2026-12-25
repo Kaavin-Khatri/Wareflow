@@ -55,7 +55,11 @@ class ShrinkageService:
         total_current_stock_val = 0.0
         for p_id, p in product_map.items():
             on_hand = float(self.stock_repo.get_on_hand(p_id))
-            cost = float(getattr(p, "cost_price", 0.0) if hasattr(p, "cost_price") else p.get("cost_price", 0.0) or 0.0)
+            cost = float(
+                getattr(p, "cost_price", 0.0)
+                if hasattr(p, "cost_price")
+                else p.get("cost_price", 0.0) or 0.0
+            )
             total_current_stock_val += on_hand * cost
 
         # Fetch adjustment movements within the period
@@ -118,7 +122,11 @@ class ShrinkageService:
             p_id = m.get("product_id")
             prod = product_map.get(p_id)
             cost_price = (
-                float(getattr(prod, "cost_price", 0.0) if hasattr(prod, "cost_price") else prod.get("cost_price", 0.0) or 0.0)
+                float(
+                    getattr(prod, "cost_price", 0.0)
+                    if hasattr(prod, "cost_price")
+                    else prod.get("cost_price", 0.0) or 0.0
+                )
                 if prod
                 else 0.0
             )
@@ -130,10 +138,22 @@ class ShrinkageService:
 
             if p_id not in groups:
                 if prod:
-                    p_name = getattr(prod, "name", "") if hasattr(prod, "name") else prod.get("name", "")
-                    p_sku = getattr(prod, "sku", "") if hasattr(prod, "sku") else prod.get("sku", "")
-                    cat_val = getattr(prod, "category", None) if hasattr(prod, "category") else prod.get("category")
-                    cat_name = cat_val.name if hasattr(cat_val, "name") else (cat_val if isinstance(cat_val, str) else "Uncategorized")
+                    p_name = (
+                        getattr(prod, "name", "") if hasattr(prod, "name") else prod.get("name", "")
+                    )
+                    p_sku = (
+                        getattr(prod, "sku", "") if hasattr(prod, "sku") else prod.get("sku", "")
+                    )
+                    cat_val = (
+                        getattr(prod, "category", None)
+                        if hasattr(prod, "category")
+                        else prod.get("category")
+                    )
+                    cat_name = (
+                        cat_val.name
+                        if hasattr(cat_val, "name")
+                        else (cat_val if isinstance(cat_val, str) else "Uncategorized")
+                    )
                 else:
                     p_name = m.get("product_name") or f"Product {p_id[:8]}"
                     p_sku = m.get("product_sku") or "SKU-N/A"
@@ -203,7 +223,11 @@ class ShrinkageService:
             p_id = m.get("product_id")
             prod = product_map.get(p_id)
             cost_price = (
-                float(getattr(prod, "cost_price", 0.0) if hasattr(prod, "cost_price") else prod.get("cost_price", 0.0) or 0.0)
+                float(
+                    getattr(prod, "cost_price", 0.0)
+                    if hasattr(prod, "cost_price")
+                    else prod.get("cost_price", 0.0) or 0.0
+                )
                 if prod
                 else 0.0
             )
@@ -211,9 +235,24 @@ class ShrinkageService:
             loss_val = qty_lost * cost_price
 
             if prod:
-                cat_id = str(getattr(prod, "category_id", None) if hasattr(prod, "category_id") else prod.get("category_id")) or "uncategorized"
-                cat_val = getattr(prod, "category", None) if hasattr(prod, "category") else prod.get("category")
-                cat_name = cat_val.name if hasattr(cat_val, "name") else (cat_val if isinstance(cat_val, str) else "Uncategorized")
+                cat_id = (
+                    str(
+                        getattr(prod, "category_id", None)
+                        if hasattr(prod, "category_id")
+                        else prod.get("category_id")
+                    )
+                    or "uncategorized"
+                )
+                cat_val = (
+                    getattr(prod, "category", None)
+                    if hasattr(prod, "category")
+                    else prod.get("category")
+                )
+                cat_name = (
+                    cat_val.name
+                    if hasattr(cat_val, "name")
+                    else (cat_val if isinstance(cat_val, str) else "Uncategorized")
+                )
             else:
                 cat_id = "uncategorized"
                 cat_name = "Uncategorized"

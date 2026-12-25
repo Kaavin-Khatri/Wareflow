@@ -43,12 +43,7 @@ class NotificationRepository(NotificationRepositoryInterface):
             base_query = base_query.filter(Notification.is_read.is_(False))
 
         total_count = base_query.count()
-        items = (
-            base_query.order_by(Notification.created_at.desc())
-            .offset(skip)
-            .limit(limit)
-            .all()
-        )
+        items = base_query.order_by(Notification.created_at.desc()).offset(skip).limit(limit).all()
         return items, total_count
 
     def count_unread(self, user_id: str) -> int:

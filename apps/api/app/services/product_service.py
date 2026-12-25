@@ -77,14 +77,12 @@ class ProductService:
     def get_product_barcode_image(self, product_id: str) -> bytes:
         """Generate high-resolution PNG barcode image for product."""
         product = self.get_product(product_id)
-        barcode_val = (
-            getattr(product, "barcode", None)
-            or (product.get("barcode") if isinstance(product, dict) else None)
+        barcode_val = getattr(product, "barcode", None) or (
+            product.get("barcode") if isinstance(product, dict) else None
         )
         if not barcode_val or not str(barcode_val).strip():
-            sku = (
-                getattr(product, "sku", None)
-                or (product.get("sku") if isinstance(product, dict) else None)
+            sku = getattr(product, "sku", None) or (
+                product.get("sku") if isinstance(product, dict) else None
             )
             barcode_val = sku or product_id
         return BarcodeService.render_barcode_png(str(barcode_val).strip())
@@ -92,13 +90,11 @@ class ProductService:
     def get_product_qr_image(self, product_id: str) -> bytes:
         """Generate high-resolution PNG QR code image for product."""
         product = self.get_product(product_id)
-        barcode_val = (
-            getattr(product, "barcode", None)
-            or (product.get("barcode") if isinstance(product, dict) else None)
+        barcode_val = getattr(product, "barcode", None) or (
+            product.get("barcode") if isinstance(product, dict) else None
         )
-        sku = (
-            getattr(product, "sku", None)
-            or (product.get("sku") if isinstance(product, dict) else None)
+        sku = getattr(product, "sku", None) or (
+            product.get("sku") if isinstance(product, dict) else None
         )
         payload_data = barcode_val or sku or product_id
         return BarcodeService.render_qr_code_png(str(payload_data).strip())
@@ -143,7 +139,9 @@ class ProductService:
         product_dict["sku"] = sku_clean
 
         # Auto-generate EAN-13 barcode if omitted
-        raw_barcode = payload.barcode.strip() if payload.barcode and payload.barcode.strip() else None
+        raw_barcode = (
+            payload.barcode.strip() if payload.barcode and payload.barcode.strip() else None
+        )
         if not raw_barcode:
             raw_barcode = generate_internal_ean13()
         product_dict["barcode"] = raw_barcode

@@ -131,7 +131,11 @@ export function GlassSelect({
   return (
     <div
       ref={containerRef}
-      className={cn("relative inline-block w-full min-w-[140px] text-left select-none", isOpen ? "z-50" : "z-auto", className)}
+      className={cn(
+        "relative inline-block w-full min-w-[140px] text-left select-none",
+        isOpen ? "z-50" : "z-auto",
+        className,
+      )}
     >
       {/* Hidden Native Select for Form & Testing Accessibility */}
       <select
@@ -164,12 +168,15 @@ export function GlassSelect({
         className={cn(
           "w-full flex items-center justify-between gap-2 bg-[var(--surface)]/80 hover:bg-[var(--surface-hover)] border border-[var(--glass-border)] text-[var(--text)] transition-all duration-200 outline-none focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent-subtle)] focus-visible:shadow-[0_0_16px_-2px_var(--accent-glow)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
           sizeClasses[size],
-          isOpen && "border-[var(--accent)] ring-2 ring-[var(--accent-subtle)] shadow-[0_0_16px_-2px_var(--accent-glow)]",
+          isOpen &&
+            "border-[var(--accent)] ring-2 ring-[var(--accent-subtle)] shadow-[0_0_16px_-2px_var(--accent-glow)]",
           triggerClassName,
         )}
       >
         <span className="flex items-center gap-2 truncate font-medium">
-          {selectedOption?.icon && <span className="shrink-0 w-4 h-4 text-[var(--accent)]">{selectedOption.icon}</span>}
+          {selectedOption?.icon && (
+            <span className="shrink-0 w-4 h-4 text-[var(--accent)]">{selectedOption.icon}</span>
+          )}
           <span className={cn("truncate", !selectedOption && "text-[var(--text-subtle)]")}>
             {selectedOption ? selectedOption.label : placeholder}
           </span>

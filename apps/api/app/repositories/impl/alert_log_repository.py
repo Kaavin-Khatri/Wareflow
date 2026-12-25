@@ -21,14 +21,11 @@ class SQLAlchemyAlertLogRepository(AlertLogRepositoryInterface):
     ) -> bool:
         """Check if an alert was already logged within the last window_hours."""
         cutoff = datetime.now(UTC) - timedelta(hours=window_hours)
-        query = (
-            select(func.count(AlertLog.id))
-            .where(
-                AlertLog.rule_name == rule_name,
-                AlertLog.entity_type == entity_type,
-                AlertLog.entity_id == str(entity_id),
-                AlertLog.created_at >= cutoff,
-            )
+        query = select(func.count(AlertLog.id)).where(
+            AlertLog.rule_name == rule_name,
+            AlertLog.entity_type == entity_type,
+            AlertLog.entity_id == str(entity_id),
+            AlertLog.created_at >= cutoff,
         )
         count = self.db.execute(query).scalar_one_or_none() or 0
         return count > 0
@@ -96,7 +93,11 @@ class InMemoryAlertLogRepository(AlertLogRepositoryInterface):
         self._logs = [
             log
             for log in self._logs
-            if (log.created_at.replace(tzinfo=UTC) if log.created_at.tzinfo is None else log.created_at)
+            if (
+                log.created_at.replace(tzinfo=UTC)
+                if log.created_at.tzinfo is None
+                else log.created_at
+            )
             >= cutoff
         ]
         return initial_len - len(self._logs)

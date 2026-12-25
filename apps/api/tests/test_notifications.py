@@ -140,9 +140,21 @@ def test_unread_count_and_mark_all_as_read_lifecycle():
     user_id = "user-finance-1"
 
     # Send 3 notifications
-    service.notify(user_id=user_id, type="invoice_overdue", title="Overdue INV-001", body="Payment pending 30 days")
-    service.notify(user_id=user_id, type="invoice_overdue", title="Overdue INV-002", body="Payment pending 45 days")
-    service.notify(user_id=user_id, type="payment_received", title="Payment Received", body="₹10,000 recorded")
+    service.notify(
+        user_id=user_id,
+        type="invoice_overdue",
+        title="Overdue INV-001",
+        body="Payment pending 30 days",
+    )
+    service.notify(
+        user_id=user_id,
+        type="invoice_overdue",
+        title="Overdue INV-002",
+        body="Payment pending 45 days",
+    )
+    service.notify(
+        user_id=user_id, type="payment_received", title="Payment Received", body="₹10,000 recorded"
+    )
 
     assert service.get_unread_count(user_id) == 3
 

@@ -572,8 +572,12 @@ class InMemoryStockRepository(StockRepositoryInterface):
                 self.warehouses[wid] = {
                     "id": wid,
                     "name": getattr(w, "name", "") if hasattr(w, "name") else w.get("name", ""),
-                    "location": getattr(w, "location", None) if hasattr(w, "location") else w.get("location"),
-                    "is_active": getattr(w, "is_active", True) if hasattr(w, "is_active") else w.get("is_active", True),
+                    "location": getattr(w, "location", None)
+                    if hasattr(w, "location")
+                    else w.get("location"),
+                    "is_active": getattr(w, "is_active", True)
+                    if hasattr(w, "is_active")
+                    else w.get("is_active", True),
                 }
         if products:
             for p in products:

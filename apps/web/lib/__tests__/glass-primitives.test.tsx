@@ -58,7 +58,7 @@ describe("Glass Component Primitives", () => {
         value="2026-08-27"
         onChange={handleChange}
         placeholder="Select settlement date..."
-      />
+      />,
     );
     expect(screen.getByText("27-08-2026")).toBeDefined();
 
@@ -79,7 +79,7 @@ describe("Glass Component Primitives", () => {
           { value: "upi", label: "UPI / QR Transfer" },
           { value: "bank", label: "Bank Transfer" },
         ]}
-      />
+      />,
     );
     expect(screen.getAllByText("UPI / QR Transfer").length).toBeGreaterThanOrEqual(1);
 

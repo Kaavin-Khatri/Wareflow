@@ -61,8 +61,12 @@ class SmsClient:
     def _dispatch_twilio_request(self, recipient: str, body_text: str) -> dict[str, Any]:
         """Execute HTTP POST request to Twilio Messages endpoint."""
         url = f"https://api.twilio.com/2010-04-01/Accounts/{self.account_sid}/Messages.json"
-        data = urllib.parse.urlencode({"To": recipient, "From": self.from_number, "Body": body_text}).encode("utf-8")
-        auth_header = "Basic " + base64.b64encode(f"{self.account_sid}:{self.auth_token}".encode()).decode("utf-8")
+        data = urllib.parse.urlencode(
+            {"To": recipient, "From": self.from_number, "Body": body_text}
+        ).encode("utf-8")
+        auth_header = "Basic " + base64.b64encode(
+            f"{self.account_sid}:{self.auth_token}".encode()
+        ).decode("utf-8")
 
         req = urllib.request.Request(url, data=data, method="POST")
         req.add_header("Authorization", auth_header)

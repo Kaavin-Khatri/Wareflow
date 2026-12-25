@@ -224,7 +224,9 @@ class ProductImportService:
                     category_name=row.get("category_name") or None,
                     unit=row.get("unit") or "Piece",
                     hsn_code=row.get("hsn_code") or None,
-                    barcode=row.get("barcode") or "(auto EAN-13)" if action == "create" else row.get("barcode") or None,
+                    barcode=row.get("barcode") or "(auto EAN-13)"
+                    if action == "create"
+                    else row.get("barcode") or None,
                     errors=errors,
                 )
             )
@@ -254,7 +256,9 @@ class ProductImportService:
         existing_categories = self._repo.list_categories()
         category_map: dict[str, str] = {}
         for cat in existing_categories:
-            cat_name = getattr(cat, "name", None) or (cat.get("name") if isinstance(cat, dict) else None)
+            cat_name = getattr(cat, "name", None) or (
+                cat.get("name") if isinstance(cat, dict) else None
+            )
             cat_id = getattr(cat, "id", None) or (cat.get("id") if isinstance(cat, dict) else None)
             if cat_name and cat_id:
                 category_map[str(cat_name).strip().lower()] = str(cat_id)
@@ -266,9 +270,7 @@ class ProductImportService:
 
         for line_num, row_data in parsed:
             # Find matching preview item
-            matching_preview = next(
-                (p for p in preview.rows if p.row_number == line_num), None
-            )
+            matching_preview = next((p for p in preview.rows if p.row_number == line_num), None)
             if not matching_preview or matching_preview.action == "reject":
                 actual_reject_count += 1
                 if matching_preview:
@@ -278,14 +280,26 @@ class ProductImportService:
             sku_clean = row_data.get("sku", "").strip()
             name_clean = row_data.get("name", "").strip()
             wp = Decimal(row_data.get("wholesale_price", "0"))
-            cp = Decimal(row_data.get("cost_price", "0")) if row_data.get("cost_price", "").strip() else Decimal("0.00")
+            cp = (
+                Decimal(row_data.get("cost_price", "0"))
+                if row_data.get("cost_price", "").strip()
+                else Decimal("0.00")
+            )
             cat_name = row_data.get("category_name", "").strip()
             unit_val = row_data.get("unit", "").strip() or "Piece"
             hsn_val = row_data.get("hsn_code", "").strip() or None
             barcode_val = row_data.get("barcode", "").strip() or None
             desc_val = row_data.get("description", "").strip() or None
-            rp_val = int(row_data.get("reorder_point", "10")) if row_data.get("reorder_point", "").strip() else 10
-            rq_val = int(row_data.get("reorder_qty", "50")) if row_data.get("reorder_qty", "").strip() else 50
+            rp_val = (
+                int(row_data.get("reorder_point", "10"))
+                if row_data.get("reorder_point", "").strip()
+                else 10
+            )
+            rq_val = (
+                int(row_data.get("reorder_qty", "50"))
+                if row_data.get("reorder_qty", "").strip()
+                else 50
+            )
 
             # Resolve or create Category
             category_id: str | None = None
@@ -295,7 +309,9 @@ class ProductImportService:
                     category_id = category_map[cat_key]
                 else:
                     new_cat = self._repo.create_category({"name": cat_name})
-                    new_cat_id = getattr(new_cat, "id", None) or (new_cat.get("id") if isinstance(new_cat, dict) else None)
+                    new_cat_id = getattr(new_cat, "id", None) or (
+                        new_cat.get("id") if isinstance(new_cat, dict) else None
+                    )
                     category_id = str(new_cat_id)
                     category_map[cat_key] = category_id
 
@@ -303,7 +319,9 @@ class ProductImportService:
 
             if existing:
                 # Update existing product
-                prod_id = getattr(existing, "id", None) or (existing.get("id") if isinstance(existing, dict) else None)
+                prod_id = getattr(existing, "id", None) or (
+                    existing.get("id") if isinstance(existing, dict) else None
+                )
                 update_payload: dict[str, Any] = {
                     "name": name_clean,
                     "wholesale_price": float(wp),
@@ -370,7 +388,9 @@ class ProductImportService:
                     create_payload["description"] = desc_val
 
                 created = self._repo.create_product(create_payload)
-                new_id = getattr(created, "id", None) or (created.get("id") if isinstance(created, dict) else None)
+                new_id = getattr(created, "id", None) or (
+                    created.get("id") if isinstance(created, dict) else None
+                )
                 actual_create_count += 1
 
                 if self._audit:
@@ -433,32 +453,36 @@ class ProductImportService:
         writer.writerow(headers)
 
         # Example FMCG wholesale products
-        writer.writerow([
-            "NAMKEEN-SEV-500G",
-            "Ratlam Sev 500g",
-            "120.00",
-            "85.00",
-            "Namkeen & Snacks",
-            "Packet",
-            "21069099",
-            "",
-            "20",
-            "100",
-            "Crispy spiced gram flour noodles with clove and black pepper",
-        ])
-        writer.writerow([
-            "GRAIN-BASMATI-25KG",
-            "Royal Basmati Rice 25kg",
-            "2450.00",
-            "2100.00",
-            "Grains & Staples",
-            "Bag",
-            "10063020",
-            "",
-            "10",
-            "30",
-            "Premium aged long-grain basmati rice",
-        ])
+        writer.writerow(
+            [
+                "NAMKEEN-SEV-500G",
+                "Ratlam Sev 500g",
+                "120.00",
+                "85.00",
+                "Namkeen & Snacks",
+                "Packet",
+                "21069099",
+                "",
+                "20",
+                "100",
+                "Crispy spiced gram flour noodles with clove and black pepper",
+            ]
+        )
+        writer.writerow(
+            [
+                "GRAIN-BASMATI-25KG",
+                "Royal Basmati Rice 25kg",
+                "2450.00",
+                "2100.00",
+                "Grains & Staples",
+                "Bag",
+                "10063020",
+                "",
+                "10",
+                "30",
+                "Premium aged long-grain basmati rice",
+            ]
+        )
 
         return output.getvalue()
 
@@ -489,34 +513,56 @@ class ProductImportService:
             sku = getattr(p, "sku", None) or (p.get("sku") if isinstance(p, dict) else "")
             name = getattr(p, "name", None) or (p.get("name") if isinstance(p, dict) else "")
 
-            cat = getattr(p, "category", None) or (p.get("category") if isinstance(p, dict) else None)
+            cat = getattr(p, "category", None) or (
+                p.get("category") if isinstance(p, dict) else None
+            )
             cat_name = ""
             if cat:
-                cat_name = getattr(cat, "name", None) or (cat.get("name") if isinstance(cat, dict) else "")
+                cat_name = getattr(cat, "name", None) or (
+                    cat.get("name") if isinstance(cat, dict) else ""
+                )
 
-            wp = getattr(p, "wholesale_price", None) or (p.get("wholesale_price") if isinstance(p, dict) else 0)
-            cp = getattr(p, "cost_price", None) or (p.get("cost_price") if isinstance(p, dict) else 0)
+            wp = getattr(p, "wholesale_price", None) or (
+                p.get("wholesale_price") if isinstance(p, dict) else 0
+            )
+            cp = getattr(p, "cost_price", None) or (
+                p.get("cost_price") if isinstance(p, dict) else 0
+            )
             unit = getattr(p, "unit", None) or (p.get("unit") if isinstance(p, dict) else "Piece")
             hsn = getattr(p, "hsn_code", None) or (p.get("hsn_code") if isinstance(p, dict) else "")
-            barcode = getattr(p, "barcode", None) or (p.get("barcode") if isinstance(p, dict) else "")
-            rp = getattr(p, "reorder_point", None) or (p.get("reorder_point") if isinstance(p, dict) else 10)
-            rq = getattr(p, "reorder_qty", None) or (p.get("reorder_qty") if isinstance(p, dict) else 50)
-            desc = getattr(p, "description", None) or (p.get("description") if isinstance(p, dict) else "")
-            is_active = getattr(p, "is_active", True) if hasattr(p, "is_active") else p.get("is_active", True)
+            barcode = getattr(p, "barcode", None) or (
+                p.get("barcode") if isinstance(p, dict) else ""
+            )
+            rp = getattr(p, "reorder_point", None) or (
+                p.get("reorder_point") if isinstance(p, dict) else 10
+            )
+            rq = getattr(p, "reorder_qty", None) or (
+                p.get("reorder_qty") if isinstance(p, dict) else 50
+            )
+            desc = getattr(p, "description", None) or (
+                p.get("description") if isinstance(p, dict) else ""
+            )
+            is_active = (
+                getattr(p, "is_active", True)
+                if hasattr(p, "is_active")
+                else p.get("is_active", True)
+            )
 
-            writer.writerow([
-                sku,
-                name,
-                cat_name,
-                f"{float(wp):.2f}",
-                f"{float(cp):.2f}",
-                unit,
-                hsn or "",
-                barcode or "",
-                rp,
-                rq,
-                desc or "",
-                "Active" if is_active else "Inactive",
-            ])
+            writer.writerow(
+                [
+                    sku,
+                    name,
+                    cat_name,
+                    f"{float(wp):.2f}",
+                    f"{float(cp):.2f}",
+                    unit,
+                    hsn or "",
+                    barcode or "",
+                    rp,
+                    rq,
+                    desc or "",
+                    "Active" if is_active else "Inactive",
+                ]
+            )
 
         return output.getvalue()

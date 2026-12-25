@@ -1,5 +1,7 @@
 """Invoice domain service handling GST-ready invoice generation, snapshots, and idempotency."""
 
+from __future__ import annotations
+
 import math
 import uuid
 from datetime import UTC, datetime, timedelta
@@ -388,7 +390,11 @@ class InvoiceService:
 
     def _get_mock_invoice_response(self, invoice_id: str) -> InvoiceResponse | None:
         """Fallback mock invoice response for demo / sandbox mode."""
-        if invoice_id in {"inv-1", "inv-2", "inv-3"} or invoice_id.startswith("inv-") or "demo" in invoice_id.lower():
+        if (
+            invoice_id in {"inv-1", "inv-2", "inv-3"}
+            or invoice_id.startswith("inv-")
+            or "demo" in invoice_id.lower()
+        ):
             now = datetime.now(UTC)
             if invoice_id == "inv-1":
                 return InvoiceResponse(

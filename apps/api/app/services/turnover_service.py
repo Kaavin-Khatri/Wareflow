@@ -35,9 +35,7 @@ class TurnoverService:
         self.product_repo = product_repo
         self.stock_repo = stock_repo
 
-    def get_turnover(
-        self, period: str = "30d", as_of: datetime | None = None
-    ) -> TurnoverResponse:
+    def get_turnover(self, period: str = "30d", as_of: datetime | None = None) -> TurnoverResponse:
         """
         Calculate catalog inventory turnover ratio and days of stock on hand.
 

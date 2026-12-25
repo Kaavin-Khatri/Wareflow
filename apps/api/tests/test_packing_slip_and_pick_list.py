@@ -59,7 +59,9 @@ def test_pick_list_generation_has_checkboxes_quantities_and_zero_prices():
     )
     order.retailer = retailer
 
-    prod1 = MockWarehouseProduct(sku="WHEAT-10KG", name="Premium Sharbati Wheat Flour 10kg", unit="BAG")
+    prod1 = MockWarehouseProduct(
+        sku="WHEAT-10KG", name="Premium Sharbati Wheat Flour 10kg", unit="BAG"
+    )
     prod2 = MockWarehouseProduct(sku="RICE-BAS-5KG", name="Royal Basmati Rice 5kg", unit="BAG")
 
     item1 = SalesOrderItem(
@@ -124,8 +126,12 @@ def test_pick_list_groups_by_multiple_warehouses():
         total_amount=5000.0,
     )
 
-    prod_central = MockWarehouseProduct(sku="OIL-1L", name="Refined Sunflower Oil 1L", warehouse_name="Central Depot")
-    prod_cold = MockWarehouseProduct(sku="BUTTER-500G", name="Pasteurized Butter 500g", warehouse_name="Cold Storage Facility")
+    prod_central = MockWarehouseProduct(
+        sku="OIL-1L", name="Refined Sunflower Oil 1L", warehouse_name="Central Depot"
+    )
+    prod_cold = MockWarehouseProduct(
+        sku="BUTTER-500G", name="Pasteurized Butter 500g", warehouse_name="Cold Storage Facility"
+    )
 
     item1 = SalesOrderItem(id="it-1", so_id=order.id, product_id="p1", qty=20.0, unit_price=150.0)
     item1.product = prod_central  # type: ignore
@@ -188,7 +194,9 @@ def test_packing_slip_generation_is_print_ready_and_zero_prices():
     order.retailer = retailer
 
     prod1 = MockWarehouseProduct(sku="DAL-TUR-1KG", name="Toor Dal Desi Polished 1kg", unit="PKT")
-    prod2 = MockWarehouseProduct(sku="SUGAR-M30-5KG", name="Refined Crystal Sugar M-30 5kg", unit="BAG")
+    prod2 = MockWarehouseProduct(
+        sku="SUGAR-M30-5KG", name="Refined Crystal Sugar M-30 5kg", unit="BAG"
+    )
 
     item1 = SalesOrderItem(id="it-1", so_id=order.id, product_id="p1", qty=25.0, unit_price=180.00)
     item1.product = prod1  # type: ignore
@@ -277,7 +285,9 @@ def test_http_pdf_endpoints_integration():
         resp_pack = client.get("/sales-orders/so-http-pdf-1/packing-slip.pdf")
         assert resp_pack.status_code == 200
         assert resp_pack.headers["content-type"] == "application/pdf"
-        assert 'filename="packing-slip-so-http-pdf-1.pdf"' in resp_pack.headers["content-disposition"]
+        assert (
+            'filename="packing-slip-so-http-pdf-1.pdf"' in resp_pack.headers["content-disposition"]
+        )
         assert resp_pack.content.startswith(b"%PDF-")
 
         # 2. Pick list

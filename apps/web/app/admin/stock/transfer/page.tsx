@@ -554,7 +554,9 @@ export default function StockTransferPage() {
                     options={sourceBatches.map((b) => ({
                       value: b.id,
                       label: `Batch: ${b.batch_no} — Available: ${Number(b.quantity).toFixed(2)} units ${
-                        b.expiry_date ? `(Exp: ${new Date(b.expiry_date).toLocaleDateString()})` : ""
+                        b.expiry_date
+                          ? `(Exp: ${new Date(b.expiry_date).toLocaleDateString()})`
+                          : ""
                       }`,
                     }))}
                   />

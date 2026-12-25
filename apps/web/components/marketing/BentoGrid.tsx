@@ -75,11 +75,7 @@ export function BentoGrid() {
       <div className="grid grid-cols-12 gap-6">
         {/* Cell 1: 7-Column Hero Card — Reorder Velocity Engine */}
         <div className="bento-cell col-span-12 lg:col-span-7 flex">
-          <GlassCard
-            hoverable
-            glow
-            className="p-7 sm:p-9 w-full flex flex-col justify-between"
-          >
+          <GlassCard hoverable glow className="p-7 sm:p-9 w-full flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 shadow-sm">
@@ -106,7 +102,9 @@ export function BentoGrid() {
                 <span className="font-semibold text-[var(--text)] truncate">
                   Basmati Extra Long Grain 25kg
                 </span>
-                <span className="font-mono text-amber-500 font-bold shrink-0">120 bags remaining</span>
+                <span className="font-mono text-amber-500 font-bold shrink-0">
+                  120 bags remaining
+                </span>
               </div>
               <div className="w-full bg-[var(--border)] h-2 rounded-full overflow-hidden">
                 <div className="bg-gradient-to-r from-amber-500 to-orange-500 h-full w-[24%] rounded-full" />
@@ -123,11 +121,7 @@ export function BentoGrid() {
 
         {/* Cell 2: 5-Column AI Forecasting Card */}
         <div className="bento-cell col-span-12 lg:col-span-5 flex">
-          <GlassCard
-            hoverable
-            glow
-            className="p-7 sm:p-9 w-full flex flex-col justify-between"
-          >
+          <GlassCard hoverable glow className="p-7 sm:p-9 w-full flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-11 h-11 rounded-2xl bg-[var(--accent-subtle)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)] shadow-sm">
@@ -140,8 +134,8 @@ export function BentoGrid() {
                   Seasonal Demand Forecast
                 </GlassCardTitle>
                 <GlassCardDescription className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-                  Synthesizes festival buying spikes, monsoon transport delays, and commodity pricing
-                  trends to recommend optimum procurement lot sizes.
+                  Synthesizes festival buying spikes, monsoon transport delays, and commodity
+                  pricing trends to recommend optimum procurement lot sizes.
                 </GlassCardDescription>
               </div>
             </div>
@@ -171,8 +165,8 @@ export function BentoGrid() {
                   WhatsApp B2B Dispatches
                 </GlassCardTitle>
                 <GlassCardDescription className="text-xs leading-relaxed text-[var(--text-muted)]">
-                  Instant delivery of tax invoice PDFs, driver vehicle numbers, and live payment links
-                  directly to retailer WhatsApp inboxes.
+                  Instant delivery of tax invoice PDFs, driver vehicle numbers, and live payment
+                  links directly to retailer WhatsApp inboxes.
                 </GlassCardDescription>
               </div>
             </div>

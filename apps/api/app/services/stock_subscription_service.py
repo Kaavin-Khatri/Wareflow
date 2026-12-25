@@ -153,12 +153,15 @@ class StockSubscriptionService:
             else str(sub.channel_preference)
         )
         r = getattr(sub, "retailer", None)
-        derived_r_name = retailer_name or ((getattr(r, "name", None) or getattr(r, "business_name", None)) if r else None)
+        derived_r_name = retailer_name or (
+            (getattr(r, "name", None) or getattr(r, "business_name", None)) if r else None
+        )
         return StockSubscriptionResponse(
             id=sub.id,
             retailer_id=sub.retailer_id,
             product_id=sub.product_id,
-            product_name=product_name or (sub.product.name if getattr(sub, "product", None) else None),
+            product_name=product_name
+            or (sub.product.name if getattr(sub, "product", None) else None),
             retailer_name=derived_r_name,
             channel_preference=channel_val,
             is_active=sub.is_active,

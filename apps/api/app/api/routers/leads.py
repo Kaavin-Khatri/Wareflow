@@ -21,7 +21,6 @@ from app.services.retailer_service import RetailerService
 router = APIRouter(prefix="/leads", tags=["Leads"])
 
 
-
 @router.post(
     "/scan-now",
     response_model=ScanNowResponse,
@@ -186,7 +185,6 @@ def convert_lead_to_retailer(
         retailer=RetailerResponse.model_validate(created_retailer),
         message=f"Shop '{created_retailer.name}' successfully converted to wholesale retailer account.",
     )
-
 
 
 @router.get(

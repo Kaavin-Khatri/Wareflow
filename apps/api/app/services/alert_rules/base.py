@@ -17,7 +17,9 @@ class AlertResult:
     body: str
     metadata: dict[str, Any] = field(default_factory=dict)
     target_permissions: list[str] = field(default_factory=lambda: ["inventory:view"])
-    target_roles: list[str] = field(default_factory=lambda: ["Admin", "Manager", "Inventory Officer"])
+    target_roles: list[str] = field(
+        default_factory=lambda: ["Admin", "Manager", "Inventory Officer"]
+    )
 
 
 @dataclass

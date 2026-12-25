@@ -152,7 +152,9 @@ export function FormSection({ title, description, children, className = "" }: Fo
     >
       <div className="border-b border-[var(--border)] pb-3.5">
         <h2 className="text-base font-bold text-[var(--text)] tracking-tight">{title}</h2>
-        {description && <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">{description}</p>}
+        {description && (
+          <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">{description}</p>
+        )}
       </div>
       <div className="grid grid-cols-12 gap-4.5">{children}</div>
     </div>

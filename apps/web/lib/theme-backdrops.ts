@@ -52,7 +52,8 @@ export const BACKDROP_PRESETS: Record<BackdropStyleId, BackdropPreset> = {
     id: "cozy-amber",
     name: "Cozy Sunset & Hearth",
     moodTag: "Cozy",
-    description: "Warm amber glow, terracotta, and soft golden honey tones for relaxed evening work.",
+    description:
+      "Warm amber glow, terracotta, and soft golden honey tones for relaxed evening work.",
     previewGradient: "linear-gradient(135deg, #1c1107 0%, #78350f 50%, #1c0e04 100%)",
     darkOrbs: {
       orb1: "radial-gradient(circle, rgba(245, 158, 11, 0.75) 0%, rgba(217, 119, 6, 0.25) 50%, transparent 75%)",
@@ -94,7 +95,8 @@ export const BACKDROP_PRESETS: Record<BackdropStyleId, BackdropPreset> = {
     id: "lavender-dusk",
     name: "Lavender Twilight",
     moodTag: "Relaxing",
-    description: "Dreamy pastel lavender, dusk plum, and soft ethereal mist for calm mental clarity.",
+    description:
+      "Dreamy pastel lavender, dusk plum, and soft ethereal mist for calm mental clarity.",
     previewGradient: "linear-gradient(135deg, #170d26 0%, #4c1d95 50%, #200f36 100%)",
     darkOrbs: {
       orb1: "radial-gradient(circle, rgba(192, 132, 252, 0.7) 0%, rgba(147, 51, 234, 0.22) 50%, transparent 75%)",
@@ -157,7 +159,8 @@ export const BACKDROP_PRESETS: Record<BackdropStyleId, BackdropPreset> = {
     id: "minimal-pure",
     name: "Minimalist Slate",
     moodTag: "Minimal",
-    description: "Ultra-pure distraction-free obsidian with subtle monochromatic frosted reflections.",
+    description:
+      "Ultra-pure distraction-free obsidian with subtle monochromatic frosted reflections.",
     previewGradient: "linear-gradient(135deg, #09090b 0%, #18181b 50%, #09090b 100%)",
     darkOrbs: {
       orb1: "radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(161, 161, 170, 0.04) 50%, transparent 75%)",
@@ -179,12 +182,7 @@ export const BACKDROP_PRESETS: Record<BackdropStyleId, BackdropPreset> = {
 export const BACKDROP_LIST: BackdropPreset[] = Object.values(BACKDROP_PRESETS);
 
 export type WallpaperId =
-  | "none"
-  | "cozy-cabin"
-  | "misty-forest"
-  | "rainy-lofi"
-  | "zen-garden"
-  | "aurora-lake";
+  "none" | "cozy-cabin" | "misty-forest" | "rainy-lofi" | "zen-garden" | "aurora-lake";
 
 export interface WallpaperPreset {
   id: WallpaperId;
@@ -200,7 +198,8 @@ export const WALLPAPER_PRESETS: Record<WallpaperId, WallpaperPreset> = {
     id: "none",
     name: "None (Ambient Atmosphere Only)",
     category: "None",
-    description: "Pure liquid glass backdrop with floating dynamic ambient orbs and no photo wallpaper.",
+    description:
+      "Pure liquid glass backdrop with floating dynamic ambient orbs and no photo wallpaper.",
     imageSrc: "",
     defaultOverlayOpacity: 0,
   },
@@ -208,7 +207,8 @@ export const WALLPAPER_PRESETS: Record<WallpaperId, WallpaperPreset> = {
     id: "cozy-cabin",
     name: "Cozy Mountain Cabin & Hearth",
     category: "Cozy Interiors",
-    description: "Warm glowing stone fireplace, timber lodge, rain outside the window, and serene twilight ambiance.",
+    description:
+      "Warm glowing stone fireplace, timber lodge, rain outside the window, and serene twilight ambiance.",
     imageSrc: "/backgrounds/cozy-cabin.jpg",
     defaultOverlayOpacity: 0.35,
   },
@@ -216,7 +216,8 @@ export const WALLPAPER_PRESETS: Record<WallpaperId, WallpaperPreset> = {
     id: "misty-forest",
     name: "Misty Evergreen Pine Forest",
     category: "Nature & Mist",
-    description: "Peaceful morning fog through towering pine canopies with golden sun rays and lush ferns.",
+    description:
+      "Peaceful morning fog through towering pine canopies with golden sun rays and lush ferns.",
     imageSrc: "/backgrounds/misty-forest.jpg",
     defaultOverlayOpacity: 0.3,
   },
@@ -224,7 +225,8 @@ export const WALLPAPER_PRESETS: Record<WallpaperId, WallpaperPreset> = {
     id: "rainy-lofi",
     name: "Rainy Lofi Study & City Bokeh",
     category: "Cozy Interiors",
-    description: "Relaxing evening study with rain streaks on glass, warm desk lamp glow, and city bokeh.",
+    description:
+      "Relaxing evening study with rain streaks on glass, warm desk lamp glow, and city bokeh.",
     imageSrc: "/backgrounds/rainy-lofi.jpg",
     defaultOverlayOpacity: 0.35,
   },
@@ -232,7 +234,8 @@ export const WALLPAPER_PRESETS: Record<WallpaperId, WallpaperPreset> = {
     id: "zen-garden",
     name: "Japanese Zen Bamboo Garden",
     category: "Tranquility & Zen",
-    description: "Serene raked gravel, mossy stepping stones, tranquil water fountain, and gentle bamboo mist.",
+    description:
+      "Serene raked gravel, mossy stepping stones, tranquil water fountain, and gentle bamboo mist.",
     imageSrc: "/backgrounds/zen-garden.jpg",
     defaultOverlayOpacity: 0.3,
   },
@@ -240,11 +243,11 @@ export const WALLPAPER_PRESETS: Record<WallpaperId, WallpaperPreset> = {
     id: "aurora-lake",
     name: "Alpine Lake & Aurora Borealis",
     category: "Cosmic Night",
-    description: "Pristine mountain lake reflecting snow peaks, starry galaxy, and shimmering northern lights.",
+    description:
+      "Pristine mountain lake reflecting snow peaks, starry galaxy, and shimmering northern lights.",
     imageSrc: "/backgrounds/aurora-lake.jpg",
     defaultOverlayOpacity: 0.35,
   },
 };
 
 export const WALLPAPER_LIST: WallpaperPreset[] = Object.values(WALLPAPER_PRESETS);
-

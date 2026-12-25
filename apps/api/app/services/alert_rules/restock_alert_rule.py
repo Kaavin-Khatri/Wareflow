@@ -68,7 +68,7 @@ class RestockAlertRule(BaseAlertRule):
                 current_stock = float(context.stock_repo.get_total_stock_for_product(p_id) or 0.0)
 
         # Only trigger if product is in stock and replenished
-        is_replenished = (current_stock > 0)
+        is_replenished = current_stock > 0
 
         if not is_replenished:
             return []
@@ -89,14 +89,18 @@ class RestockAlertRule(BaseAlertRule):
             if context.retailer_repo:
                 retailer = context.retailer_repo.get_by_id(retailer_id)
 
-            retailer_name = self._get_attr(retailer, "business_name") if retailer else "Valued Retailer"
+            retailer_name = (
+                self._get_attr(retailer, "business_name") if retailer else "Valued Retailer"
+            )
             retailer_email = self._get_attr(retailer, "email") if retailer else None
             retailer_phone = self._get_attr(retailer, "phone") if retailer else None
             user_id = self._get_attr(retailer, "id") or retailer_id
 
             # Determine notification channels
             channels: list[str] = ["in_app"]
-            pref_str = channel_pref.value if hasattr(channel_pref, "value") else str(channel_pref).lower()
+            pref_str = (
+                channel_pref.value if hasattr(channel_pref, "value") else str(channel_pref).lower()
+            )
             if pref_str in ("whatsapp", "both"):
                 channels.append("whatsapp")
             if pref_str in ("email", "both"):

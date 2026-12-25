@@ -80,7 +80,9 @@ describe("apiClient", () => {
       ok: false,
       status: 403,
       statusText: "Forbidden",
-      json: async () => ({ detail: "Two-factor authentication required for sensitive operations." }),
+      json: async () => ({
+        detail: "Two-factor authentication required for sensitive operations.",
+      }),
     } as Response);
 
     await expect(apiClient.post("/categories", { name: "Test" })).rejects.toThrow(ApiError);

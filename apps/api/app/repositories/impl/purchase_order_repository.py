@@ -243,9 +243,7 @@ class InMemoryPurchaseOrderRepository(PurchaseOrderRepositoryInterface):
                 or (po.supplier and term in po.supplier.name.lower())
             ]
 
-        results.sort(
-            key=lambda p: (getattr(p, "created_at", None) or datetime.min), reverse=True
-        )
+        results.sort(key=lambda p: getattr(p, "created_at", None) or datetime.min, reverse=True)
         return results
 
     def generate_next_po_number(self) -> str:

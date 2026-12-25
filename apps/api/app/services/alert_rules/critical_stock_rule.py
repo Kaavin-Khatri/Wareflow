@@ -55,7 +55,11 @@ class CriticalStockRule(BaseAlertRule):
             name = str(_get_val(product, "name", "Product"))
             sku = str(_get_val(product, "sku", ""))
             base_uom = _get_val(product, "base_uom")
-            uom_name = _get_val(base_uom, "name", "units") if base_uom else _get_val(product, "unit", "units")
+            uom_name = (
+                _get_val(base_uom, "name", "units")
+                if base_uom
+                else _get_val(product, "unit", "units")
+            )
             suggested_reorder_qty = float(
                 _get_val(product, "reorder_qty")
                 or _get_val(product, "reorder_quantity")

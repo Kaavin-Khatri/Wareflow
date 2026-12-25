@@ -300,9 +300,7 @@ def test_ar_aging_exact_bucket_calculations_qa_scenario(
     assert report.summary.overdue_retailers_count == 2
 
     # 9. Verify include_zero_balance=False excludes zero balance retailers
-    filtered_report = ar_aging_service.get_ar_aging_report(
-        include_zero_balance=False, as_of=as_of
-    )
+    filtered_report = ar_aging_service.get_ar_aging_report(include_zero_balance=False, as_of=as_of)
     assert len(filtered_report.retailers) == 2
     assert all(item.retailer_id != "ret-3" for item in filtered_report.retailers)
 
